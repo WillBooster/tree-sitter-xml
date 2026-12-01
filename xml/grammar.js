@@ -44,33 +44,23 @@ export default grammar({
 
   rules: {
     document: $ => prec(2, seq(
-      O($._S),
-      O($.prolog),
+      O(choice($.prolog, $._S)),
       field('root', $.element),
       repeat($._Misc),
     )),
 
     prolog: $ => choice(
       seq(
-        $.XMLDecl,
+        choice($.XMLDecl, seq(O($._S), $._MiscMarkup)),
         repeat($._Misc),
+        O(seq($.doctypedecl, repeat($._Misc)))
       ),
-      seq(
-        O($.XMLDecl),
-        repeat($._Misc),
-        $.doctypedecl,
-        repeat($._Misc),
-      ),
-      repeat1($._Misc)
+      seq(O($._S), $.doctypedecl, repeat($._Misc))
     ),
 
-    _Misc: $ => choice(
-      $.PI,
-      $.StyleSheetPI,
-      $.XmlModelPI,
-      $.Comment,
-      $._S
-    ),
+    _Misc: $ => choice($._MiscMarkup, $._S),
+
+    _MiscMarkup: $ => choice($.PI, $.StyleSheetPI, $.XmlModelPI, $.Comment),
 
     XMLDecl: $ => seq(
       '<?',
