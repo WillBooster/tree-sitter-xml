@@ -15,7 +15,6 @@ Invalid XML declaration
 :error
 :language(xml)
 ================================================================================
-
 <?xml is invalid?>
 <error/>
 
