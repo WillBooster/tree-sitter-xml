@@ -8,8 +8,7 @@
 //! [`Parser`], and then use the parser to parse some code:
 //!
 //! ```
-//! let code = r#"
-//! <?xml version="1.0" encoding="UTF-8"?>
+//! let code = r#"<?xml version="1.0" encoding="UTF-8"?>
 //! <note>
 //!   <to>Tove</to>
 //!   <from>Jani</from>

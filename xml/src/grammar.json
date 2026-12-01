@@ -13,20 +13,17 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "_S"
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "prolog"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "prolog"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_S"
+                  }
+                ]
               },
               {
                 "type": "BLANK"
@@ -58,8 +55,34 @@
           "type": "SEQ",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "XMLDecl"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "XMLDecl"
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "_S"
+                        },
+                        {
+                          "type": "BLANK"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "_MiscMarkup"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "type": "REPEAT",
@@ -67,6 +90,30 @@
                 "type": "SYMBOL",
                 "name": "_Misc"
               }
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "doctypedecl"
+                    },
+                    {
+                      "type": "REPEAT",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_Misc"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
             }
           ]
         },
@@ -78,19 +125,12 @@
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "XMLDecl"
+                  "name": "_S"
                 },
                 {
                   "type": "BLANK"
                 }
               ]
-            },
-            {
-              "type": "REPEAT",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_Misc"
-              }
             },
             {
               "type": "SYMBOL",
@@ -104,17 +144,23 @@
               }
             }
           ]
-        },
-        {
-          "type": "REPEAT1",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_Misc"
-          }
         }
       ]
     },
     "_Misc": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_MiscMarkup"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_S"
+        }
+      ]
+    },
+    "_MiscMarkup": {
       "type": "CHOICE",
       "members": [
         {
@@ -132,10 +178,6 @@
         {
           "type": "SYMBOL",
           "name": "Comment"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_S"
         }
       ]
     },

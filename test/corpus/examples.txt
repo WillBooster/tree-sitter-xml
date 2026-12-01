@@ -2,7 +2,6 @@
 note.xml
 :language(xml)
 ================================================================================
-
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE note [
 <!ELEMENT note (to,from,heading,body,footer?)>
@@ -128,7 +127,6 @@ note.xml
 address.xml
 :language(xml)
 ================================================================================
-
 <?xml version = "1.0" encoding = "UTF-8" standalone = "no" ?>
 <!DOCTYPE address SYSTEM "address.dtd">
 <address>

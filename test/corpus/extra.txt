@@ -2,7 +2,6 @@
 XML Model
 :language(xml)
 ================================================================================
-
 <?xml version="1.0"?>
 <?xml-model href="http://www.docbook.org/xml/5.0/rng/docbook.rng"?>
 <?xml-model href="http://www.docbook.org/xml/5.0/xsd/docbook.xsd"?>
