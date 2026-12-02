@@ -33,7 +33,7 @@ export default grammar({
   ],
 
   conflicts: $ => [
-    [$._referencedNotation],
+    [$._notationName],
     [$._generalExternalDefinition, $._referencedNotation],
     [$.PublicID, $._externalIdEndingInLiteral, $._externalIdEndingInReference],
     [$._generalExternalDefinition],
@@ -118,10 +118,12 @@ export default grammar({
         seq($._entitySeparator, $.NDataDecl),
         alias($._referencedNotation, $.NDataDecl)
       ))),
-      seq(alias($._externalIdEndingInReference, $.ExternalID), O(seq(O($._S), choice($.NDataDecl, $.Name))))
+      seq(alias($._externalIdEndingInReference, $.ExternalID), O(seq(O($._S), choice($.NDataDecl, alias($._notationName, $.NDataDecl)))))
     ),
 
-    _referencedNotation: $ => seq($._entityReferences, O($._S), $.Name, O($._entityReferences)),
+    _referencedNotation: $ => seq($._entityReferences, O($._S), $._notationName),
+
+    _notationName: $ => seq($.Name, O($._entityReferences)),
 
     ExternalID: $ => choice(
       $._externalIdEndingInReference,
@@ -142,7 +144,7 @@ export default grammar({
     ),
 
     NDataDecl: $ => choice(
-      prec.dynamic(1, seq('NDATA', $._entitySeparator, $.Name, O($._entityReferences))),
+      prec.dynamic(1, seq('NDATA', $._entitySeparator, $._notationName)),
       seq('NDATA', $._entityReferences)
     ),
 

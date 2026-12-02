@@ -1557,19 +1557,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "Name"
-              },
-              {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "_entityReferences"
-                  },
-                  {
-                    "type": "BLANK"
-                  }
-                ]
+                "name": "_notationName"
               }
             ]
           }
@@ -2715,8 +2703,13 @@
                           "name": "NDataDecl"
                         },
                         {
-                          "type": "SYMBOL",
-                          "name": "Name"
+                          "type": "ALIAS",
+                          "content": {
+                            "type": "SYMBOL",
+                            "name": "_notationName"
+                          },
+                          "named": true,
+                          "value": "NDataDecl"
                         }
                       ]
                     }
@@ -2750,6 +2743,15 @@
             }
           ]
         },
+        {
+          "type": "SYMBOL",
+          "name": "_notationName"
+        }
+      ]
+    },
+    "_notationName": {
+      "type": "SEQ",
+      "members": [
         {
           "type": "SYMBOL",
           "name": "Name"
@@ -3174,7 +3176,7 @@
   "extras": [],
   "conflicts": [
     [
-      "_referencedNotation"
+      "_notationName"
     ],
     [
       "_generalExternalDefinition",
