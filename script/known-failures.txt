@@ -115,10 +115,7 @@ examples/libxml2/test/valid/REC-xml-19980210.xml
 examples/libxml2/test/valid/dtds/766956.dtd
 examples/libxml2/test/valid/dtds/cond_sect2.dtd
 examples/libxml2/test/valid/dtds/pe-in-text-decl.dtd
-examples/libxml2/test/valid/dtds/pe-test.dtd
 examples/libxml2/test/valid/index.xml
-examples/libxml2/test/valid/t4.dtd
-examples/libxml2/test/valid/t4a.dtd
 examples/maven/maven-core/src/test/resources-project-builder/pom-encoding/latin-1/pom.xml
 examples/maven/maven-core/src/test/resources/projects/bad-project.xml
 examples/maven/maven-embedder/src/test/error-reporting-projects/ext-realm-error/ext/src/main/resources/META-INF/plexus/components.xml
