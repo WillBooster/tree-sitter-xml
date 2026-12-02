@@ -292,13 +292,7 @@ export const rules = (allowParameterReferences) => {
       $._S,
       reference($, $.Name),
       $._S,
-      choice(
-        $.EntityValue,
-        seq(
-          $.ExternalID,
-          O($.NDataDecl)
-        )
-      ),
+      reference($, $.EntityValue, seq($.ExternalID, O($.NDataDecl))),
       O($._S),
       '>'
     ),
@@ -309,12 +303,9 @@ export const rules = (allowParameterReferences) => {
       $._S,
       '%',
       $._S,
-      $.Name,
+      reference($, $.Name),
       $._S,
-      choice(
-        $.EntityValue,
-        $.ExternalID
-      ),
+      reference($, $.EntityValue, $.ExternalID),
       O($._S),
       '>'
     ),

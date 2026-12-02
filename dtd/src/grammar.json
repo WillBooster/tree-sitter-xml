@@ -1423,6 +1423,10 @@
                   ]
                 }
               ]
+            },
+            {
+              "type": "SYMBOL",
+              "name": "PEReference"
             }
           ]
         },
@@ -1468,8 +1472,17 @@
           "name": "_S"
         },
         {
-          "type": "SYMBOL",
-          "name": "Name"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "Name"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "PEReference"
+            }
+          ]
         },
         {
           "type": "SYMBOL",
@@ -1485,6 +1498,10 @@
             {
               "type": "SYMBOL",
               "name": "ExternalID"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "PEReference"
             }
           ]
         },
