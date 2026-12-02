@@ -33,6 +33,8 @@ export default grammar({
   ],
 
   conflicts: $ => [
+    [$._entityName, $._externalIdEndingInLiteral, $._externalIdEndingInReference],
+    [$.NDataDecl, $._entityName],
     [$.ExternalID, $._generalExternalDefinition, $._referencedNotation],
     [$.ExternalID, $._generalExternalDefinition],
     [$._notationName],
@@ -43,14 +45,12 @@ export default grammar({
     [$._externalIdEndingInLiteral, $._externalIdEndingInReference],
     [$.NDataDecl],
     [$.ExternalID],
-    [$._entityFragment, $._externalIdEndingInLiteral, $._externalIdEndingInReference],
     [$._fragmentSystemLiteral, $._fragmentPublicLiteral],
     [$._fragmentSystemLiteral, $._fragmentPublicLiteral, $.EntityValue],
     [$._fragmentSystemLiteral, $.EntityValue],
     [$.AttlistDecl, $.AttDef],
     [$._referencedEntityBody, $.PEDecl],
     [$._entityFragment, $._notationAfterSystemLiteral],
-    [$._entityFragment, $.NDataDecl],
     [$._parameterInclude, $._parameterIgnore]
   ],
 
@@ -101,15 +101,14 @@ export default grammar({
       O(choice(
         $._entityFragment,
         prec.dynamic(5, seq($._generalExternalDefinition, O($._S))),
-        prec.dynamic(1, seq(choice($.NDataDecl, $._notationAfterSystemLiteral), repeat(choice($._S, $.PEReference))))
+        prec.dynamic(1, seq(choice($.NDataDecl, $._notationAfterSystemLiteral), O($._S)))
       ))
     ),
 
     _referencedParameterBody: $ => seq(...referencePrefix($), O($._entityFragment)),
 
     _entityFragment: $ => choice(
-      $.Name,
-      alias(choice('PUBLIC', 'SYSTEM', 'NDATA'), $.Name),
+      $._entityName,
       $.EntityValue,
       $._publicAndSystemLiterals,
       prec.dynamic(-1, alias($._fragmentSystemLiteral, $.SystemLiteral)),
@@ -127,7 +126,9 @@ export default grammar({
 
     _referencedNotation: $ => seq($._entityReferences, O($._S), $._notationName),
 
-    _notationName: $ => seq($.Name, O($._entityReferences)),
+    _notationName: $ => seq($._entityName, O($._entityReferences)),
+
+    _entityName: $ => choice($.Name, alias(choice('PUBLIC', 'SYSTEM', 'NDATA'), $.Name)),
 
     ExternalID: $ => choice(
       $._externalIdEndingInReference,
@@ -148,8 +149,8 @@ export default grammar({
     ),
 
     NDataDecl: $ => choice(
-      prec.dynamic(1, seq('NDATA', $._entitySeparator, $._notationName)),
-      seq('NDATA', $._entityReferences)
+      prec.dynamic(6, seq('NDATA', $._entitySeparator, $._notationName)),
+      prec.dynamic(1, seq('NDATA', $._entityReferences))
     ),
 
     _entitySeparator: $ => repeat1(choice($._S, $.PEReference)),

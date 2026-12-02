@@ -1543,7 +1543,7 @@
       "members": [
         {
           "type": "PREC_DYNAMIC",
-          "value": 1,
+          "value": 6,
           "content": {
             "type": "SEQ",
             "members": [
@@ -1563,17 +1563,21 @@
           }
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "NDATA"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "_entityReferences"
-            }
-          ]
+          "type": "PREC_DYNAMIC",
+          "value": 1,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "NDATA"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_entityReferences"
+              }
+            ]
+          }
         }
       ]
     },
@@ -2493,20 +2497,16 @@
                         ]
                       },
                       {
-                        "type": "REPEAT",
-                        "content": {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "SYMBOL",
-                              "name": "_S"
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "PEReference"
-                            }
-                          ]
-                        }
+                        "type": "CHOICE",
+                        "members": [
+                          {
+                            "type": "SYMBOL",
+                            "name": "_S"
+                          },
+                          {
+                            "type": "BLANK"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -2579,29 +2579,7 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "Name"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "PUBLIC"
-              },
-              {
-                "type": "STRING",
-                "value": "SYSTEM"
-              },
-              {
-                "type": "STRING",
-                "value": "NDATA"
-              }
-            ]
-          },
-          "named": true,
-          "value": "Name"
+          "name": "_entityName"
         },
         {
           "type": "SYMBOL",
@@ -2779,7 +2757,7 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "Name"
+          "name": "_entityName"
         },
         {
           "type": "CHOICE",
@@ -2792,6 +2770,37 @@
               "type": "BLANK"
             }
           ]
+        }
+      ]
+    },
+    "_entityName": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "Name"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "PUBLIC"
+              },
+              {
+                "type": "STRING",
+                "value": "SYSTEM"
+              },
+              {
+                "type": "STRING",
+                "value": "NDATA"
+              }
+            ]
+          },
+          "named": true,
+          "value": "Name"
         }
       ]
     },
@@ -3201,6 +3210,15 @@
   "extras": [],
   "conflicts": [
     [
+      "_entityName",
+      "_externalIdEndingInLiteral",
+      "_externalIdEndingInReference"
+    ],
+    [
+      "NDataDecl",
+      "_entityName"
+    ],
+    [
       "ExternalID",
       "_generalExternalDefinition",
       "_referencedNotation"
@@ -3238,11 +3256,6 @@
       "ExternalID"
     ],
     [
-      "_entityFragment",
-      "_externalIdEndingInLiteral",
-      "_externalIdEndingInReference"
-    ],
-    [
       "_fragmentSystemLiteral",
       "_fragmentPublicLiteral"
     ],
@@ -3266,10 +3279,6 @@
     [
       "_entityFragment",
       "_notationAfterSystemLiteral"
-    ],
-    [
-      "_entityFragment",
-      "NDataDecl"
     ],
     [
       "_parameterInclude",
