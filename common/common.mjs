@@ -164,7 +164,7 @@ export const rules = (allowParameterReferences) => {
           reference($, $.Name),
         ),
         O($._S),
-        ...externalOnly(() => rseq($.PEReference, O($._S))),
+        ...(allowParameterReferences ? [rseq($.PEReference, O($._S))] : []),
         ')',
         '*'
       ),
@@ -173,7 +173,7 @@ export const rules = (allowParameterReferences) => {
         O($._S),
         reference($, '#PCDATA'),
         O($._S),
-        ...externalOnly(() => rseq($.PEReference, O($._S))),
+        ...(allowParameterReferences ? [rseq($.PEReference, O($._S))] : []),
         ')'
       ))
     ),
@@ -198,7 +198,7 @@ export const rules = (allowParameterReferences) => {
         O($._S),
         $._cp
       ),
-      ...externalOnly(() => rseq(O($._S), $.PEReference)),
+      ...(allowParameterReferences ? [rseq(O($._S), $.PEReference)] : []),
       O($._S),
       ')'
     ))),
@@ -210,7 +210,7 @@ export const rules = (allowParameterReferences) => {
       reference($, $.Name),
       repeat(choice(
         $.AttDef,
-        ...externalOnly(() => seq($._S, $.PEReference))
+        ...(allowParameterReferences ? [seq($._S, $.PEReference)] : [])
       )),
       O($._S),
       '>'
