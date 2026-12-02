@@ -141,9 +141,10 @@ export default grammar({
       $._entityReferences
     ),
 
-    NDataDecl: $ => seq('NDATA', choice(
-      seq($._entitySeparator, $.Name, O($._entityReferences)), $._entityReferences
-    )),
+    NDataDecl: $ => choice(
+      prec.dynamic(1, seq('NDATA', $._entitySeparator, $.Name, O($._entityReferences))),
+      seq('NDATA', $._entityReferences)
+    ),
 
     _entitySeparator: $ => repeat1(choice($._S, $.PEReference)),
 
