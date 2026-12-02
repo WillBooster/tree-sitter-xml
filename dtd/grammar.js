@@ -102,12 +102,14 @@ export default grammar({
       prec.dynamic(4, $.ExternalID)
     ),
 
+    _entitySeparator: $ => repeat1(choice($._S, $.PEReference)),
+
     _notationAfterSystemLiteral: $ => prec.dynamic(2, seq(
-      alias($._fragmentSystemLiteral, $.SystemLiteral), $._S, $.NDataDecl
+      alias($._fragmentSystemLiteral, $.SystemLiteral), $._entitySeparator, $.NDataDecl
     )),
 
     _publicAndSystemLiterals: $ => prec.dynamic(3, seq(
-      alias($._fragmentPublicLiteral, $.PubidLiteral), $._S, alias($._fragmentSystemLiteral, $.SystemLiteral)
+      alias($._fragmentPublicLiteral, $.PubidLiteral), $._entitySeparator, alias($._fragmentSystemLiteral, $.SystemLiteral)
     )),
 
     _fragmentSystemLiteral: $ => choice(...['"', "'"].map(q => seq(
