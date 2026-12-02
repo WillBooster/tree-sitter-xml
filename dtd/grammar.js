@@ -34,6 +34,8 @@ export default grammar({
   ],
 
   conflicts: $ => [
+    [$._notationAfterLiteral, $._referencedNotation],
+    [$.ExternalID, $._generalExternalDefinition, $._notationAfterLiteral, $._referencedNotation],
     [$._entityName, $._externalIdEndingInLiteral, $._externalIdEndingInReference],
     [$.NDataDecl, $._entityName],
     [$.ExternalID, $._generalExternalDefinition, $._referencedNotation],
@@ -51,7 +53,7 @@ export default grammar({
     [$._fragmentSystemLiteral, $.EntityValue],
     [$.AttlistDecl, $.AttDef],
     [$._referencedEntityBody, $.PEDecl],
-    [$._entityFragment, $._notationAfterSystemLiteral],
+    [$._entityFragment, $._notationWithIdentifierLiterals],
     [$._parameterInclude, $._parameterIgnore]
   ],
 
@@ -102,7 +104,7 @@ export default grammar({
       O(choice(
         $._entityFragment,
         prec.dynamic(5, seq($._generalExternalDefinition, O($._S))),
-        prec.dynamic(1, seq(choice($.NDataDecl, $._notationAfterSystemLiteral), O($._S)))
+        prec.dynamic(1, seq(choice($.NDataDecl, $._notationWithIdentifierLiterals), O($._S)))
       ))
     ),
 
@@ -120,12 +122,13 @@ export default grammar({
     ),
 
     _generalExternalDefinition: $ => choice(
-      seq(alias($._externalIdEndingInLiteral, $.ExternalID), O(choice(
-        $._entityReferences,
-        seq($._entitySeparator, $.NDataDecl),
-        alias($._referencedNotation, $.NDataDecl)
-      ))),
+      seq(alias($._externalIdEndingInLiteral, $.ExternalID), O(choice($._entityReferences, $._notationAfterLiteral))),
       seq(alias($._externalIdEndingInReference, $.ExternalID), O(seq(O($._S), choice($.NDataDecl, alias($._notationName, $.NDataDecl)))))
+    ),
+
+    _notationAfterLiteral: $ => choice(
+      seq($._entitySeparator, $.NDataDecl),
+      alias($._referencedNotation, $.NDataDecl)
     ),
 
     _referencedNotation: $ => seq($._entityReferences, O($._S), $._notationName),
@@ -161,8 +164,8 @@ export default grammar({
 
     _entityReferences: $ => repeat1(seq(O($._S), $.PEReference)),
 
-    _notationAfterSystemLiteral: $ => prec.dynamic(2, seq(
-      alias($._fragmentSystemLiteral, $.SystemLiteral), $._entitySeparator, $.NDataDecl
+    _notationWithIdentifierLiterals: $ => prec.dynamic(2, seq(
+      choice(alias($._fragmentSystemLiteral, $.SystemLiteral), $._publicAndSystemLiterals), $._notationAfterLiteral
     )),
 
     _publicAndSystemLiterals: $ => prec.dynamic(3, seq(

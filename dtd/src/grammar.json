@@ -2492,7 +2492,7 @@
                           },
                           {
                             "type": "SYMBOL",
-                            "name": "_notationAfterSystemLiteral"
+                            "name": "_notationWithIdentifierLiterals"
                           }
                         ]
                       },
@@ -2646,26 +2646,8 @@
                       "name": "_entityReferences"
                     },
                     {
-                      "type": "SEQ",
-                      "members": [
-                        {
-                          "type": "SYMBOL",
-                          "name": "_entitySeparator"
-                        },
-                        {
-                          "type": "SYMBOL",
-                          "name": "NDataDecl"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "ALIAS",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "_referencedNotation"
-                      },
-                      "named": true,
-                      "value": "NDataDecl"
+                      "type": "SYMBOL",
+                      "name": "_notationAfterLiteral"
                     }
                   ]
                 },
@@ -2732,6 +2714,33 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    "_notationAfterLiteral": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_entitySeparator"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "NDataDecl"
+            }
+          ]
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_referencedNotation"
+          },
+          "named": true,
+          "value": "NDataDecl"
         }
       ]
     },
@@ -2978,28 +2987,33 @@
         ]
       }
     },
-    "_notationAfterSystemLiteral": {
+    "_notationWithIdentifierLiterals": {
       "type": "PREC_DYNAMIC",
       "value": 2,
       "content": {
         "type": "SEQ",
         "members": [
           {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_fragmentSystemLiteral"
-            },
-            "named": true,
-            "value": "SystemLiteral"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_fragmentSystemLiteral"
+                },
+                "named": true,
+                "value": "SystemLiteral"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_publicAndSystemLiterals"
+              }
+            ]
           },
           {
             "type": "SYMBOL",
-            "name": "_entitySeparator"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "NDataDecl"
+            "name": "_notationAfterLiteral"
           }
         ]
       }
@@ -3218,6 +3232,16 @@
   "extras": [],
   "conflicts": [
     [
+      "_notationAfterLiteral",
+      "_referencedNotation"
+    ],
+    [
+      "ExternalID",
+      "_generalExternalDefinition",
+      "_notationAfterLiteral",
+      "_referencedNotation"
+    ],
+    [
       "_entityName",
       "_externalIdEndingInLiteral",
       "_externalIdEndingInReference"
@@ -3286,7 +3310,7 @@
     ],
     [
       "_entityFragment",
-      "_notationAfterSystemLiteral"
+      "_notationWithIdentifierLiterals"
     ],
     [
       "_parameterInclude",
