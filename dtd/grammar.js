@@ -34,6 +34,9 @@ export default grammar({
   ],
 
   conflicts: $ => [
+    [$._referencedGeneralDefinition, $._entityName],
+    [$.EntityDecl, $._referencedEntityBody],
+    [$.PEDecl, $.EntityDecl, $._referencedEntityBody],
     [$._referencedGeneralDefinition, $._referencedEntityBody],
     [$._notationAfterLiteral, $._referencedNotation],
     [$.ExternalID, $._generalExternalDefinition, $._notationAfterLiteral, $._referencedNotation],
@@ -98,11 +101,20 @@ export default grammar({
 
     _parameterIgnore: $ => $.PEReference,
 
-    EntityDecl: $ => seq('<!', 'ENTITY', O($._S), $._referencedEntityBody, '>'),
+    EntityDecl: $ => seq('<!', 'ENTITY', O($._S), choice(
+      $._referencedEntityBody,
+      seq($._entityReferences, O($._S), choice(
+        prec.dynamic(1, seq(alias($._entityName, $.NDataDecl), O($._S))),
+        seq($._entityName, O($._S), $._referencedGeneralDefinition)
+      ))
+    ), '>'),
 
     _referencedGeneralDefinition: $ => choice(
       $._referencedEntityBody,
-      prec.dynamic(1, seq($._entityReferences, O($._S), alias($._notationName, $.NDataDecl), O($._S)))
+      seq($._entityReferences, O($._S), choice(
+        prec.dynamic(1, alias($._notationName, $.NDataDecl)),
+        prec.dynamic(6, seq(alias(choice('SYSTEM', 'PUBLIC'), $.Name), $._entityReferences))
+      ), O($._S))
     ),
 
     _referencedEntityBody: $ => seq(
