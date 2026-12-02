@@ -81,13 +81,14 @@ export default grammar({
     EntityDecl: $ => seq('<!', 'ENTITY', O($._S), $._referencedEntityBody, '>'),
 
     _referencedEntityBody: $ => seq(
-      $.PEReference,
-      repeat(seq(O($._entityFragment), choice($._S, $.PEReference))),
-      O($._entityFragment)
+      ...referencePrefix($),
+      O(choice($._entityFragment, prec.dynamic(1, seq($.NDataDecl, repeat(choice($._S, $.PEReference))))))
     ),
 
+    _referencedParameterBody: $ => seq(...referencePrefix($), O($._entityFragment)),
+
     _entityFragment: $ => choice(
-      $.Name, alias(choice('PUBLIC', 'SYSTEM', 'NDATA'), $.Name), $.EntityValue, prec.dynamic(1, $.ExternalID), prec.dynamic(1, $.NDataDecl)
+      $.Name, alias(choice('PUBLIC', 'SYSTEM', 'NDATA'), $.Name), $.EntityValue, prec.dynamic(1, $.ExternalID)
     ),
 
     Ignore: $ => repeat1($._ignore_content),
@@ -95,3 +96,9 @@ export default grammar({
     ...c.rules(true)
   }
 });
+
+
+/** @param {GrammarSymbols<any>} $ */
+function referencePrefix($) {
+  return [$.PEReference, repeat(seq(O($._entityFragment), choice($._S, $.PEReference)))];
+}

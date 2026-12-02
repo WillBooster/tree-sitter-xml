@@ -416,10 +416,6 @@
           "named": true
         },
         {
-          "type": "NDataDecl",
-          "named": true
-        },
-        {
           "type": "Name",
           "named": true
         },
