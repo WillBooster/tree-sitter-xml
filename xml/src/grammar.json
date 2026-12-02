@@ -1830,8 +1830,17 @@
                           "type": "CHOICE",
                           "members": [
                             {
-                              "type": "SYMBOL",
-                              "name": "NDataDecl"
+                              "type": "SEQ",
+                              "members": [
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "_S"
+                                },
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "NDataDecl"
+                                }
+                              ]
                             },
                             {
                               "type": "BLANK"
@@ -2049,20 +2058,26 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "_S"
-        },
-        {
           "type": "STRING",
           "value": "NDATA"
         },
         {
-          "type": "SYMBOL",
-          "name": "_S"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "Name"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_S"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "Name"
+                }
+              ]
+            }
+          ]
         }
       ]
     },

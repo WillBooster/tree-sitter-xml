@@ -79,7 +79,7 @@ export default grammar({
 
     _referencedEntityBody: $ => seq(
       $.PEReference,
-      repeat(choice($._S, $.PEReference, $.Name, $.EntityValue, $.ExternalID))
+      repeat(choice($._S, $.PEReference, $.Name, $.EntityValue, $.ExternalID, $.NDataDecl))
     ),
 
     Ignore: $ => repeat1($._ignore_content),

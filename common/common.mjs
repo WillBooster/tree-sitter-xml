@@ -292,8 +292,8 @@ export const rules = (allowParameterReferences) => {
     GEDecl: $ => seq(
       '<!', 'ENTITY', $._S, $.Name,
       choice(
-        seq($._S, choice($.EntityValue, seq($.ExternalID, O($.NDataDecl)))),
-        ...externalOnly(() => seq(O($._S), $.PEReference, O($.NDataDecl)))
+        seq($._S, choice($.EntityValue, seq($.ExternalID, O(seq($._S, $.NDataDecl))))),
+        ...externalOnly(() => seq(O($._S), $.PEReference, O(seq(O($._S), $.NDataDecl))))
       ),
       O($._S), '>'
     ),
@@ -315,7 +315,7 @@ export const rules = (allowParameterReferences) => {
       entity_value($, "'", allowParameterReferences)
     ),
 
-    NDataDecl: $ => seq($._S, 'NDATA', $._S, reference($, $.Name)),
+    NDataDecl: $ => seq('NDATA', choice(seq($._S, $.Name), ...externalOnly(() => seq(O($._S), $.PEReference)))),
 
     NotationDecl: $ => seq(
       '<!',

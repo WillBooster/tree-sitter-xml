@@ -315,6 +315,10 @@
               {
                 "type": "SYMBOL",
                 "name": "ExternalID"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "NDataDecl"
               }
             ]
           }
@@ -1485,8 +1489,17 @@
                           "type": "CHOICE",
                           "members": [
                             {
-                              "type": "SYMBOL",
-                              "name": "NDataDecl"
+                              "type": "SEQ",
+                              "members": [
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "_S"
+                                },
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "NDataDecl"
+                                }
+                              ]
                             },
                             {
                               "type": "BLANK"
@@ -1522,8 +1535,25 @@
                   "type": "CHOICE",
                   "members": [
                     {
-                      "type": "SYMBOL",
-                      "name": "NDataDecl"
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "SYMBOL",
+                              "name": "_S"
+                            },
+                            {
+                              "type": "BLANK"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "NDataDecl"
+                        }
+                      ]
                     },
                     {
                       "type": "BLANK"
@@ -1787,27 +1817,45 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "_S"
-        },
-        {
           "type": "STRING",
           "value": "NDATA"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_S"
         },
         {
           "type": "CHOICE",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "Name"
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_S"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "Name"
+                }
+              ]
             },
             {
-              "type": "SYMBOL",
-              "name": "PEReference"
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "_S"
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "PEReference"
+                }
+              ]
             }
           ]
         }
