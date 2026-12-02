@@ -1407,8 +1407,17 @@
               "type": "SEQ",
               "members": [
                 {
-                  "type": "SYMBOL",
-                  "name": "ExternalID"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "ExternalID"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "PEReference"
+                    }
+                  ]
                 },
                 {
                   "type": "CHOICE",
@@ -1423,10 +1432,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "type": "SYMBOL",
-              "name": "PEReference"
             }
           ]
         },
