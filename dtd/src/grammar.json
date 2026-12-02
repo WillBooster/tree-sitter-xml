@@ -341,8 +341,17 @@
                     "type": "SEQ",
                     "members": [
                       {
-                        "type": "SYMBOL",
-                        "name": "NDataDecl"
+                        "type": "CHOICE",
+                        "members": [
+                          {
+                            "type": "SYMBOL",
+                            "name": "NDataDecl"
+                          },
+                          {
+                            "type": "SYMBOL",
+                            "name": "_notationAfterSystemLiteral"
+                          }
+                        ]
                       },
                       {
                         "type": "REPEAT",
@@ -460,12 +469,258 @@
           "name": "EntityValue"
         },
         {
+          "type": "SYMBOL",
+          "name": "_publicAndSystemLiterals"
+        },
+        {
           "type": "PREC_DYNAMIC",
-          "value": 1,
+          "value": -1,
+          "content": {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_fragmentSystemLiteral"
+            },
+            "named": true,
+            "value": "SystemLiteral"
+          }
+        },
+        {
+          "type": "PREC_DYNAMIC",
+          "value": 4,
           "content": {
             "type": "SYMBOL",
             "name": "ExternalID"
           }
+        }
+      ]
+    },
+    "_notationAfterSystemLiteral": {
+      "type": "PREC_DYNAMIC",
+      "value": 2,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_fragmentSystemLiteral"
+            },
+            "named": true,
+            "value": "SystemLiteral"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_S"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "NDataDecl"
+          }
+        ]
+      }
+    },
+    "_publicAndSystemLiterals": {
+      "type": "PREC_DYNAMIC",
+      "value": 3,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_fragmentPublicLiteral"
+            },
+            "named": true,
+            "value": "PubidLiteral"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_S"
+          },
+          {
+            "type": "ALIAS",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_fragmentSystemLiteral"
+            },
+            "named": true,
+            "value": "SystemLiteral"
+          }
+        ]
+      }
+    },
+    "_fragmentSystemLiteral": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "\""
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "REPEAT1",
+                    "content": {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "PATTERN",
+                          "value": "[\\u{9}-\\u{a}\\u{d}\\u{20}-\\u{21}\\u{23}-\\u{24}\\u{27}-\\u{d7ff}\\u{e000}-\\u{fffd}\\u{10000}-\\u{10ffff}]+",
+                          "flags": "u"
+                        },
+                        {
+                          "type": "STRING",
+                          "value": "%"
+                        },
+                        {
+                          "type": "STRING",
+                          "value": "&"
+                        }
+                      ]
+                    }
+                  },
+                  "named": true,
+                  "value": "URI"
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            },
+            {
+              "type": "STRING",
+              "value": "\""
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "'"
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "REPEAT1",
+                    "content": {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "PATTERN",
+                          "value": "[\\u{9}-\\u{a}\\u{d}\\u{20}-\\u{24}\\u{28}-\\u{d7ff}\\u{e000}-\\u{fffd}\\u{10000}-\\u{10ffff}]+",
+                          "flags": "u"
+                        },
+                        {
+                          "type": "STRING",
+                          "value": "%"
+                        },
+                        {
+                          "type": "STRING",
+                          "value": "&"
+                        }
+                      ]
+                    }
+                  },
+                  "named": true,
+                  "value": "URI"
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            },
+            {
+              "type": "STRING",
+              "value": "'"
+            }
+          ]
+        }
+      ]
+    },
+    "_fragmentPublicLiteral": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "\""
+            },
+            {
+              "type": "REPEAT",
+              "content": {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "PATTERN",
+                    "value": "[\\u{9}-\\u{a}\\u{d}\\u{20}-\\u{21}\\u{23}-\\u{24}\\u{27}-\\u{d7ff}\\u{e000}-\\u{fffd}\\u{10000}-\\u{10ffff}]+",
+                    "flags": "u"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "%"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "&"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "STRING",
+              "value": "\""
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "'"
+            },
+            {
+              "type": "REPEAT",
+              "content": {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "PATTERN",
+                    "value": "[\\u{9}-\\u{a}\\u{d}\\u{20}-\\u{24}\\u{28}-\\u{d7ff}\\u{e000}-\\u{fffd}\\u{10000}-\\u{10ffff}]+",
+                    "flags": "u"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "%"
+                  },
+                  {
+                    "type": "STRING",
+                    "value": "&"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "STRING",
+              "value": "'"
+            }
+          ]
         }
       ]
     },
@@ -2612,12 +2867,29 @@
   "extras": [],
   "conflicts": [
     [
+      "_fragmentSystemLiteral",
+      "_fragmentPublicLiteral"
+    ],
+    [
+      "_fragmentSystemLiteral",
+      "_fragmentPublicLiteral",
+      "EntityValue"
+    ],
+    [
+      "_fragmentSystemLiteral",
+      "EntityValue"
+    ],
+    [
       "AttlistDecl",
       "AttDef"
     ],
     [
       "_referencedEntityBody",
       "PEDecl"
+    ],
+    [
+      "_entityFragment",
+      "_notationAfterSystemLiteral"
     ],
     [
       "_entityFragment",

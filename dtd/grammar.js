@@ -33,8 +33,12 @@ export default grammar({
   ],
 
   conflicts: $ => [
+    [$._fragmentSystemLiteral, $._fragmentPublicLiteral],
+    [$._fragmentSystemLiteral, $._fragmentPublicLiteral, $.EntityValue],
+    [$._fragmentSystemLiteral, $.EntityValue],
     [$.AttlistDecl, $.AttDef],
     [$._referencedEntityBody, $.PEDecl],
+    [$._entityFragment, $._notationAfterSystemLiteral],
     [$._entityFragment, $.ExternalID],
     [$._entityFragment, $.NDataDecl],
     [$._parameterInclude, $._parameterIgnore]
@@ -82,21 +86,43 @@ export default grammar({
 
     _referencedEntityBody: $ => seq(
       ...referencePrefix($),
-      O(choice($._entityFragment, prec.dynamic(1, seq($.NDataDecl, repeat(choice($._S, $.PEReference))))))
+      O(choice($._entityFragment, prec.dynamic(1, seq(
+        choice($.NDataDecl, $._notationAfterSystemLiteral), repeat(choice($._S, $.PEReference))
+      ))))
     ),
 
     _referencedParameterBody: $ => seq(...referencePrefix($), O($._entityFragment)),
 
     _entityFragment: $ => choice(
-      $.Name, alias(choice('PUBLIC', 'SYSTEM', 'NDATA'), $.Name), $.EntityValue, prec.dynamic(1, $.ExternalID)
+      $.Name,
+      alias(choice('PUBLIC', 'SYSTEM', 'NDATA'), $.Name),
+      $.EntityValue,
+      $._publicAndSystemLiterals,
+      prec.dynamic(-1, alias($._fragmentSystemLiteral, $.SystemLiteral)),
+      prec.dynamic(4, $.ExternalID)
     ),
+
+    _notationAfterSystemLiteral: $ => prec.dynamic(2, seq(
+      alias($._fragmentSystemLiteral, $.SystemLiteral), $._S, $.NDataDecl
+    )),
+
+    _publicAndSystemLiterals: $ => prec.dynamic(3, seq(
+      alias($._fragmentPublicLiteral, $.PubidLiteral), $._S, alias($._fragmentSystemLiteral, $.SystemLiteral)
+    )),
+
+    _fragmentSystemLiteral: $ => choice(...['"', "'"].map(q => seq(
+      q, O(alias(repeat1(choice(c.xmlChars('%&' + q, '+'), '%', '&')), $.URI)), q
+    ))),
+
+    _fragmentPublicLiteral: _ => choice(...['"', "'"].map(q => seq(
+      q, repeat(choice(c.xmlChars('%&' + q, '+'), '%', '&')), q
+    ))),
 
     Ignore: $ => repeat1($._ignore_content),
 
     ...c.rules(true)
   }
 });
-
 
 /** @param {GrammarSymbols<any>} $ */
 function referencePrefix($) {

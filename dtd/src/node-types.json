@@ -210,6 +210,14 @@
         {
           "type": "PEReference",
           "named": true
+        },
+        {
+          "type": "PubidLiteral",
+          "named": true
+        },
+        {
+          "type": "SystemLiteral",
+          "named": true
         }
       ]
     }
@@ -305,6 +313,14 @@
         },
         {
           "type": "PEReference",
+          "named": true
+        },
+        {
+          "type": "PubidLiteral",
+          "named": true
+        },
+        {
+          "type": "SystemLiteral",
           "named": true
         }
       ]
@@ -422,6 +438,14 @@
         {
           "type": "PEReference",
           "named": true
+        },
+        {
+          "type": "PubidLiteral",
+          "named": true
+        },
+        {
+          "type": "SystemLiteral",
+          "named": true
         }
       ]
     }
@@ -486,7 +510,7 @@
     "fields": {},
     "children": {
       "multiple": false,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "URI",
@@ -513,6 +537,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "URI",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "children",
@@ -815,10 +844,6 @@
   },
   {
     "type": "TokenizedType",
-    "named": true
-  },
-  {
-    "type": "URI",
     "named": true
   },
   {
