@@ -100,10 +100,8 @@ const O = optional;
  * @returns {Record<string, ($: GrammarSymbols<any>) => RuleOrLiteral>}
  */
 export const rules = (allowParameterReferences) => {
-  /** @param {() => RuleOrLiteral} rule */
-  const externalOnly = rule => allowParameterReferences ? [rule()] : [];
   /** @param {GrammarSymbols<any>} $ */
-  const parameterReferences = ($) => externalOnly(() => $.PEReference);
+  const parameterReferences = ($) => allowParameterReferences ? [$.PEReference] : [];
   /**
    * @param {GrammarSymbols<any>} $
    * @param {RuleOrLiteral} first
@@ -113,15 +111,6 @@ export const rules = (allowParameterReferences) => {
     const alternatives = [first, ...rest, ...parameterReferences($)];
     return alternatives.length > 1 ? choice(...alternatives) : first;
   };
-  /**
-   * @param {GrammarSymbols<any>} $
-   * @param {RuleOrLiteral} definition
-   * @param {() => RuleOrLiteral} referencedBody
-   */
-  const namedEntityBody = ($, definition, referencedBody) => seq(
-    $._S, $.Name,
-    choice(seq($._S, definition, O($._S)), ...externalOnly(() => seq(O($._S), referencedBody())))
-  );
   return {
     _markupdecl: $ => choice(
       $.elementdecl,
@@ -292,37 +281,7 @@ export const rules = (allowParameterReferences) => {
       ...parameterReferences($)
     ),
 
-    _EntityDecl: $ => choice(
-      $.GEDecl,
-      $.PEDecl,
-      ...externalOnly(() => $.EntityDecl)
-    ),
-
-    GEDecl: $ => seq(
-      '<!', 'ENTITY',
-      namedEntityBody($, choice($.EntityValue, seq($.ExternalID, O(seq($._S, $.NDataDecl)))), () => $._referencedEntityBody),
-      '>'
-    ),
-
-    PEDecl: $ => seq(
-      '<!', 'ENTITY',
-      choice($._S, ...externalOnly(() => seq(O($._S), repeat1(seq($.PEReference, O($._S)))))),
-      '%',
-      choice(
-        namedEntityBody($, choice($.EntityValue, $.ExternalID), () => $._referencedParameterBody),
-        ...externalOnly(() => seq(O($._S), $._referencedParameterBody))
-      ),
-      '>'
-    ),
-
-    EntityValue: $ => choice(
-      entity_value($, '"', allowParameterReferences),
-      entity_value($, "'", allowParameterReferences)
-    ),
-
-    NDataDecl: $ => allowParameterReferences
-      ? prec.right(seq('NDATA', choice(seq($._S, $.Name), seq($._entityReferences, O(seq(O($._S), $.Name))))))
-      : seq('NDATA', $._S, $.Name),
+    ...entityRules(allowParameterReferences),
 
     NotationDecl: $ => seq(
       '<!',
@@ -400,3 +359,60 @@ export const rules = (allowParameterReferences) => {
     _Eq: $ => seq(O($._S), '=', O($._S))
   };
 };
+
+/**
+ * @param {boolean} allowParameterReferences
+ * @returns {Record<string, ($: GrammarSymbols<any>) => RuleOrLiteral>}
+ */
+function entityRules(allowParameterReferences) {
+  /** @param {() => RuleOrLiteral} rule */
+  const externalOnly = rule => allowParameterReferences ? [rule()] : [];
+  /** @param {GrammarSymbols<any>} $ */
+  const literalValue = ($) => seq($.EntityValue, ...externalOnly(() => O($._entityReferences)));
+  /**
+   * @param {GrammarSymbols<any>} $
+   * @param {RuleOrLiteral} definition
+   * @param {() => RuleOrLiteral} referencedBody
+   */
+  const namedEntityBody = ($, definition, referencedBody) => seq(
+    $._S, $.Name,
+    choice(
+      seq($._S, definition, O($._S)),
+      ...externalOnly(() => seq(O($._S), referencedBody()))
+    )
+  );
+  return {
+    _EntityDecl: $ => choice(
+      $.GEDecl,
+      $.PEDecl,
+      ...externalOnly(() => $.EntityDecl)
+    ),
+
+    GEDecl: $ => seq(
+      '<!', 'ENTITY',
+      namedEntityBody($, choice(
+        literalValue($),
+        allowParameterReferences ? $._generalExternalDefinition : seq($.ExternalID, O(seq($._S, $.NDataDecl)))
+      ), () => $._referencedEntityBody),
+      '>'
+    ),
+
+    PEDecl: $ => seq(
+      '<!', 'ENTITY',
+      choice($._S, ...externalOnly(() => seq(O($._S), repeat1(seq($.PEReference, O($._S)))))),
+      '%',
+      choice(
+        namedEntityBody($, choice(literalValue($), $.ExternalID), () => $._referencedParameterBody),
+        ...externalOnly(() => seq(O($._S), $._referencedParameterBody))
+      ),
+      '>'
+    ),
+
+    EntityValue: $ => choice(
+      entity_value($, '"', allowParameterReferences),
+      entity_value($, "'", allowParameterReferences)
+    ),
+
+    NDataDecl: $ => seq('NDATA', $._S, $.Name)
+  };
+}

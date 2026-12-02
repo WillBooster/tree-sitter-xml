@@ -1819,8 +1819,13 @@
                       "type": "CHOICE",
                       "members": [
                         {
-                          "type": "SYMBOL",
-                          "name": "EntityValue"
+                          "type": "SEQ",
+                          "members": [
+                            {
+                              "type": "SYMBOL",
+                              "name": "EntityValue"
+                            }
+                          ]
                         },
                         {
                           "type": "SEQ",
@@ -1930,8 +1935,13 @@
                           "type": "CHOICE",
                           "members": [
                             {
-                              "type": "SYMBOL",
-                              "name": "EntityValue"
+                              "type": "SEQ",
+                              "members": [
+                                {
+                                  "type": "SYMBOL",
+                                  "name": "EntityValue"
+                                }
+                              ]
                             },
                             {
                               "type": "SYMBOL",

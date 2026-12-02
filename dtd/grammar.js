@@ -33,13 +33,21 @@ export default grammar({
   ],
 
   conflicts: $ => [
+    [$._referencedNotation],
+    [$._generalExternalDefinition, $._referencedNotation],
+    [$.PublicID, $._externalIdEndingInLiteral, $._externalIdEndingInReference],
+    [$._generalExternalDefinition],
+    [$._externalIdEndingInReference],
+    [$._externalIdEndingInLiteral, $._externalIdEndingInReference],
+    [$.NDataDecl],
+    [$.ExternalID],
+    [$._entityFragment, $._externalIdEndingInLiteral, $._externalIdEndingInReference],
     [$._fragmentSystemLiteral, $._fragmentPublicLiteral],
     [$._fragmentSystemLiteral, $._fragmentPublicLiteral, $.EntityValue],
     [$._fragmentSystemLiteral, $.EntityValue],
     [$.AttlistDecl, $.AttDef],
     [$._referencedEntityBody, $.PEDecl],
     [$._entityFragment, $._notationAfterSystemLiteral],
-    [$._entityFragment, $.ExternalID],
     [$._entityFragment, $.NDataDecl],
     [$._parameterInclude, $._parameterIgnore]
   ],
@@ -51,6 +59,8 @@ export default grammar({
       O($.TextDecl),
       repeat($._extSubsetDecl)
     ),
+
+    ...c.rules(true),
 
     TextDecl: $ => seq(
       '<?',
@@ -102,6 +112,39 @@ export default grammar({
       prec.dynamic(4, $.ExternalID)
     ),
 
+    _generalExternalDefinition: $ => choice(
+      seq(alias($._externalIdEndingInLiteral, $.ExternalID), O(choice(
+        $._entityReferences,
+        seq($._entitySeparator, $.NDataDecl),
+        alias($._referencedNotation, $.NDataDecl)
+      ))),
+      seq(alias($._externalIdEndingInReference, $.ExternalID), O(seq(O($._S), choice($.NDataDecl, $.Name))))
+    ),
+
+    _referencedNotation: $ => seq($._entityReferences, O($._S), $.Name, O($._entityReferences)),
+
+    ExternalID: $ => choice(
+      $._externalIdEndingInReference,
+      seq($._externalIdEndingInLiteral, O($._entityReferences))
+    ),
+
+    _externalIdEndingInLiteral: $ => choice(
+      seq('SYSTEM', $._entitySeparator, $.SystemLiteral),
+      seq('PUBLIC', choice(
+        seq($._entitySeparator, $.PubidLiteral, $._entitySeparator),
+        seq($._entityReferences, O($._S))
+      ), $.SystemLiteral)
+    ),
+
+    _externalIdEndingInReference: $ => seq(
+      choice('SYSTEM', seq('PUBLIC', O(seq($._entitySeparator, $.PubidLiteral)))),
+      $._entityReferences
+    ),
+
+    NDataDecl: $ => seq('NDATA', choice(
+      seq($._entitySeparator, $.Name, O($._entityReferences)), $._entityReferences
+    )),
+
     _entitySeparator: $ => repeat1(choice($._S, $.PEReference)),
 
     _entityReferences: $ => repeat1(seq(O($._S), $.PEReference)),
@@ -122,9 +165,7 @@ export default grammar({
       q, repeat(choice(c.xmlChars('%&' + q, '+'), '%', '&')), q
     ))),
 
-    Ignore: $ => repeat1($._ignore_content),
-
-    ...c.rules(true)
+    Ignore: $ => repeat1($._ignore_content)
   }
 });
 
