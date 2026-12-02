@@ -34,6 +34,9 @@ export default grammar({
 
   conflicts: $ => [
     [$.AttlistDecl, $.AttDef],
+    [$._referencedEntityBody, $.PEDecl],
+    [$._entityFragment, $.ExternalID],
+    [$._entityFragment, $.NDataDecl],
     [$._parameterInclude, $._parameterIgnore]
   ],
 
@@ -79,7 +82,12 @@ export default grammar({
 
     _referencedEntityBody: $ => seq(
       $.PEReference,
-      repeat(choice($._S, $.PEReference, $.Name, $.EntityValue, $.ExternalID, $.NDataDecl))
+      repeat(seq(O($._entityFragment), choice($._S, $.PEReference))),
+      O($._entityFragment)
+    ),
+
+    _entityFragment: $ => choice(
+      $.Name, alias(choice('PUBLIC', 'SYSTEM', 'NDATA'), $.Name), $.EntityValue, prec.dynamic(1, $.ExternalID), prec.dynamic(1, $.NDataDecl)
     ),
 
     Ignore: $ => repeat1($._ignore_content),

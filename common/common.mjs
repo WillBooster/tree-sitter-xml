@@ -113,6 +113,14 @@ export const rules = (allowParameterReferences) => {
     const alternatives = [first, ...rest, ...parameterReferences($)];
     return alternatives.length > 1 ? choice(...alternatives) : first;
   };
+  /**
+   * @param {GrammarSymbols<any>} $
+   * @param {RuleOrLiteral} definition
+   */
+  const namedEntityBody = ($, definition) => seq(
+    $._S, $.Name,
+    choice(seq($._S, definition, O($._S)), ...externalOnly(() => seq(O($._S), $._referencedEntityBody)))
+  );
   return {
     _markupdecl: $ => choice(
       $.elementdecl,
@@ -290,21 +298,17 @@ export const rules = (allowParameterReferences) => {
     ),
 
     GEDecl: $ => seq(
-      '<!', 'ENTITY', $._S, $.Name,
-      choice(
-        seq($._S, choice($.EntityValue, seq($.ExternalID, O(seq($._S, $.NDataDecl))))),
-        ...externalOnly(() => seq(O($._S), $.PEReference, O(seq(O($._S), $.NDataDecl))))
-      ),
-      O($._S), '>'
+      '<!', 'ENTITY',
+      namedEntityBody($, choice($.EntityValue, seq($.ExternalID, O(seq($._S, $.NDataDecl))))),
+      '>'
     ),
 
     PEDecl: $ => seq(
-      '<!', 'ENTITY', $._S, '%',
+      '<!', 'ENTITY',
+      choice($._S, ...externalOnly(() => seq(O($._S), repeat1(seq($.PEReference, O($._S)))))),
+      '%',
       choice(
-        seq($._S, $.Name, choice(
-          seq($._S, choice($.EntityValue, $.ExternalID)),
-          ...externalOnly(() => seq(O($._S), $.PEReference))
-        ), O($._S)),
+        namedEntityBody($, choice($.EntityValue, $.ExternalID)),
         ...externalOnly(() => seq(O($._S), $._referencedEntityBody))
       ),
       '>'
