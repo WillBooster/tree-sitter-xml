@@ -320,7 +320,9 @@ export const rules = (allowParameterReferences) => {
       entity_value($, "'", allowParameterReferences)
     ),
 
-    NDataDecl: $ => seq('NDATA', choice(seq($._S, $.Name), ...externalOnly(() => seq(O($._S), $.PEReference)))),
+    NDataDecl: $ => allowParameterReferences
+      ? prec.right(seq('NDATA', choice(seq($._S, $.Name), seq($._entityReferences, O(seq(O($._S), $.Name))))))
+      : seq('NDATA', $._S, $.Name),
 
     NotationDecl: $ => seq(
       '<!',

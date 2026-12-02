@@ -104,6 +104,8 @@ export default grammar({
 
     _entitySeparator: $ => repeat1(choice($._S, $.PEReference)),
 
+    _entityReferences: $ => repeat1(seq(O($._S), $.PEReference)),
+
     _notationAfterSystemLiteral: $ => prec.dynamic(2, seq(
       alias($._fragmentSystemLiteral, $.SystemLiteral), $._entitySeparator, $.NDataDecl
     )),

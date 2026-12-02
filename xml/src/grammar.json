@@ -2072,22 +2072,12 @@
           "value": "NDATA"
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "_S"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "Name"
-                }
-              ]
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "_S"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "Name"
         }
       ]
     },
