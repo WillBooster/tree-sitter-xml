@@ -33,6 +33,8 @@ export default grammar({
   ],
 
   conflicts: $ => [
+    [$.ExternalID, $._generalExternalDefinition, $._referencedNotation],
+    [$.ExternalID, $._generalExternalDefinition],
     [$._notationName],
     [$._generalExternalDefinition, $._referencedNotation],
     [$.PublicID, $._externalIdEndingInLiteral, $._externalIdEndingInReference],
@@ -96,9 +98,11 @@ export default grammar({
 
     _referencedEntityBody: $ => seq(
       ...referencePrefix($),
-      O(choice($._entityFragment, prec.dynamic(1, seq(
-        choice($.NDataDecl, $._notationAfterSystemLiteral), repeat(choice($._S, $.PEReference))
-      ))))
+      O(choice(
+        $._entityFragment,
+        prec.dynamic(5, seq($._generalExternalDefinition, O($._S))),
+        prec.dynamic(1, seq(choice($.NDataDecl, $._notationAfterSystemLiteral), repeat(choice($._S, $.PEReference))))
+      ))
     ),
 
     _referencedParameterBody: $ => seq(...referencePrefix($), O($._entityFragment)),

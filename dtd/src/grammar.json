@@ -2450,6 +2450,31 @@
                 },
                 {
                   "type": "PREC_DYNAMIC",
+                  "value": 5,
+                  "content": {
+                    "type": "SEQ",
+                    "members": [
+                      {
+                        "type": "SYMBOL",
+                        "name": "_generalExternalDefinition"
+                      },
+                      {
+                        "type": "CHOICE",
+                        "members": [
+                          {
+                            "type": "SYMBOL",
+                            "name": "_S"
+                          },
+                          {
+                            "type": "BLANK"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "PREC_DYNAMIC",
                   "value": 1,
                   "content": {
                     "type": "SEQ",
@@ -3175,6 +3200,15 @@
   },
   "extras": [],
   "conflicts": [
+    [
+      "ExternalID",
+      "_generalExternalDefinition",
+      "_referencedNotation"
+    ],
+    [
+      "ExternalID",
+      "_generalExternalDefinition"
+    ],
     [
       "_notationName"
     ],
