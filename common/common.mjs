@@ -100,8 +100,10 @@ const O = optional;
  * @returns {Record<string, ($: GrammarSymbols<any>) => RuleOrLiteral>}
  */
 export const rules = (allowParameterReferences) => {
+  /** @param {() => RuleOrLiteral} rule */
+  const externalOnly = rule => allowParameterReferences ? [rule()] : [];
   /** @param {GrammarSymbols<any>} $ */
-  const parameterReferences = ($) => allowParameterReferences ? [$.PEReference] : [];
+  const parameterReferences = ($) => externalOnly(() => $.PEReference);
   /**
    * @param {GrammarSymbols<any>} $
    * @param {RuleOrLiteral} first
@@ -154,7 +156,7 @@ export const rules = (allowParameterReferences) => {
           reference($, $.Name),
         ),
         O($._S),
-        ...(allowParameterReferences ? [rseq($.PEReference, O($._S))] : []),
+        ...externalOnly(() => rseq($.PEReference, O($._S))),
         ')',
         '*'
       ),
@@ -163,7 +165,7 @@ export const rules = (allowParameterReferences) => {
         O($._S),
         reference($, '#PCDATA'),
         O($._S),
-        ...(allowParameterReferences ? [rseq($.PEReference, O($._S))] : []),
+        ...externalOnly(() => rseq($.PEReference, O($._S))),
         ')'
       ))
     ),
@@ -188,7 +190,7 @@ export const rules = (allowParameterReferences) => {
         O($._S),
         $._cp
       ),
-      ...(allowParameterReferences ? [rseq(O($._S), $.PEReference)] : []),
+      ...externalOnly(() => rseq(O($._S), $.PEReference)),
       O($._S),
       ')'
     ))),
@@ -200,7 +202,7 @@ export const rules = (allowParameterReferences) => {
       reference($, $.Name),
       repeat(choice(
         $.AttDef,
-        ...(allowParameterReferences ? [seq($._S, $.PEReference)] : [])
+        ...externalOnly(() => seq($._S, $.PEReference))
       )),
       O($._S),
       '>'
@@ -283,30 +285,28 @@ export const rules = (allowParameterReferences) => {
 
     _EntityDecl: $ => choice(
       $.GEDecl,
-      $.PEDecl
+      $.PEDecl,
+      ...externalOnly(() => $.EntityDecl)
     ),
 
     GEDecl: $ => seq(
-      '<!',
-      'ENTITY',
-      $._S,
-      reference($, $.Name),
-      $._S,
-      choice($.EntityValue, seq(reference($, $.ExternalID), O($.NDataDecl))),
-      O($._S),
-      '>'
+      '<!', 'ENTITY', $._S, $.Name,
+      choice(
+        seq($._S, choice($.EntityValue, seq($.ExternalID, O($.NDataDecl)))),
+        ...externalOnly(() => seq(O($._S), $.PEReference, O($.NDataDecl)))
+      ),
+      O($._S), '>'
     ),
 
     PEDecl: $ => seq(
-      '<!',
-      'ENTITY',
-      $._S,
-      '%',
-      $._S,
-      reference($, $.Name),
-      $._S,
-      reference($, $.EntityValue, $.ExternalID),
-      O($._S),
+      '<!', 'ENTITY', $._S, '%',
+      choice(
+        seq($._S, $.Name, choice(
+          seq($._S, choice($.EntityValue, $.ExternalID)),
+          ...externalOnly(() => seq(O($._S), $.PEReference))
+        ), O($._S)),
+        ...externalOnly(() => seq(O($._S), $._referencedEntityBody))
+      ),
       '>'
     ),
 

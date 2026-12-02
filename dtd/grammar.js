@@ -75,6 +75,13 @@ export default grammar({
 
     _parameterIgnore: $ => $.PEReference,
 
+    EntityDecl: $ => seq('<!', 'ENTITY', O($._S), $._referencedEntityBody, '>'),
+
+    _referencedEntityBody: $ => seq(
+      $.PEReference,
+      repeat(choice($._S, $.PEReference, $.Name, $.EntityValue, $.ExternalID))
+    ),
+
     Ignore: $ => repeat1($._ignore_content),
 
     ...c.rules(true)

@@ -22,6 +22,10 @@
     "named": true,
     "subtypes": [
       {
+        "type": "EntityDecl",
+        "named": true
+      },
+      {
         "type": "GEDecl",
         "named": true
       },
@@ -170,6 +174,33 @@
       "types": [
         {
           "type": "AttValue",
+          "named": true
+        },
+        {
+          "type": "PEReference",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "EntityDecl",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "EntityValue",
+          "named": true
+        },
+        {
+          "type": "ExternalID",
+          "named": true
+        },
+        {
+          "type": "Name",
           "named": true
         },
         {
