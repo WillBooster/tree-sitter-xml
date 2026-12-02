@@ -1230,7 +1230,7 @@
                     },
                     {
                       "type": "SYMBOL",
-                      "name": "_referencedEntityBody"
+                      "name": "_referencedGeneralDefinition"
                     }
                   ]
                 }
@@ -2402,6 +2402,61 @@
         }
       ]
     },
+    "_referencedGeneralDefinition": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_referencedEntityBody"
+        },
+        {
+          "type": "PREC_DYNAMIC",
+          "value": 1,
+          "content": {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_entityReferences"
+              },
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_S"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ]
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_notationName"
+                },
+                "named": true,
+                "value": "NDataDecl"
+              },
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_S"
+                  },
+                  {
+                    "type": "BLANK"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
     "_referencedEntityBody": {
       "type": "SEQ",
       "members": [
@@ -3231,6 +3286,10 @@
   },
   "extras": [],
   "conflicts": [
+    [
+      "_referencedGeneralDefinition",
+      "_referencedEntityBody"
+    ],
     [
       "_notationAfterLiteral",
       "_referencedNotation"

@@ -393,7 +393,7 @@ function entityRules(allowParameterReferences) {
       namedEntityBody($, choice(
         literalValue($),
         allowParameterReferences ? $._generalExternalDefinition : seq($.ExternalID, O(seq($._S, $.NDataDecl)))
-      ), () => $._referencedEntityBody),
+      ), () => $._referencedGeneralDefinition),
       '>'
     ),
 
