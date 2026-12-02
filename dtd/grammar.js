@@ -10,6 +10,7 @@
 import * as c from '../common/common.mjs';
 
 const O = optional;
+const externalIdFragmentPrecedence = 4;
 
 export default grammar({
   name: 'dtd',
@@ -107,12 +108,15 @@ export default grammar({
 
     _referencedParameterBody: $ => seq(...referencePrefix($), O($._entityFragment)),
 
+    // Each unresolved prefix fragment must carry a net penalty, even when it looks like a complete external ID.
+    _prefixFragment: $ => prec.dynamic(-(externalIdFragmentPrecedence + 1), $._entityFragment),
+
     _entityFragment: $ => choice(
       $._entityName,
       $.EntityValue,
       $._publicAndSystemLiterals,
       prec.dynamic(-1, alias($._fragmentSystemLiteral, $.SystemLiteral)),
-      prec.dynamic(4, $.ExternalID)
+      prec.dynamic(externalIdFragmentPrecedence, $.ExternalID)
     ),
 
     _generalExternalDefinition: $ => choice(
@@ -179,5 +183,5 @@ export default grammar({
 
 /** @param {GrammarSymbols<any>} $ */
 function referencePrefix($) {
-  return [$.PEReference, repeat(seq(O($._entityFragment), choice($._S, $.PEReference)))];
+  return [$.PEReference, repeat(seq(O($._prefixFragment), choice($._S, $.PEReference)))];
 }

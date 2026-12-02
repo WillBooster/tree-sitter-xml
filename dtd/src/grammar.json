@@ -2419,7 +2419,7 @@
                 "members": [
                   {
                     "type": "SYMBOL",
-                    "name": "_entityFragment"
+                    "name": "_prefixFragment"
                   },
                   {
                     "type": "BLANK"
@@ -2537,7 +2537,7 @@
                 "members": [
                   {
                     "type": "SYMBOL",
-                    "name": "_entityFragment"
+                    "name": "_prefixFragment"
                   },
                   {
                     "type": "BLANK"
@@ -2573,6 +2573,14 @@
           ]
         }
       ]
+    },
+    "_prefixFragment": {
+      "type": "PREC_DYNAMIC",
+      "value": -5,
+      "content": {
+        "type": "SYMBOL",
+        "name": "_entityFragment"
+      }
     },
     "_entityFragment": {
       "type": "CHOICE",
