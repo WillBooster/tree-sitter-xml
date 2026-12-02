@@ -7,14 +7,16 @@
 
 typedef struct {
     uint32_t offset;
-    uint32_t length;
     uint32_t parent;
 } TagFrame;
+
+#define FRAME_CACHE_SETS 32u
 
 typedef struct {
     Array(TagFrame) frames;
     Array(char) names;
     uint32_t current;
+    uint32_t recent_frames[FRAME_CACHE_SETS][2];
 } Scanner;
 
 static inline uint32_t encode_utf8(int32_t code_point, char out[4]) {
@@ -55,13 +57,17 @@ static inline void append_code_point(Scanner *scanner, int32_t code_point) {
     }
 }
 
+static uint32_t intern_frame(Scanner *scanner, uint32_t offset);
+static bool frame_matches(const Scanner *scanner, uint32_t id, uint32_t name_offset);
+static uint32_t frame_name_end(const Scanner *scanner, uint32_t id, uint32_t names_end);
+
 static bool scan_start_tag_name(Scanner *scanner, TSLexer *lexer) {
     if (!is_valid_name_start_char(lexer->lookahead)) {
         return false;
     }
     if (scanner->frames.capacity == 0) {
-        array_reserve(&scanner->frames, 64);
-        array_reserve(&scanner->names, 256);
+        array_reserve(&scanner->frames, 16);
+        array_reserve(&scanner->names, 64);
     }
 
     uint32_t offset = scanner->names.size;
@@ -72,12 +78,44 @@ static bool scan_start_tag_name(Scanner *scanner, TSLexer *lexer) {
         advance(lexer);
     }
 
-    if (scanner->frames.size == UINT32_MAX) abort();
-    TagFrame frame = {offset, scanner->names.size - offset, scanner->current};
-    array_push(&scanner->frames, frame);
-    scanner->current = scanner->frames.size;
+    scanner->current = intern_frame(scanner, offset);
     lexer->result_symbol = START_TAG_NAME;
     return true;
+}
+
+static uint32_t intern_frame(Scanner *scanner, uint32_t offset) {
+    uint32_t hash = scanner->current;
+    for (uint32_t i = offset; i < scanner->names.size; ++i) {
+        hash = (hash ^ (uint8_t)scanner->names.contents[i]) * 16777619u;
+    }
+    uint32_t *recent = scanner->recent_frames[(hash ^ (hash >> 16)) % FRAME_CACHE_SETS];
+    for (unsigned i = 0; i < 2; ++i) {
+        uint32_t id = recent[i];
+        if (frame_matches(scanner, id, offset)) {
+            recent[i] = recent[0];
+            recent[0] = id;
+            scanner->names.size = offset;
+            return id;
+        }
+    }
+
+    if (scanner->frames.size == UINT32_MAX) abort();
+    array_push(&scanner->frames, ((TagFrame){offset, scanner->current}));
+    recent[1] = recent[0];
+    recent[0] = scanner->frames.size;
+    return scanner->frames.size;
+}
+
+static bool frame_matches(const Scanner *scanner, uint32_t id, uint32_t name_offset) {
+    if (!id) return false;
+    const TagFrame *frame = array_get(&scanner->frames, id - 1);
+    uint32_t length = scanner->names.size - name_offset;
+    return frame->parent == scanner->current && frame_name_end(scanner, id, name_offset) - frame->offset == length &&
+           memcmp(scanner->names.contents + frame->offset, scanner->names.contents + name_offset, length) == 0;
+}
+
+static uint32_t frame_name_end(const Scanner *scanner, uint32_t id, uint32_t names_end) {
+    return id < scanner->frames.size ? scanner->frames.contents[id].offset : names_end;
 }
 
 static inline bool match_code_point(
@@ -114,7 +152,8 @@ static bool scan_end_tag_name(Scanner *scanner, TSLexer *lexer) {
 
     const TagFrame *frame = array_get(&scanner->frames, scanner->current - 1);
     const char *expected = scanner->names.contents + frame->offset;
-    uint32_t expected_len = frame->length;
+    uint32_t end = frame_name_end(scanner, scanner->current, scanner->names.size);
+    uint32_t expected_len = end - frame->offset;
     uint32_t matched = 0;
 
     if (!match_code_point(expected, expected_len, &matched, lexer->lookahead)) {
