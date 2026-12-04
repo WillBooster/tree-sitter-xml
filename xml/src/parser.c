@@ -7,7 +7,6 @@
 #endif
 
 #define TS_GENERATION_PROFILED 1
-#define LANGUAGE_VERSION 0x5742000e
 #define STATE_COUNT 429
 #define LARGE_STATE_COUNT 128
 #define LEX_STATE_COUNT 132
@@ -1114,64 +1113,6 @@ static const uint16_t ts_keyword_lex_table[] = {
   65535, 0, 65535, 0, 65535, 0, 65535, 0, 65535, 0, 65535, 0, 65535, 0, 65535, 0, 
   65535, 0, 65535, 0, 65535, 0, 65535, 0, 65535, 0, 65535, 0, 65535, 0, 65535, 0, 
   65535, 0, 65535, 0, 65535, 0, 65535, 0, 65535, 0, 
-};
-
-static const TSLexerMode ts_lex_modes[] = {
-  [0] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 1, .external_lex_state_after_extra = 1, .reserved_word_set_id = 0},
-  [1] = {.lex_state = 1, .lex_state_after_extra = 1, .external_lex_state = 2, .external_lex_state_after_extra = 2, .reserved_word_set_id = 0},
-  [2] = {.lex_state = 3, .lex_state_after_extra = 3, .external_lex_state = 3, .external_lex_state_after_extra = 3, .reserved_word_set_id = 0},
-  [3] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 5, .external_lex_state_after_extra = 5, .reserved_word_set_id = 0},
-  [4] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 10, .external_lex_state_after_extra = 10, .reserved_word_set_id = 0},
-  [5] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-  [6] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 2, .external_lex_state_after_extra = 2, .reserved_word_set_id = 0},
-  [7] = {.lex_state = 2, .lex_state_after_extra = 2, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-  [8] = {.lex_state = 4, .lex_state_after_extra = 4, .external_lex_state = 4, .external_lex_state_after_extra = 4, .reserved_word_set_id = 0},
-  [9] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 9, .external_lex_state_after_extra = 9, .reserved_word_set_id = 0},
-  [10] = {.lex_state = 1, .lex_state_after_extra = 1, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-  [11] = {.lex_state = 2, .lex_state_after_extra = 2, .external_lex_state = 5, .external_lex_state_after_extra = 5, .reserved_word_set_id = 0},
-  [12] = {.lex_state = 6, .lex_state_after_extra = 6, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-  [13] = {.lex_state = 5, .lex_state_after_extra = 5, .external_lex_state = 4, .external_lex_state_after_extra = 4, .reserved_word_set_id = 0},
-  [14] = {.lex_state = 2, .lex_state_after_extra = 2, .external_lex_state = 6, .external_lex_state_after_extra = 6, .reserved_word_set_id = 0},
-  [15] = {.lex_state = 7, .lex_state_after_extra = 7, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-  [16] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 8, .external_lex_state_after_extra = 8, .reserved_word_set_id = 0},
-  [17] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 7, .external_lex_state_after_extra = 7, .reserved_word_set_id = 0},
-  [18] = {.lex_state = 8, .lex_state_after_extra = 8, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-  [19] = {.lex_state = 3, .lex_state_after_extra = 3, .external_lex_state = 4, .external_lex_state_after_extra = 4, .reserved_word_set_id = 0},
-  [20] = {.lex_state = 9, .lex_state_after_extra = 9, .external_lex_state = 4, .external_lex_state_after_extra = 4, .reserved_word_set_id = 0},
-  [21] = {.lex_state = 39, .lex_state_after_extra = 39, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-  [22] = {.lex_state = 43, .lex_state_after_extra = 43, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-  [23] = {.lex_state = 42, .lex_state_after_extra = 42, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-  [24] = {.lex_state = 44, .lex_state_after_extra = 44, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
-};
-
-static const uint8_t ts_lex_mode_ids[STATE_COUNT] = {
-  0, 1, 2, 1, 2, 1, 3, 4, 5, 5, 6, 6, 2, 2, 1, 7, 
-  5, 7, 5, 7, 5, 8, 8, 3, 3, 3, 3, 4, 1, 5, 9, 5, 
-  6, 6, 6, 8, 5, 7, 1, 6, 6, 5, 5, 5, 2, 2, 2, 1, 
-  5, 5, 5, 9, 1, 1, 3, 5, 7, 5, 7, 8, 10, 10, 10, 8, 
-  6, 11, 12, 12, 5, 5, 7, 5, 7, 13, 13, 13, 5, 5, 1, 1, 
-  5, 7, 5, 5, 14, 10, 7, 1, 2, 10, 1, 5, 2, 5, 7, 5, 
-  12, 3, 12, 5, 7, 6, 2, 2, 2, 2, 7, 14, 11, 5, 5, 5, 
-  5, 5, 7, 1, 5, 10, 7, 5, 7, 10, 10, 5, 10, 5, 7, 5, 
-  10, 1, 6, 6, 1, 5, 6, 5, 6, 10, 7, 5, 5, 5, 15, 5, 
-  10, 10, 16, 10, 10, 16, 10, 2, 17, 5, 5, 13, 7, 1, 1, 1, 
-  6, 11, 2, 6, 13, 3, 5, 18, 5, 5, 5, 5, 6, 10, 7, 10, 
-  5, 5, 5, 5, 5, 5, 5, 7, 5, 7, 5, 5, 5, 6, 6, 2, 
-  5, 2, 1, 1, 7, 1, 1, 1, 7, 5, 5, 5, 5, 5, 5, 8, 
-  8, 13, 11, 5, 5, 7, 5, 10, 10, 10, 7, 5, 5, 7, 5, 5, 
-  7, 5, 5, 5, 5, 5, 7, 7, 1, 1, 1, 1, 1, 1, 6, 6, 
-  6, 6, 1, 2, 5, 5, 2, 2, 2, 19, 20, 19, 19, 8, 19, 20, 
-  19, 8, 20, 19, 8, 19, 1, 5, 1, 1, 1, 1, 1, 1, 1, 1, 
-  1, 1, 1, 1, 7, 7, 7, 7, 6, 19, 6, 5, 6, 20, 6, 7, 
-  5, 5, 5, 5, 5, 7, 7, 5, 5, 7, 7, 5, 5, 5, 5, 5, 
-  5, 5, 19, 6, 6, 19, 20, 20, 5, 5, 5, 5, 5, 3, 5, 5, 
-  5, 5, 5, 7, 5, 5, 5, 5, 5, 5, 5, 5, 5, 7, 5, 5, 
-  7, 5, 21, 5, 5, 5, 7, 5, 5, 10, 5, 5, 5, 5, 5, 5, 
-  5, 5, 10, 21, 5, 5, 5, 5, 5, 21, 5, 5, 5, 5, 5, 5, 
-  7, 5, 5, 5, 5, 5, 5, 5, 7, 7, 5, 5, 22, 5, 5, 7, 
-  5, 5, 5, 5, 5, 21, 5, 15, 7, 5, 5, 5, 5, 21, 5, 23, 
-  5, 5, 5, 5, 5, 5, 5, 5, 10, 10, 5, 24, 5, 5, 21, 5, 
-  17, 5, 5, 5, 5, 5, 7, 5, 5, 5, 7, 7, 5, 
 };
 
 static const uint16_t ts_parse_table[LARGE_STATE_COUNT][TOKEN_COUNT] = {
@@ -3067,6 +3008,64 @@ static const uint32_t ts_small_parse_table_map[] = {
   [SMALL_STATE(428)] = 2147486440,
 };
 
+static const TSLexerMode ts_lex_modes[] = {
+  [0] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 1, .external_lex_state_after_extra = 1, .reserved_word_set_id = 0},
+  [1] = {.lex_state = 1, .lex_state_after_extra = 1, .external_lex_state = 2, .external_lex_state_after_extra = 2, .reserved_word_set_id = 0},
+  [2] = {.lex_state = 3, .lex_state_after_extra = 3, .external_lex_state = 3, .external_lex_state_after_extra = 3, .reserved_word_set_id = 0},
+  [3] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 5, .external_lex_state_after_extra = 5, .reserved_word_set_id = 0},
+  [4] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 10, .external_lex_state_after_extra = 10, .reserved_word_set_id = 0},
+  [5] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+  [6] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 2, .external_lex_state_after_extra = 2, .reserved_word_set_id = 0},
+  [7] = {.lex_state = 2, .lex_state_after_extra = 2, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+  [8] = {.lex_state = 4, .lex_state_after_extra = 4, .external_lex_state = 4, .external_lex_state_after_extra = 4, .reserved_word_set_id = 0},
+  [9] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 9, .external_lex_state_after_extra = 9, .reserved_word_set_id = 0},
+  [10] = {.lex_state = 1, .lex_state_after_extra = 1, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+  [11] = {.lex_state = 2, .lex_state_after_extra = 2, .external_lex_state = 5, .external_lex_state_after_extra = 5, .reserved_word_set_id = 0},
+  [12] = {.lex_state = 6, .lex_state_after_extra = 6, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+  [13] = {.lex_state = 5, .lex_state_after_extra = 5, .external_lex_state = 4, .external_lex_state_after_extra = 4, .reserved_word_set_id = 0},
+  [14] = {.lex_state = 2, .lex_state_after_extra = 2, .external_lex_state = 6, .external_lex_state_after_extra = 6, .reserved_word_set_id = 0},
+  [15] = {.lex_state = 7, .lex_state_after_extra = 7, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+  [16] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 8, .external_lex_state_after_extra = 8, .reserved_word_set_id = 0},
+  [17] = {.lex_state = 0, .lex_state_after_extra = 0, .external_lex_state = 7, .external_lex_state_after_extra = 7, .reserved_word_set_id = 0},
+  [18] = {.lex_state = 8, .lex_state_after_extra = 8, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+  [19] = {.lex_state = 3, .lex_state_after_extra = 3, .external_lex_state = 4, .external_lex_state_after_extra = 4, .reserved_word_set_id = 0},
+  [20] = {.lex_state = 9, .lex_state_after_extra = 9, .external_lex_state = 4, .external_lex_state_after_extra = 4, .reserved_word_set_id = 0},
+  [21] = {.lex_state = 39, .lex_state_after_extra = 39, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+  [22] = {.lex_state = 43, .lex_state_after_extra = 43, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+  [23] = {.lex_state = 42, .lex_state_after_extra = 42, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+  [24] = {.lex_state = 44, .lex_state_after_extra = 44, .external_lex_state = 0, .external_lex_state_after_extra = 0, .reserved_word_set_id = 0},
+};
+
+static const uint8_t ts_lex_mode_ids[STATE_COUNT] = {
+  0, 1, 2, 1, 2, 1, 3, 4, 5, 5, 6, 6, 2, 2, 1, 7, 
+  5, 7, 5, 7, 5, 8, 8, 3, 3, 3, 3, 4, 1, 5, 9, 5, 
+  6, 6, 6, 8, 5, 7, 1, 6, 6, 5, 5, 5, 2, 2, 2, 1, 
+  5, 5, 5, 9, 1, 1, 3, 5, 7, 5, 7, 8, 10, 10, 10, 8, 
+  6, 11, 12, 12, 5, 5, 7, 5, 7, 13, 13, 13, 5, 5, 1, 1, 
+  5, 7, 5, 5, 14, 10, 7, 1, 2, 10, 1, 5, 2, 5, 7, 5, 
+  12, 3, 12, 5, 7, 6, 2, 2, 2, 2, 7, 14, 11, 5, 5, 5, 
+  5, 5, 7, 1, 5, 10, 7, 5, 7, 10, 10, 5, 10, 5, 7, 5, 
+  10, 1, 6, 6, 1, 5, 6, 5, 6, 10, 7, 5, 5, 5, 15, 5, 
+  10, 10, 16, 10, 10, 16, 10, 2, 17, 5, 5, 13, 7, 1, 1, 1, 
+  6, 11, 2, 6, 13, 3, 5, 18, 5, 5, 5, 5, 6, 10, 7, 10, 
+  5, 5, 5, 5, 5, 5, 5, 7, 5, 7, 5, 5, 5, 6, 6, 2, 
+  5, 2, 1, 1, 7, 1, 1, 1, 7, 5, 5, 5, 5, 5, 5, 8, 
+  8, 13, 11, 5, 5, 7, 5, 10, 10, 10, 7, 5, 5, 7, 5, 5, 
+  7, 5, 5, 5, 5, 5, 7, 7, 1, 1, 1, 1, 1, 1, 6, 6, 
+  6, 6, 1, 2, 5, 5, 2, 2, 2, 19, 20, 19, 19, 8, 19, 20, 
+  19, 8, 20, 19, 8, 19, 1, 5, 1, 1, 1, 1, 1, 1, 1, 1, 
+  1, 1, 1, 1, 7, 7, 7, 7, 6, 19, 6, 5, 6, 20, 6, 7, 
+  5, 5, 5, 5, 5, 7, 7, 5, 5, 7, 7, 5, 5, 5, 5, 5, 
+  5, 5, 19, 6, 6, 19, 20, 20, 5, 5, 5, 5, 5, 3, 5, 5, 
+  5, 5, 5, 7, 5, 5, 5, 5, 5, 5, 5, 5, 5, 7, 5, 5, 
+  7, 5, 21, 5, 5, 5, 7, 5, 5, 10, 5, 5, 5, 5, 5, 5, 
+  5, 5, 10, 21, 5, 5, 5, 5, 5, 21, 5, 5, 5, 5, 5, 5, 
+  7, 5, 5, 5, 5, 5, 5, 5, 7, 7, 5, 5, 22, 5, 5, 7, 
+  5, 5, 5, 5, 5, 21, 5, 15, 7, 5, 5, 5, 5, 21, 5, 23, 
+  5, 5, 5, 5, 5, 5, 5, 5, 10, 10, 5, 24, 5, 5, 21, 5, 
+  17, 5, 5, 5, 5, 5, 7, 5, 5, 5, 7, 7, 5, 
+};
+
 static const uint32_t ts_parse_actions[] = {
   [0] = ACTION_LIST(0),
   [1] = ACTION_LIST(1) | RECOVER(),
@@ -3684,6 +3683,7 @@ static const uint32_t ts_parse_actions[] = {
   [750] = REDUCE_RECORD(sym_StringType, 1, 0, 0),
 };
 
+#define LANGUAGE_VERSION 0x5742000e
 enum ts_external_scanner_symbol_identifiers {
   ts_external_token_PITarget = 0,
   ts_external_token__pi_content = 1,
