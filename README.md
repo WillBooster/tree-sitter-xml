@@ -14,7 +14,7 @@ to its authors and contributors. This is not an official release of that project
 
 This fork builds on the grammars of upstream's version 0.7.0 and generates the parsers with the
 [WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator. The generated parsers carry ABI
-`0x5742000e`, which upstream `tree-sitter` runtimes reject, and are tested and supported with `willbooster-tree-sitter`
+`0x5742000e`, which upstream `tree-sitter` runtimes reject, and support `willbooster-tree-sitter`
 and `@willbooster/web-tree-sitter` version 26.3.0 through 27.x. The XML scanner adapts to the generated
 array API with the change upstream itself made after 0.7.0. The parsers differ from upstream's 0.7.0 packages in these
 ways:
