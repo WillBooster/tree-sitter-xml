@@ -109,6 +109,16 @@ test('parameter-selected conditional sections accept either included declaration
   }
 });
 
+test('DTD modules expose declarations selected by an entity supplied by their caller', () => {
+  const tree = dtd.parse('<![%module;[<!ELEMENT root EMPTY>]]>')!;
+  try {
+    expect(tree.rootNode.hasError).toBe(false);
+    expect(tree.rootNode.descendantsOfType('elementdecl').map((node) => node.text)).toEqual(['<!ELEMENT root EMPTY>']);
+  } finally {
+    tree.delete();
+  }
+});
+
 test('unterminated ignored nesting and forbidden XML conditional sections report errors', () => {
   for (const source of ['<![IGNORE[raw', '<![IGNORE[<![nested]]>', '<![IGNORE[raw]]', '<![IGNORE[raw]]> trailing']) {
     const tree = dtd.parse(source)!;

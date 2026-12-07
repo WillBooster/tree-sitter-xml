@@ -63,7 +63,7 @@ static void scan_ignore_delimiter(TSLexer *lexer, unsigned *depth) {
     }
 }
 
-enum EntityMode { UNDECLARED, OPAQUE, INCLUDED };
+enum EntityMode { UNDECLARED, UNRESOLVED, OPAQUE, INCLUDED };
 
 typedef struct {
     uint32_t child[2];
@@ -89,22 +89,49 @@ static void skip_space(TSLexer *lexer) {
     while (is_space(lexer->lookahead)) advance(lexer);
 }
 
-static enum EntityMode read_mode(TSLexer *lexer) {
-    if (!is_space(lexer->lookahead)) return OPAQUE;
+static uint32_t read_entity_name(Scanner *scanner, TSLexer *lexer, bool declaration);
+
+static enum EntityMode read_mode(Scanner *scanner, TSLexer *lexer) {
+    if (!is_space(lexer->lookahead)) return UNRESOLVED;
     skip_space(lexer);
     int32_t quote = lexer->lookahead;
-    if (quote != '\'' && quote != '"') return OPAQUE;
+    if (quote != '\'' && quote != '"') return UNRESOLVED;
     advance(lexer);
     skip_space(lexer);
-    for (const char *s = "INCLUDE"; *s; ++s) {
-        if (lexer->lookahead != *s) return OPAQUE;
+    enum EntityMode mode;
+    if (lexer->lookahead == '%') {
         advance(lexer);
+        if (!is_valid_name_start_char(lexer->lookahead)) return UNRESOLVED;
+        mode = scanner->nodes.contents[read_entity_name(scanner, lexer, false)].mode;
+        if (lexer->lookahead != ';' || mode == UNDECLARED) return UNRESOLVED;
+        advance(lexer);
+    } else {
+        if (lexer->lookahead != 'I') return UNRESOLVED;
+        advance(lexer);
+        mode = lexer->lookahead == 'G' ? OPAQUE : INCLUDED;
+        for (const char *s = mode == OPAQUE ? "GNORE" : "NCLUDE"; *s; ++s) {
+            if (lexer->lookahead != *s) return UNRESOLVED;
+            advance(lexer);
+        }
     }
     skip_space(lexer);
-    if (lexer->lookahead != quote) return OPAQUE;
+    if (lexer->lookahead != quote) return UNRESOLVED;
     advance(lexer);
     skip_space(lexer);
-    return lexer->lookahead == '>' ? INCLUDED : OPAQUE;
+    return lexer->lookahead == '>' ? mode : UNRESOLVED;
+}
+
+static bool starts_subset(TSLexer *lexer) {
+    if (lexer->lookahead != ';') return false;
+    advance(lexer);
+    skip_space(lexer);
+    if (lexer->lookahead != '[') return false;
+    advance(lexer);
+    skip_space(lexer);
+    if (lexer->lookahead == '%') return true;
+    if (lexer->lookahead != '<') return false;
+    advance(lexer);
+    return lexer->lookahead == '!' || lexer->lookahead == '?';
 }
 
 static uint32_t append_node(Scanner *scanner, EntityNode node) {
@@ -112,19 +139,19 @@ static uint32_t append_node(Scanner *scanner, EntityNode node) {
     return scanner->nodes.size - 1;
 }
 
-static uint32_t read_entity_name(Scanner *scanner, TSLexer *lexer, bool declaration);
-
 static bool scan_entity_name(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     if (!is_valid_name_start_char(lexer->lookahead)) return false;
     bool declaration = valid_symbols[PARAMETER_NAME];
     uint32_t id = read_entity_name(scanner, lexer, declaration);
+    lexer->mark_end(lexer);
     EntityNode leaf = scanner->nodes.contents[id];
     if (!declaration) {
-        lexer->result_symbol = leaf.mode == INCLUDED ? INCLUDE_NAME : OPAQUE_NAME;
+        bool included = leaf.mode == INCLUDED || (leaf.mode != OPAQUE && starts_subset(lexer));
+        lexer->result_symbol = included ? INCLUDE_NAME : OPAQUE_NAME;
         return valid_symbols[lexer->result_symbol];
     }
     if (leaf.mode == UNDECLARED) {
-        leaf.mode = read_mode(lexer);
+        leaf.mode = read_mode(scanner, lexer);
         id = append_node(scanner, leaf);
         // Competing parse branches can restore an earlier root, so its name path must stay intact.
         while (scanner->path.size) {
@@ -140,7 +167,7 @@ static bool scan_entity_name(Scanner *scanner, TSLexer *lexer, const bool *valid
 }
 
 static uint32_t read_entity_name(Scanner *scanner, TSLexer *lexer, bool declaration) {
-    scanner->path.size = 0;
+    if (declaration) scanner->path.size = 0;
     uint32_t id = scanner->root;
     do {
         char bytes[4];
@@ -154,7 +181,6 @@ static uint32_t read_entity_name(Scanner *scanner, TSLexer *lexer, bool declarat
         }
         advance(lexer);
     } while (is_valid_name_char(lexer->lookahead));
-    lexer->mark_end(lexer);
     return id;
 }
 

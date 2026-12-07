@@ -36,7 +36,7 @@ ways:
 - NOTATION attribute types accept one or more names separated by single pipes.
 - Content-model groups reject mixed pipe/comma separators; nested groups choose separators independently.
 - External DTD text declarations require encoding and permit an omitted version.
-- Ignored DTD conditional sections preserve opaque text and nested section delimiters. A parameter-selected section exposes declarations when its first local parameter-entity declaration has the literal value `INCLUDE`. Other selectors retain the section body as opaque content.
+- Ignored DTD conditional sections preserve opaque text and nested section delimiters. Parameter-selected sections use the first local declaration of their selector, including references to an earlier selector. When the value is unresolved, a body starting with markup or a parameter reference is parsed as declarations, and other text is preserved as opaque content.
 - Attribute definitions with literal types require a default declaration.
 - External DTD subsets may be empty or end immediately after a text declaration.
 - Nonempty attribute values (`AttValue` and `PseudoAttValue`) and entity values (`EntityValue`) expose their full
