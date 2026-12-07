@@ -1,6 +1,4 @@
 #include "../../common/scanner.h"
-#include "tree_sitter/alloc.h"
-#include <string.h>
 
 static inline bool in_error_recovery(const bool *valid_symbols) {
     return valid_symbols[PI_TARGET] && valid_symbols[PI_CONTENT] && valid_symbols[COMMENT] && valid_symbols[CHAR_REF] &&
@@ -8,19 +6,18 @@ static inline bool in_error_recovery(const bool *valid_symbols) {
 }
 
 static bool scan_ignore_bracket(TSLexer *lexer);
-static void scan_ignore_delimiter(TSLexer *lexer, uint32_t *depth);
+static void scan_ignore_delimiter(TSLexer *lexer, unsigned *depth);
 
-static bool scan_ignore_content(TSLexer *lexer, uint32_t *depth) {
-    uint32_t initial_depth = *depth;
+static bool scan_ignore_content(TSLexer *lexer) {
+    unsigned depth = 0;
     bool has_content = false;
     while (is_valid_xml_char(lexer->lookahead)) {
-        if (lexer->lookahead == ']' && *depth == 0) {
+        if (lexer->lookahead == ']' && depth == 0) {
             if (has_content) break;
             return scan_ignore_bracket(lexer);
         }
-        scan_ignore_delimiter(lexer, depth);
+        scan_ignore_delimiter(lexer, &depth);
         has_content = true;
-        if (*depth != initial_depth) break;
     }
     if (!has_content) return false;
     lexer->result_symbol = IGNORE_CONTENT;
@@ -38,7 +35,7 @@ static bool scan_ignore_bracket(TSLexer *lexer) {
     return true;
 }
 
-static void scan_ignore_delimiter(TSLexer *lexer, uint32_t *depth) {
+static void scan_ignore_delimiter(TSLexer *lexer, unsigned *depth) {
     switch (lexer->lookahead) {
         case '<':
             advance(lexer);
@@ -65,11 +62,12 @@ static void scan_ignore_delimiter(TSLexer *lexer, uint32_t *depth) {
 }
 
 bool tree_sitter_dtd_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
+    (void)payload;
     if (in_error_recovery(valid_symbols))
         return false;
 
     if (valid_symbols[IGNORE_CONTENT])
-        return scan_ignore_content(lexer, payload);
+        return scan_ignore_content(lexer);
 
     if (valid_symbols[CHAR_REF] && lexer->lookahead == '&')
         return scan_char_ref(lexer);
@@ -87,17 +85,18 @@ bool tree_sitter_dtd_external_scanner_scan(void *payload, TSLexer *lexer, const 
     return false;
 }
 
-void *tree_sitter_dtd_external_scanner_create(void) { return ts_calloc(1, sizeof(uint32_t)); }
+void *tree_sitter_dtd_external_scanner_create(void) { return NULL; }
 
-void tree_sitter_dtd_external_scanner_destroy(void *payload) { ts_free(payload); }
+void tree_sitter_dtd_external_scanner_destroy(void *payload) { (void)payload; }
 
 unsigned tree_sitter_dtd_external_scanner_serialize(void *payload, char *buffer) {
-    if (*(uint32_t *)payload == 0) return 0;
-    memcpy(buffer, payload, sizeof(uint32_t));
-    return sizeof(uint32_t);
+    (void)payload;
+    (void)buffer;
+    return 0;
 }
 
 void tree_sitter_dtd_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {
-    if (length == sizeof(uint32_t)) memcpy(payload, buffer, sizeof(uint32_t));
-    else *(uint32_t *)payload = 0;
+    (void)payload;
+    (void)buffer;
+    (void)length;
 }

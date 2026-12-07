@@ -92,9 +92,18 @@ export default grammar({
       choice(
         seq(choice('INCLUDE', $._parameterInclude), O($._S), '[', repeat($._extSubsetDecl)),
         seq('IGNORE', O($._S), '[', O($.Ignore)),
-        seq($._parameterIgnore, O($._S), '[', O(alias($.Ignore, $.ConditionalContent)))
+        seq($._parameterIgnore, O($._S), '[', O($.ConditionalContent))
       ),
       ']]>'
+    ),
+
+    ConditionalContent: $ => repeat1($._conditionalText),
+
+    _conditionalText: $ => choice(
+      c.xmlChars('<]', '+'),
+      '<',
+      ']',
+      seq('<![', repeat($._conditionalText), ']]>')
     ),
 
     _parameterInclude: $ => prec.dynamic(1, $.PEReference),

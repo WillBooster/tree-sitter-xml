@@ -2334,13 +2334,8 @@
                   "type": "CHOICE",
                   "members": [
                     {
-                      "type": "ALIAS",
-                      "content": {
-                        "type": "SYMBOL",
-                        "name": "Ignore"
-                      },
-                      "named": true,
-                      "value": "ConditionalContent"
+                      "type": "SYMBOL",
+                      "name": "ConditionalContent"
                     },
                     {
                       "type": "BLANK"
@@ -2354,6 +2349,51 @@
         {
           "type": "STRING",
           "value": "]]>"
+        }
+      ]
+    },
+    "ConditionalContent": {
+      "type": "REPEAT1",
+      "content": {
+        "type": "SYMBOL",
+        "name": "_conditionalText"
+      }
+    },
+    "_conditionalText": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PATTERN",
+          "value": "[\\u{9}-\\u{a}\\u{d}\\u{20}-\\u{3b}\\u{3d}-\\u{5c}\\u{5e}-\\u{d7ff}\\u{e000}-\\u{fffd}\\u{10000}-\\u{10ffff}]+",
+          "flags": "u"
+        },
+        {
+          "type": "STRING",
+          "value": "<"
+        },
+        {
+          "type": "STRING",
+          "value": "]"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "<!["
+            },
+            {
+              "type": "REPEAT",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_conditionalText"
+              }
+            },
+            {
+              "type": "STRING",
+              "value": "]]>"
+            }
+          ]
         }
       ]
     },
