@@ -1,4 +1,6 @@
 #include "../../common/scanner.h"
+#include "tree_sitter/array.h"
+#include <string.h>
 
 static inline bool in_error_recovery(const bool *valid_symbols) {
     return valid_symbols[PI_TARGET] && valid_symbols[PI_CONTENT] && valid_symbols[COMMENT] && valid_symbols[CHAR_REF] &&
@@ -8,7 +10,9 @@ static inline bool in_error_recovery(const bool *valid_symbols) {
 static bool scan_ignore_bracket(TSLexer *lexer);
 static void scan_ignore_delimiter(TSLexer *lexer, unsigned *depth);
 
-static bool scan_ignore_content(TSLexer *lexer, unsigned depth, bool has_content) {
+static bool scan_ignore_content(TSLexer *lexer) {
+    unsigned depth = 0;
+    bool has_content = false;
     while (is_valid_xml_char(lexer->lookahead)) {
         if (lexer->lookahead == ']' && depth == 0) {
             if (has_content) break;
@@ -59,50 +63,110 @@ static void scan_ignore_delimiter(TSLexer *lexer, unsigned *depth) {
     }
 }
 
+enum EntityMode { UNDECLARED, OPAQUE, INCLUDED };
+
+typedef struct {
+    uint32_t child[2];
+    enum EntityMode mode;
+} EntityNode;
+
+typedef struct {
+    uint32_t parent;
+    bool bit;
+} EntityEdge;
+
+typedef struct {
+    Array(EntityNode) nodes;
+    Array(EntityEdge) path;
+    uint32_t root;
+} Scanner;
+
 static bool is_space(int32_t c) {
     return c == ' ' || c == '\t' || c == '\r' || c == '\n';
 }
 
-static bool scan_nested_parameter_header(TSLexer *lexer, unsigned *depth) {
-    advance_if_eq(lexer, '<');
-    advance_if_eq(lexer, '!');
-    advance_if_eq(lexer, '[');
-    *depth = 1;
+static void skip_space(TSLexer *lexer) {
     while (is_space(lexer->lookahead)) advance(lexer);
-    advance_if_eq(lexer, '%');
-    if (!is_valid_name_start_char(lexer->lookahead)) return false;
-    do advance(lexer); while (is_valid_name_char(lexer->lookahead));
-    advance_if_eq(lexer, ';');
-    while (is_space(lexer->lookahead)) advance(lexer);
-    return lexer->lookahead == '[';
 }
 
-static bool scan_parameter_content(TSLexer *lexer) {
-    bool has_content = false;
-    while (is_space(lexer->lookahead)) {
+static enum EntityMode read_mode(TSLexer *lexer) {
+    if (!is_space(lexer->lookahead)) return OPAQUE;
+    skip_space(lexer);
+    int32_t quote = lexer->lookahead;
+    if (quote != '\'' && quote != '"') return OPAQUE;
+    advance(lexer);
+    skip_space(lexer);
+    for (const char *s = "INCLUDE"; *s; ++s) {
+        if (lexer->lookahead != *s) return OPAQUE;
         advance(lexer);
-        has_content = true;
     }
-    unsigned depth = 0;
-    if (lexer->lookahead == '<') {
-        has_content = true;
-        if (scan_nested_parameter_header(lexer, &depth)) return false;
+    skip_space(lexer);
+    if (lexer->lookahead != quote) return OPAQUE;
+    advance(lexer);
+    skip_space(lexer);
+    return lexer->lookahead == '>' ? INCLUDED : OPAQUE;
+}
+
+static uint32_t append_node(Scanner *scanner, EntityNode node) {
+    array_push(&scanner->nodes, node);
+    return scanner->nodes.size - 1;
+}
+
+static uint32_t read_entity_name(Scanner *scanner, TSLexer *lexer, bool declaration);
+
+static bool scan_entity_name(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
+    if (!is_valid_name_start_char(lexer->lookahead)) return false;
+    bool declaration = valid_symbols[PARAMETER_NAME];
+    uint32_t id = read_entity_name(scanner, lexer, declaration);
+    EntityNode leaf = scanner->nodes.contents[id];
+    if (!declaration) {
+        lexer->result_symbol = leaf.mode == INCLUDED ? INCLUDE_NAME : OPAQUE_NAME;
+        return valid_symbols[lexer->result_symbol];
     }
-    if (!scan_ignore_content(lexer, depth, has_content)) return false;
-    lexer->result_symbol = PARAMETER_CONTENT;
+    if (leaf.mode == UNDECLARED) {
+        leaf.mode = read_mode(lexer);
+        id = append_node(scanner, leaf);
+        // Competing parse branches can restore an earlier root, so its name path must stay intact.
+        while (scanner->path.size) {
+            EntityEdge edge = array_pop(&scanner->path);
+            EntityNode parent = scanner->nodes.contents[edge.parent];
+            parent.child[edge.bit] = id;
+            id = append_node(scanner, parent);
+        }
+        scanner->root = id;
+    }
+    lexer->result_symbol = PARAMETER_NAME;
     return true;
 }
 
+static uint32_t read_entity_name(Scanner *scanner, TSLexer *lexer, bool declaration) {
+    scanner->path.size = 0;
+    uint32_t id = scanner->root;
+    do {
+        char bytes[4];
+        uint32_t size = encode_utf8(lexer->lookahead, bytes);
+        for (uint32_t i = 0; i < size; ++i) {
+            for (unsigned mask = 128; mask; mask >>= 1) {
+                bool bit = ((unsigned char)bytes[i] & mask) != 0;
+                if (declaration) array_push(&scanner->path, ((EntityEdge){id, bit}));
+                id = scanner->nodes.contents[id].child[bit];
+            }
+        }
+        advance(lexer);
+    } while (is_valid_name_char(lexer->lookahead));
+    lexer->mark_end(lexer);
+    return id;
+}
+
 bool tree_sitter_dtd_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
-    (void)payload;
     if (in_error_recovery(valid_symbols))
         return false;
 
-    if (valid_symbols[IGNORE_CONTENT])
-        return scan_ignore_content(lexer, 0, false);
+    if (valid_symbols[PARAMETER_NAME] || valid_symbols[INCLUDE_NAME] || valid_symbols[OPAQUE_NAME])
+        return scan_entity_name(payload, lexer, valid_symbols);
 
-    if (valid_symbols[PARAMETER_CONTENT])
-        return scan_parameter_content(lexer);
+    if (valid_symbols[IGNORE_CONTENT])
+        return scan_ignore_content(lexer);
 
     if (valid_symbols[CHAR_REF] && lexer->lookahead == '&')
         return scan_char_ref(lexer);
@@ -120,18 +184,28 @@ bool tree_sitter_dtd_external_scanner_scan(void *payload, TSLexer *lexer, const 
     return false;
 }
 
-void *tree_sitter_dtd_external_scanner_create(void) { return NULL; }
+void *tree_sitter_dtd_external_scanner_create(void) {
+    Scanner *scanner = ts_calloc(1, sizeof(Scanner));
+    array_push(&scanner->nodes, ((EntityNode){0}));
+    return scanner;
+}
 
-void tree_sitter_dtd_external_scanner_destroy(void *payload) { (void)payload; }
+void tree_sitter_dtd_external_scanner_destroy(void *payload) {
+    Scanner *scanner = payload;
+    array_delete(&scanner->nodes);
+    array_delete(&scanner->path);
+    ts_free(scanner);
+}
 
 unsigned tree_sitter_dtd_external_scanner_serialize(void *payload, char *buffer) {
-    (void)payload;
-    (void)buffer;
-    return 0;
+    Scanner *scanner = payload;
+    if (!scanner->root) return 0;
+    memcpy(buffer, &scanner->root, sizeof(scanner->root));
+    return sizeof(scanner->root);
 }
 
 void tree_sitter_dtd_external_scanner_deserialize(void *payload, const char *buffer, unsigned length) {
-    (void)payload;
-    (void)buffer;
-    (void)length;
+    Scanner *scanner = payload;
+    scanner->root = 0;
+    if (length == sizeof(scanner->root)) memcpy(&scanner->root, buffer, length);
 }

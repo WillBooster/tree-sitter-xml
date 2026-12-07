@@ -21,7 +21,9 @@ export default grammar({
     $.Comment,
     $.CharRef,
     $._ignore_content,
-    $._parameter_content,
+    $._parameter_name,
+    $._include_name,
+    $._opaque_name,
   ],
 
   extras: _ => [],
@@ -59,7 +61,6 @@ export default grammar({
     [$.AttlistDecl, $.AttDef],
     [$._referencedEntityBody, $.PEDecl],
     [$._entityFragment, $._notationWithIdentifierLiterals],
-    [$._parameterInclude, $._parameterIgnore]
   ],
 
   word: $ => $.Name,
@@ -91,21 +92,16 @@ export default grammar({
       '<![',
       O($._S),
       choice(
-        seq('INCLUDE', O($._S), '[', repeat($._extSubsetDecl)),
-        seq($._parameterInclude, O($._S), '[', repeat($._extSubsetDecl), O(alias($._conditionalTail, $.ConditionalContent))),
+        seq(choice('INCLUDE', alias($._parameterInclude, $.PEReference)), O($._S), '[', repeat($._extSubsetDecl)),
         seq('IGNORE', O($._S), '[', O($.Ignore)),
-        seq($._parameterIgnore, O($._S), '[', O($.ConditionalContent))
+        seq(alias($._parameterIgnore, $.PEReference), O($._S), '[', O(alias($.Ignore, $.ConditionalContent)))
       ),
       ']]>'
     ),
 
-    ConditionalContent: $ => seq($._parameter_content, repeat($._ignore_content)),
+    _parameterInclude: $ => seq('%', alias($._include_name, $.Name), ';'),
 
-    _conditionalTail: $ => seq(token(prec(-1, c.xmlChars(' \t\r\n'))), repeat($._ignore_content)),
-
-    _parameterInclude: $ => prec.dynamic(1, $.PEReference),
-
-    _parameterIgnore: $ => $.PEReference,
+    _parameterIgnore: $ => seq('%', alias($._opaque_name, $.Name), ';'),
 
     EntityDecl: $ => seq('<!', 'ENTITY', O($._S), choice(
       $._referencedEntityBody,

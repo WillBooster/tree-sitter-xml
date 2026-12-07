@@ -373,9 +373,10 @@ function entityRules(allowParameterReferences) {
    * @param {GrammarSymbols<any>} $
    * @param {RuleOrLiteral} definition
    * @param {() => RuleOrLiteral} referencedBody
+   * @param {RuleOrLiteral} [name]
    */
-  const namedEntityBody = ($, definition, referencedBody) => seq(
-    $._S, $.Name,
+  const namedEntityBody = ($, definition, referencedBody, name = $.Name) => seq(
+    $._S, name,
     choice(
       seq($._S, definition, O($._S)),
       ...externalOnly(() => seq(O($._S), referencedBody()))
@@ -402,7 +403,8 @@ function entityRules(allowParameterReferences) {
       choice($._S, ...externalOnly(() => seq(O($._S), repeat1(seq($.PEReference, O($._S)))))),
       '%',
       choice(
-        namedEntityBody($, choice(literalValue($), $.ExternalID), () => $._referencedParameterBody),
+        namedEntityBody($, choice(literalValue($), $.ExternalID), () => $._referencedParameterBody,
+          allowParameterReferences ? alias($._parameter_name, $.Name) : $.Name),
         ...externalOnly(() => seq(O($._S), $._referencedParameterBody))
       ),
       '>'

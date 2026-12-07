@@ -19,30 +19,6 @@ typedef struct {
     uint32_t recent_frames[FRAME_CACHE_SETS][2];
 } Scanner;
 
-static inline uint32_t encode_utf8(int32_t code_point, char out[4]) {
-    uint32_t cp = (uint32_t)code_point;
-    if (cp <= 0x7Fu) {
-        out[0] = (char)cp;
-        return 1;
-    }
-    if (cp <= 0x7FFu) {
-        out[0] = (char)(0xC0u | (cp >> 6));
-        out[1] = (char)(0x80u | (cp & 0x3Fu));
-        return 2;
-    }
-    if (cp <= 0xFFFFu) {
-        out[0] = (char)(0xE0u | (cp >> 12));
-        out[1] = (char)(0x80u | ((cp >> 6) & 0x3Fu));
-        out[2] = (char)(0x80u | (cp & 0x3Fu));
-        return 3;
-    }
-    out[0] = (char)(0xF0u | (cp >> 18));
-    out[1] = (char)(0x80u | ((cp >> 12) & 0x3Fu));
-    out[2] = (char)(0x80u | ((cp >> 6) & 0x3Fu));
-    out[3] = (char)(0x80u | (cp & 0x3Fu));
-    return 4;
-}
-
 static inline void append_code_point(Scanner *scanner, int32_t code_point) {
     if ((uint32_t)code_point <= 0x7Fu) {
         if (scanner->names.size == UINT32_MAX) abort();
