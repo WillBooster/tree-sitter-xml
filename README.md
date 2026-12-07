@@ -15,7 +15,7 @@ to its authors and contributors. This is not an official release of that project
 This fork builds on the grammars of upstream's version 0.7.0 and generates the parsers with the
 [WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator. The generated parsers carry ABI
 `0x5742000e`, which upstream `tree-sitter` runtimes reject, and support `willbooster-tree-sitter`
-and `@willbooster/web-tree-sitter` version 26.3.0 through 27.x. The XML scanner adapts to the generated
+and `@willbooster/web-tree-sitter` version 26.3.0 through 27.x or 33.3.1 through 33.x. The XML scanner adapts to the generated
 array API with the change upstream itself made after 0.7.0. The parsers differ from upstream's 0.7.0 packages in these
 ways:
 
@@ -36,7 +36,7 @@ ways:
 - NOTATION attribute types accept one or more names separated by single pipes.
 - Content-model groups reject mixed pipe/comma separators; nested groups choose separators independently.
 - External DTD text declarations require encoding and permit an omitted version.
-- Ignored DTD conditional sections preserve opaque text and nested section delimiters without parsing declarations.
+- Ignored DTD conditional sections preserve opaque text and nested section delimiters. Parameter-selected sections use the first local declaration of their selector, including references to an earlier selector. When the value is unresolved, a body starting with markup or a parameter reference is parsed as declarations, and other text is preserved as opaque content.
 - Attribute definitions with literal types require a default declaration.
 - External DTD subsets may be empty or end immediately after a text declaration.
 - Nonempty attribute values (`AttValue` and `PseudoAttValue`) and entity values (`EntityValue`) expose their full
@@ -59,7 +59,7 @@ new major versions.
 ## Usage
 
 The npm package ships `tree-sitter-xml.wasm` and `tree-sitter-dtd.wasm` for
-[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) version 26.3.0 through 27.x, which runs in Node.js, Bun, browsers, and Cloudflare Workers.
+[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) version 26.3.0 through 27.x or 33.3.1 through 33.x, which runs in Node.js, Bun, browsers, and Cloudflare Workers.
 In Node.js and Bun, load the grammar from its path:
 
 ```js
@@ -108,7 +108,7 @@ In Rust, depend on the [crate](https://crates.io/crates/willbooster-tree-sitter-
 fuzzed with:
 
 ```sh
-cargo add willbooster-tree-sitter@27.0.0 --rename tree-sitter
+cargo add willbooster-tree-sitter@33.3.1 --rename tree-sitter
 cargo add willbooster-tree-sitter-xml --rename tree-sitter-xml
 ```
 
@@ -133,7 +133,7 @@ cargo test
 ```
 
 - Run CLI subcommands through `script/tree-sitter` so the generator and runtime match the version locked in `Cargo.lock` and `package.json`.
-- Run `bun run build/ci` after editing grammars, scanners, `tree-sitter.json`, or `test/corpus/`, and commit the updated files under `xml/src/` and `dtd/src/`.
+- Run `bun run build/ci` after editing grammars, scanners, or `tree-sitter.json`, and commit the updated files under `xml/src/` and `dtd/src/`.
 - Declare `:language(xml)` or `:language(dtd)` immediately below each `test/corpus/` case title without a blank line.
 - Run `script/parse-examples` to update `script/known-failures.txt` when grammar changes or updated pins alter real-world parse results.
 

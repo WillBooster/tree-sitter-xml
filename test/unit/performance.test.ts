@@ -4,8 +4,6 @@ import path from 'node:path';
 import { Language, Parser } from '@willbooster/web-tree-sitter';
 import { describe, expect, test } from 'vitest';
 
-import { generationInputMtime } from '../helpers/generationInputs.js';
-
 const Root = path.join(import.meta.dirname, '../..');
 const ErrorSources = {
   xml: (lines: number): string => `<r>\n${'<a b=c/>\n'.repeat(lines)}</r>\n`,
@@ -23,9 +21,8 @@ for (const [grammar, errorSource] of Object.entries(ErrorSources)) {
     // The tests load the existing Wasm build, so a stale one would hide an edit that makes error recovery slower than
     // linear. `tree-sitter build --wasm` compiles src/ without regenerating it, so each step is checked on its own.
     test('uses a Wasm build built from the current parser', () => {
-      const mtime = (file: string): number => fs.statSync(path.join(Root, file)).mtimeMs;
       expect(
-        Math.max(generationInputMtime(Root), mtime('common/common.mjs'), mtime(`${grammar}/grammar.js`)) >
+        Math.max(mtime('tree-sitter.json'), mtime('common/common.mjs'), mtime(`${grammar}/grammar.js`)) >
           mtime(`${grammar}/src/parser.c`),
         `generation inputs changed after ${grammar}/src/parser.c was generated; run \`bun run build/ci\``
       ).toBe(false);
@@ -96,4 +93,8 @@ function parseCpuTime(parser: Parser, source: string): number {
   tree.delete();
   expect(hasError).toBe(true);
   return system + user;
+}
+
+function mtime(file: string): number {
+  return fs.statSync(path.join(Root, file)).mtimeMs;
 }
