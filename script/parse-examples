@@ -13,17 +13,29 @@ fi
 # Each example repository is pinned to a commit so that the list of failures changes only with the grammar.
 # Moving a pin requires running this script without --check to update the list. The checkouts under
 # examples/ belong to this script: local changes there are discarded so that the pinned files are parsed.
+# Arguments after the commit are sparse-checkout patterns; only the files they match are downloaded.
 # The hosts occasionally answer with a server error, so each fetch is retried in place.
 clone() {
-  local dir=examples/$1
-  if [[ $(git -C "$dir" rev-parse HEAD 2> /dev/null) != "$3" ]]; then
-    if [[ ! -d $dir/.git ]]; then
-      rm -rf "$dir"
-      git init -q "$dir"
-    fi
+  local dir=examples/$1 url=$2 commit=$3
+  shift 3
+  if [[ ! -d $dir/.git ]]; then
+    rm -rf "$dir"
+    git init -q "$dir"
+  fi
+  # A partial fetch requires a named remote, from which checkout lazily fetches the matched files.
+  git -C "$dir" config remote.origin.url "$url"
+  local filter=()
+  if (($#)); then
+    filter=(--filter=blob:none)
+    git -C "$dir" sparse-checkout set --no-cone "$@"
+  elif [[ $(git -C "$dir" config core.sparseCheckout) == true ]]; then
+    git -C "$dir" sparse-checkout disable
+  fi
+  if [[ $(git -C "$dir" rev-parse HEAD 2> /dev/null) != "$commit" ]]; then
     local attempt
     for attempt in 1 2 3 4; do
-      if git -C "$dir" fetch -q --depth=1 "$2" "$3"; then
+      # macOS's Bash 3.2 treats an empty array as unset under `set -u`.
+      if git -C "$dir" fetch -q --depth=1 ${filter[@]+"${filter[@]}"} origin "$commit"; then
         break
       fi
       if [[ $attempt == 4 ]]; then
@@ -31,7 +43,7 @@ clone() {
       fi
       sleep $((attempt * 15))
     done
-    git -C "$dir" checkout -q -f --detach "$3"
+    git -C "$dir" checkout -q -f --detach "$commit"
   fi
   git -C "$dir" reset -q --hard
   git -C "$dir" clean -q -ffdx
@@ -42,6 +54,14 @@ cd "$(dirname "$0")/.."
 clone lemminx https://github.com/eclipse/lemminx d3a123531c8b48d6139759beab6ea1fdaeefe158
 clone libxml2 https://github.com/GNOME/libxml2 de918d45e1b2276a28a4cd32bcf556bef65284e4
 clone maven https://github.com/apache/maven 8e8579a9e76f7d015ee5ec7bfcdc97d260186937
+
+# Exercise production stylesheet, schema, and SVG sources alongside the XML and DTD examples.
+clone dita-ot https://github.com/dita-ot/dita-ot 4862b87e8b413c597198c6be2b8038ba9b18aa96 \
+  '/src/main/plugins/org.dita.base/xsl/' '/src/main/plugins/org.dita.html5/xsl/' # Apache-2.0
+clone spring-framework https://github.com/spring-projects/spring-framework ced0465389d4f53bf05d858017a274ac957d669d \
+  '/spring-beans/src/main/resources/**/*.xsd' '/spring-context/src/main/resources/**/*.xsd' # Apache-2.0
+clone tabler-icons https://github.com/tabler/tabler-icons 61253b1946364dd4bb187b423eb43ff5b52ed8fd \
+  '/icons/filled/*.svg' # MIT
 
 output=$(mktemp)
 failures=$(mktemp)
