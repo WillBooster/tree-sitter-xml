@@ -133,7 +133,7 @@ cargo test
 ```
 
 - Run CLI subcommands through `script/tree-sitter` so the generator and runtime match the version locked in `Cargo.lock` and `package.json`.
-- Run `bun run build/ci` after editing grammars, scanners, `tree-sitter.json`, or `test/corpus/`, and commit the updated files under `xml/src/` and `dtd/src/`.
+- Run `bun run build/ci` after editing grammars, scanners, or `tree-sitter.json`, and commit the updated files under `xml/src/` and `dtd/src/`.
 - Declare `:language(xml)` or `:language(dtd)` immediately below each `test/corpus/` case title without a blank line.
 - Run `script/parse-examples` to update `script/known-failures.txt` when grammar changes or updated pins alter real-world parse results.
 
