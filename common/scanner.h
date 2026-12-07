@@ -17,6 +17,7 @@ enum TokenType {
     SELF_CLOSING_TAG_DELIMITER,
 #else
     IGNORE_CONTENT,
+    PARAMETER_CONTENT,
 #endif
 };
 

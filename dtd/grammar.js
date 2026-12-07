@@ -21,6 +21,7 @@ export default grammar({
     $.Comment,
     $.CharRef,
     $._ignore_content,
+    $._parameter_content,
   ],
 
   extras: _ => [],
@@ -90,21 +91,17 @@ export default grammar({
       '<![',
       O($._S),
       choice(
-        seq(choice('INCLUDE', $._parameterInclude), O($._S), '[', repeat($._extSubsetDecl)),
+        seq('INCLUDE', O($._S), '[', repeat($._extSubsetDecl)),
+        seq($._parameterInclude, O($._S), '[', repeat($._extSubsetDecl), O(alias($._conditionalTail, $.ConditionalContent))),
         seq('IGNORE', O($._S), '[', O($.Ignore)),
         seq($._parameterIgnore, O($._S), '[', O($.ConditionalContent))
       ),
       ']]>'
     ),
 
-    ConditionalContent: $ => repeat1($._conditionalText),
+    ConditionalContent: $ => seq($._parameter_content, repeat($._ignore_content)),
 
-    _conditionalText: $ => choice(
-      c.xmlChars('<]', '+'),
-      '<',
-      ']',
-      seq('<![', repeat($._conditionalText), ']]>')
-    ),
+    _conditionalTail: $ => seq(token(prec(-1, c.xmlChars(' \t\r\n'))), repeat($._ignore_content)),
 
     _parameterInclude: $ => prec.dynamic(1, $.PEReference),
 

@@ -2233,17 +2233,8 @@
               "type": "SEQ",
               "members": [
                 {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "STRING",
-                      "value": "INCLUDE"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "_parameterInclude"
-                    }
-                  ]
+                  "type": "STRING",
+                  "value": "INCLUDE"
                 },
                 {
                   "type": "CHOICE",
@@ -2267,6 +2258,55 @@
                     "type": "SYMBOL",
                     "name": "_extSubsetDecl"
                   }
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_parameterInclude"
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "_S"
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "STRING",
+                  "value": "["
+                },
+                {
+                  "type": "REPEAT",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_extSubsetDecl"
+                  }
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_conditionalTail"
+                      },
+                      "named": true,
+                      "value": "ConditionalContent"
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
                 }
               ]
             },
@@ -2353,47 +2393,42 @@
       ]
     },
     "ConditionalContent": {
-      "type": "REPEAT1",
-      "content": {
-        "type": "SYMBOL",
-        "name": "_conditionalText"
-      }
-    },
-    "_conditionalText": {
-      "type": "CHOICE",
+      "type": "SEQ",
       "members": [
         {
-          "type": "PATTERN",
-          "value": "[\\u{9}-\\u{a}\\u{d}\\u{20}-\\u{3b}\\u{3d}-\\u{5c}\\u{5e}-\\u{d7ff}\\u{e000}-\\u{fffd}\\u{10000}-\\u{10ffff}]+",
-          "flags": "u"
+          "type": "SYMBOL",
+          "name": "_parameter_content"
         },
         {
-          "type": "STRING",
-          "value": "<"
-        },
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_ignore_content"
+          }
+        }
+      ]
+    },
+    "_conditionalTail": {
+      "type": "SEQ",
+      "members": [
         {
-          "type": "STRING",
-          "value": "]"
-        },
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "<!["
-            },
-            {
-              "type": "REPEAT",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_conditionalText"
-              }
-            },
-            {
-              "type": "STRING",
-              "value": "]]>"
+          "type": "TOKEN",
+          "content": {
+            "type": "PREC",
+            "value": -1,
+            "content": {
+              "type": "PATTERN",
+              "value": "[\\u{21}-\\u{d7ff}\\u{e000}-\\u{fffd}\\u{10000}-\\u{10ffff}]",
+              "flags": "u"
             }
-          ]
+          }
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_ignore_content"
+          }
         }
       ]
     },
@@ -3572,6 +3607,10 @@
     {
       "type": "SYMBOL",
       "name": "_ignore_content"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_parameter_content"
     }
   ],
   "inline": [],
