@@ -3980,7 +3980,7 @@ static const uint32_t ts_parse_actions[] = {
   [1005] = REDUCE_RECORD(sym__referencedGeneralDefinition, 3, 1, 6),
 };
 
-#define LANGUAGE_VERSION 0x5742000e
+#define LANGUAGE_VERSION 0x57420015
 enum ts_external_scanner_symbol_identifiers {
   ts_external_token_PITarget = 0,
   ts_external_token__pi_content = 1,
