@@ -47,6 +47,7 @@ trap 'exit 131' QUIT
 trap 'exit 143' TERM
 # Keep this loop in the parent shell: signal traps wait for its foreground CLI before restoring sources.
 grammars=$(node -e 'const {grammars} = require("./tree-sitter.json"); console.log([...new Set(grammars.map(({path}) => path ?? "."))].sort().join("\n"));')
+export TREE_SITTER_JS_RUNTIME=${TREE_SITTER_JS_RUNTIME:-$(mise which node)}
 while IFS= read -r grammar; do
   cp -Rp "$grammar/src" "$workspace/src"
   backup="$workspace/src"
