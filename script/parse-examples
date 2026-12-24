@@ -73,9 +73,7 @@ clone opengl-net https://github.com/luca-piccioni/OpenGL.Net b64077490b5def63e98
 clone xerces-j https://github.com/apache/xerces-j 8a5662181cfe1c6ca1fa37487b88dfdd1353df95 \
   '/src/org/apache/xerces/validators/schema/versionInfo.ent' # Apache-1.1
 
-# Production DTDs that take attribute types, enumerations, and defaults from parameter references.
-clone docbook-xsl https://github.com/docbook/xslt10-stylesheets efd62655c11cc8773708df7a843613fa1e932bf8 \
-  '/xsl/common/l10n.dtd' # MIT
+# Production DTDs that take attribute types and enumeration members from parameter references.
 clone forrest https://github.com/apache/forrest ecd535ca6f2e50f2b371c6210499af232eeeb93b \
   '/main/webapp/resources/schema/dtd/v10/*.dtd' # Apache-2.0
 clone tapestry4 https://github.com/apache/tapestry4 29e4bc62755db00758788be45cba3b6b9f0c03a0 \

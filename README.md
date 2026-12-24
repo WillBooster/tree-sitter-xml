@@ -35,8 +35,8 @@ ways:
   inside internal declarations, including entity values. In an external entity declaration, a reference may supply the
   `%` marker, the entity name, the definition, or the whole body. A `SYSTEM` identifier may take its literal from a
   reference, but `PUBLIC` identifiers and `NDATA` clauses contain none.
-- In external attribute-list declarations, enumeration members, `#FIXED` values, and an attribute's type and default may
-  be parameter references. References that stand alone between attribute definitions are read as attribute-list
+- In external attribute-list declarations, enumeration members and an attribute's type and default may be parameter
+  references. References that stand alone between attribute definitions are read as attribute-list
   references rather than as an attribute named by a reference.
 - NOTATION attribute types accept one or more names separated by single pipes.
 - Content-model groups reject mixed pipe/comma separators; nested groups choose separators independently.

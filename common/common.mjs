@@ -274,8 +274,9 @@ export const rules = (allowParameterReferences) => {
       '#IMPLIED',
       seq(
         O(seq('#FIXED', $._S)),
-        reference($, $.AttValue)
-      )
+        $.AttValue
+      ),
+      ...parameterReferences($)
     ),
 
     ...entityRules(allowParameterReferences),

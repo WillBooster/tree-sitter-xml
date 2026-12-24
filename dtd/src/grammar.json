@@ -1119,19 +1119,14 @@
               ]
             },
             {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "AttValue"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "PEReference"
-                }
-              ]
+              "type": "SYMBOL",
+              "name": "AttValue"
             }
           ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "PEReference"
         }
       ]
     },
