@@ -265,6 +265,10 @@
       "required": true,
       "types": [
         {
+          "type": "PEReference",
+          "named": true
+        },
+        {
           "type": "PubidLiteral",
           "named": true
         },

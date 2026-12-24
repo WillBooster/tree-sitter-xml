@@ -310,7 +310,7 @@ export const rules = (allowParameterReferences) => {
     ),
 
     ExternalID: $ => choice(
-      seq('SYSTEM', $._S, $.SystemLiteral),
+      seq('SYSTEM', $._S, reference($, $.SystemLiteral)),
       seq('PUBLIC', $._S, $.PubidLiteral, $._S, $.SystemLiteral)
     ),
 

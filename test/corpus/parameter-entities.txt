@@ -65,3 +65,28 @@ External entity declarations may take their marker, name, definition, or body fr
     (Name)
     (PEReference
       (Name))))
+
+================================================================================
+External system identifiers may take their literal from a parameter reference
+:language(dtd)
+================================================================================
+<!ENTITY % location '"chart.png"'>
+<!NOTATION png SYSTEM "image/png">
+<!ENTITY chart SYSTEM %location; NDATA png>
+--------------------------------------------------------------------------------
+(extSubset
+  (PEDecl
+    (Name)
+    (EntityValue))
+  (NotationDecl
+    (Name)
+    (ExternalID
+      (SystemLiteral
+        (URI))))
+  (GEDecl
+    (Name)
+    (ExternalID
+      (PEReference
+        (Name)))
+    (NDataDecl
+      (Name))))

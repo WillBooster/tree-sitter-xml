@@ -1747,8 +1747,17 @@
               "name": "_S"
             },
             {
-              "type": "SYMBOL",
-              "name": "SystemLiteral"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "SystemLiteral"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "PEReference"
+                }
+              ]
             }
           ]
         },
