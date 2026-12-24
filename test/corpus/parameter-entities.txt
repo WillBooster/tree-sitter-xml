@@ -19,8 +19,10 @@ External entity declarations may take their marker, name, or body from a paramet
 :language(dtd)
 ================================================================================
 <!ENTITY % pct "&#37;">
+<!ENTITY % name "height">
+<!ENTITY % body 'note "text"'>
 <!ENTITY %pct; size "10">
-<!ENTITY % %pct; "20">
+<!ENTITY % %name; "20">
 <!ENTITY %pct; logo SYSTEM "logo.txt">
 <!ENTITY %body;>
 --------------------------------------------------------------------------------
@@ -29,6 +31,12 @@ External entity declarations may take their marker, name, or body from a paramet
     (Name)
     (EntityValue
       (CharRef)))
+  (PEDecl
+    (Name)
+    (EntityValue))
+  (PEDecl
+    (Name)
+    (EntityValue))
   (EntityDecl
     (PEReference
       (Name))
