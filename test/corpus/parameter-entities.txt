@@ -13,3 +13,38 @@ XML internal entity values cannot contain a parameter reference
 ================================================================================
 <!DOCTYPE root [<!ENTITY % word "text"> <!ENTITY text "%word;"> ]><root/>
 --------------------------------------------------------------------------------
+
+================================================================================
+External entity declarations may take their marker, name, or body from a parameter reference
+:language(dtd)
+================================================================================
+<!ENTITY % pct "&#37;">
+<!ENTITY %pct; size "10">
+<!ENTITY % %pct; "20">
+<!ENTITY %pct; logo SYSTEM "logo.txt">
+<!ENTITY %body;>
+--------------------------------------------------------------------------------
+(extSubset
+  (PEDecl
+    (Name)
+    (EntityValue
+      (CharRef)))
+  (EntityDecl
+    (PEReference
+      (Name))
+    (Name)
+    (EntityValue))
+  (PEDecl
+    (PEReference
+      (Name))
+    (EntityValue))
+  (EntityDecl
+    (PEReference
+      (Name))
+    (Name)
+    (ExternalID
+      (SystemLiteral
+        (URI))))
+  (EntityDecl
+    (PEReference
+      (Name))))

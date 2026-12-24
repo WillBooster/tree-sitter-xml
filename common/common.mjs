@@ -364,21 +364,6 @@ export const rules = (allowParameterReferences) => {
 function entityRules(allowParameterReferences) {
   /** @param {() => RuleOrLiteral} rule */
   const externalOnly = rule => allowParameterReferences ? [rule()] : [];
-  /** @param {GrammarSymbols<any>} $ */
-  const literalValue = ($) => seq($.EntityValue, ...externalOnly(() => O($._entityReferences)));
-  /**
-   * @param {GrammarSymbols<any>} $
-   * @param {RuleOrLiteral} definition
-   * @param {() => RuleOrLiteral} referencedBody
-   * @param {RuleOrLiteral} [name]
-   */
-  const namedEntityBody = ($, definition, referencedBody, name = $.Name) => seq(
-    $._S, name,
-    choice(
-      seq($._S, definition, O($._S)),
-      ...externalOnly(() => seq(O($._S), referencedBody()))
-    )
-  );
   return {
     _EntityDecl: $ => choice(
       $.GEDecl,
@@ -387,25 +372,30 @@ function entityRules(allowParameterReferences) {
     ),
 
     GEDecl: $ => seq(
-      '<!ENTITY',
-      namedEntityBody($, choice(
-        literalValue($),
-        allowParameterReferences ? $._generalExternalDefinition : seq($.ExternalID, O(seq($._S, $.NDataDecl)))
-      ), () => $._referencedGeneralDefinition),
-      '>'
+      '<!ENTITY', $._S, $.Name, $._S,
+      choice($.EntityValue, seq($.ExternalID, O(seq($._S, $.NDataDecl)))),
+      O($._S), '>'
     ),
 
     PEDecl: $ => seq(
-      '<!ENTITY',
-      choice($._S, ...externalOnly(() => seq(O($._S), repeat1(seq($.PEReference, O($._S)))))),
-      '%',
-      choice(
-        namedEntityBody($, choice(literalValue($), $.ExternalID), () => $._referencedParameterBody,
-          allowParameterReferences ? alias($._parameter_name, $.Name) : $.Name),
-        ...externalOnly(() => seq(O($._S), $._referencedParameterBody))
-      ),
-      '>'
+      '<!ENTITY', $._S, '%', $._S,
+      allowParameterReferences ? choice(alias($._parameter_name, $.Name), $.PEReference) : $.Name,
+      $._S, choice($.EntityValue, $.ExternalID),
+      O($._S), '>'
     ),
+
+    // An external DTD may supply the leading `%` or the name of an entity, or its whole body, by a parameter reference.
+    ...(allowParameterReferences ? {
+      EntityDecl: $ => seq(
+        '<!ENTITY', O($._S), $.PEReference, O($._S),
+        O(seq(
+          O(seq($.Name, $._S)),
+          choice($.EntityValue, $.ExternalID),
+          O($._S)
+        )),
+        '>'
+      ),
+    } : {}),
 
     EntityValue: $ => choice(
       entity_value($, '"', allowParameterReferences),
