@@ -66,6 +66,8 @@ clone tabler-icons https://github.com/tabler/tabler-icons 61253b1946364dd4bb187b
 # Production DTDs, including XHTML, MathML, and SVG drivers that take entity definitions from parameter references.
 clone exist https://github.com/eXist-db/exist b78d9598a9ae7e2a3bd87b200179be7dc64d1781 \
   '/exist-jetty-config/src/main/resources/webapp/WEB-INF/entities/*.dtd' # LGPL-2.1
+clone opengl-net https://github.com/luca-piccioni/OpenGL.Net b64077490b5def63e9810abdee608439d8ca4505 \
+  '/RefPages/DTD/xhtml-math11-f.dtd' # MIT
 
 output=$(mktemp)
 failures=$(mktemp)
