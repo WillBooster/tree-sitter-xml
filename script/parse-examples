@@ -63,6 +63,10 @@ clone spring-framework https://github.com/spring-projects/spring-framework ced04
 clone tabler-icons https://github.com/tabler/tabler-icons 61253b1946364dd4bb187b423eb43ff5b52ed8fd \
   '/icons/filled/*.svg' # MIT
 
+# Production DTDs, including XHTML, MathML, and SVG drivers that take entity definitions from parameter references.
+clone exist https://github.com/eXist-db/exist b78d9598a9ae7e2a3bd87b200179be7dc64d1781 \
+  '/exist-jetty-config/src/main/resources/webapp/WEB-INF/entities/*.dtd' # LGPL-2.1
+
 output=$(mktemp)
 failures=$(mktemp)
 files=$(mktemp)

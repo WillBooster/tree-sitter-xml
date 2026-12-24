@@ -33,8 +33,8 @@ ways:
 - Internal-subset declarations may directly adjoin one another and the closing bracket.
 - Parameter references are accepted between internal declarations and within external DTD declarations, but rejected
   inside internal declarations, including entity values. In an external entity declaration, a reference may supply the
-  `%` marker, the entity name, or the whole body. External identifiers of entities and notations, and `NDATA` clauses,
-  contain no references.
+  `%` marker, the entity name, the definition, or the whole body. External identifiers of entities and notations, and
+  `NDATA` clauses, contain no references.
 - NOTATION attribute types accept one or more names separated by single pipes.
 - Content-model groups reject mixed pipe/comma separators; nested groups choose separators independently.
 - External DTD text declarations require encoding and permit an omitted version.

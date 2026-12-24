@@ -1184,6 +1184,10 @@
                   ]
                 }
               ]
+            },
+            {
+              "type": "SYMBOL",
+              "name": "PEReference"
             }
           ]
         },
@@ -1256,6 +1260,10 @@
             {
               "type": "SYMBOL",
               "name": "ExternalID"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "PEReference"
             }
           ]
         },
@@ -1349,6 +1357,10 @@
                     {
                       "type": "SYMBOL",
                       "name": "ExternalID"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "PEReference"
                     }
                   ]
                 },

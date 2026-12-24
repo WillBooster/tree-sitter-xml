@@ -371,14 +371,14 @@ function entityRules(allowParameterReferences) {
 
     GEDecl: $ => seq(
       '<!ENTITY', $._S, $.Name, $._S,
-      choice($.EntityValue, seq($.ExternalID, O(seq($._S, $.NDataDecl)))),
+      choice($.EntityValue, seq($.ExternalID, O(seq($._S, $.NDataDecl))), ...externalOnly(() => $.PEReference)),
       O($._S), '>'
     ),
 
     PEDecl: $ => seq(
       '<!ENTITY', $._S, '%', $._S,
       allowParameterReferences ? choice(alias($._parameter_name, $.Name), $.PEReference) : $.Name,
-      $._S, choice($.EntityValue, $.ExternalID),
+      $._S, choice($.EntityValue, $.ExternalID, ...externalOnly(() => $.PEReference)),
       O($._S), '>'
     ),
 
@@ -388,7 +388,7 @@ function entityRules(allowParameterReferences) {
         '<!ENTITY', O($._S), $.PEReference, O($._S),
         O(seq(
           O(seq($.Name, $._S)),
-          choice($.EntityValue, $.ExternalID),
+          choice($.EntityValue, $.ExternalID, $.PEReference),
           O($._S)
         )),
         '>'

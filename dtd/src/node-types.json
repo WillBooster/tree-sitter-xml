@@ -298,6 +298,10 @@
         {
           "type": "Name",
           "named": true
+        },
+        {
+          "type": "PEReference",
+          "named": true
         }
       ]
     }

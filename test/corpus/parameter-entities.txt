@@ -15,7 +15,7 @@ XML internal entity values cannot contain a parameter reference
 --------------------------------------------------------------------------------
 
 ================================================================================
-External entity declarations may take their marker, name, or body from a parameter reference
+External entity declarations may take their marker, name, definition, or body from a parameter reference
 :language(dtd)
 ================================================================================
 <!ENTITY % pct "&#37;">
@@ -25,6 +25,8 @@ External entity declarations may take their marker, name, or body from a paramet
 <!ENTITY % %name; "20">
 <!ENTITY %pct; logo SYSTEM "logo.txt">
 <!ENTITY %body;>
+<!ENTITY % value '"30"'>
+<!ENTITY % width %value;>
 --------------------------------------------------------------------------------
 (extSubset
   (PEDecl
@@ -54,5 +56,12 @@ External entity declarations may take their marker, name, or body from a paramet
       (SystemLiteral
         (URI))))
   (EntityDecl
+    (PEReference
+      (Name)))
+  (PEDecl
+    (Name)
+    (EntityValue))
+  (PEDecl
+    (Name)
     (PEReference
       (Name))))
