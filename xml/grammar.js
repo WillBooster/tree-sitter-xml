@@ -80,8 +80,7 @@ export default grammar({
     ),
 
     doctypedecl: $ => seq(
-      '<!',
-      'DOCTYPE',
+      '<!DOCTYPE',
       $._S,
       $.Name,
       O(seq($._S, $.ExternalID)),
@@ -135,7 +134,7 @@ export default grammar({
       seq($.CDStart, optional($.CData), ']]>')
     ),
 
-    CDStart: _ => seq('<![', 'CDATA', '['),
+    CDStart: _ => '<![CDATA[',
 
     CData: _ => repeat1(choice(c.xmlChars(']', '+'), ']')),
 

@@ -103,7 +103,7 @@ export default grammar({
 
     _parameterIgnore: $ => seq('%', alias($._opaque_name, $.Name), ';'),
 
-    EntityDecl: $ => seq('<!', 'ENTITY', O($._S), choice(
+    EntityDecl: $ => seq('<!ENTITY', O($._S), choice(
       $._referencedEntityBody,
       seq($._entityReferences, O($._S), choice(
         prec.dynamic(1, seq(alias($._entityName, $.NDataDecl), O($._S))),

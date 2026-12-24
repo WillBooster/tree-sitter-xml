@@ -186,11 +186,6 @@
     }
   },
   {
-    "type": "CDStart",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "CData",
     "named": true,
     "fields": {}
@@ -530,11 +525,6 @@
         }
       ]
     }
-  },
-  {
-    "type": "StringType",
-    "named": true,
-    "fields": {}
   },
   {
     "type": "StyleSheetPI",
@@ -900,11 +890,23 @@
     "named": false
   },
   {
-    "type": "<!",
+    "type": "<!ATTLIST",
     "named": false
   },
   {
-    "type": "<![",
+    "type": "<!DOCTYPE",
+    "named": false
+  },
+  {
+    "type": "<!ELEMENT",
+    "named": false
+  },
+  {
+    "type": "<!ENTITY",
+    "named": false
+  },
+  {
+    "type": "<!NOTATION",
     "named": false
   },
   {
@@ -936,12 +938,8 @@
     "named": false
   },
   {
-    "type": "ATTLIST",
-    "named": false
-  },
-  {
-    "type": "CDATA",
-    "named": false
+    "type": "CDStart",
+    "named": true
   },
   {
     "type": "CharData",
@@ -956,19 +954,7 @@
     "named": true
   },
   {
-    "type": "DOCTYPE",
-    "named": false
-  },
-  {
-    "type": "ELEMENT",
-    "named": false
-  },
-  {
     "type": "EMPTY",
-    "named": false
-  },
-  {
-    "type": "ENTITY",
     "named": false
   },
   {
@@ -1002,6 +988,10 @@
   {
     "type": "SYSTEM",
     "named": false
+  },
+  {
+    "type": "StringType",
+    "named": true
   },
   {
     "type": "TokenizedType",
