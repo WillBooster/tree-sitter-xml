@@ -747,7 +747,19 @@
     "named": false
   },
   {
-    "type": "<!",
+    "type": "<!ATTLIST",
+    "named": false
+  },
+  {
+    "type": "<!ELEMENT",
+    "named": false
+  },
+  {
+    "type": "<!ENTITY",
+    "named": false
+  },
+  {
+    "type": "<!NOTATION",
     "named": false
   },
   {
@@ -779,10 +791,6 @@
     "named": false
   },
   {
-    "type": "ATTLIST",
-    "named": false
-  },
-  {
     "type": "CharRef",
     "named": true
   },
@@ -791,15 +799,7 @@
     "named": true
   },
   {
-    "type": "ELEMENT",
-    "named": false
-  },
-  {
     "type": "EMPTY",
-    "named": false
-  },
-  {
-    "type": "ENTITY",
     "named": false
   },
   {

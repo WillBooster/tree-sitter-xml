@@ -74,11 +74,7 @@
       "members": [
         {
           "type": "STRING",
-          "value": "<!"
-        },
-        {
-          "type": "STRING",
-          "value": "ELEMENT"
+          "value": "<!ELEMENT"
         },
         {
           "type": "SYMBOL",
@@ -667,11 +663,7 @@
       "members": [
         {
           "type": "STRING",
-          "value": "<!"
-        },
-        {
-          "type": "STRING",
-          "value": "ATTLIST"
+          "value": "<!ATTLIST"
         },
         {
           "type": "SYMBOL",
@@ -1142,11 +1134,7 @@
       "members": [
         {
           "type": "STRING",
-          "value": "<!"
-        },
-        {
-          "type": "STRING",
-          "value": "ENTITY"
+          "value": "<!ENTITY"
         },
         {
           "type": "SEQ",
@@ -1249,11 +1237,7 @@
       "members": [
         {
           "type": "STRING",
-          "value": "<!"
-        },
-        {
-          "type": "STRING",
-          "value": "ENTITY"
+          "value": "<!ENTITY"
         },
         {
           "type": "CHOICE",
@@ -1591,11 +1575,7 @@
       "members": [
         {
           "type": "STRING",
-          "value": "<!"
-        },
-        {
-          "type": "STRING",
-          "value": "NOTATION"
+          "value": "<!NOTATION"
         },
         {
           "type": "SYMBOL",
@@ -2421,11 +2401,7 @@
       "members": [
         {
           "type": "STRING",
-          "value": "<!"
-        },
-        {
-          "type": "STRING",
-          "value": "ENTITY"
+          "value": "<!ENTITY"
         },
         {
           "type": "CHOICE",

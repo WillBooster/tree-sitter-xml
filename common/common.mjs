@@ -124,8 +124,7 @@ export const rules = (allowParameterReferences) => {
     _DeclSep: $ => choice($.PEReference, $._S),
 
     elementdecl: $ => seq(
-      '<!',
-      'ELEMENT',
+      '<!ELEMENT',
       $._S,
       reference($, $.Name),
       $._S,
@@ -194,8 +193,7 @@ export const rules = (allowParameterReferences) => {
     ))),
 
     AttlistDecl: $ => seq(
-      '<!',
-      'ATTLIST',
+      '<!ATTLIST',
       $._S,
       reference($, $.Name),
       repeat(choice(
@@ -284,8 +282,7 @@ export const rules = (allowParameterReferences) => {
     ...entityRules(allowParameterReferences),
 
     NotationDecl: $ => seq(
-      '<!',
-      'NOTATION',
+      '<!NOTATION',
       $._S,
       reference($, $.Name),
       $._S,
@@ -390,7 +387,7 @@ function entityRules(allowParameterReferences) {
     ),
 
     GEDecl: $ => seq(
-      '<!', 'ENTITY',
+      '<!ENTITY',
       namedEntityBody($, choice(
         literalValue($),
         allowParameterReferences ? $._generalExternalDefinition : seq($.ExternalID, O(seq($._S, $.NDataDecl)))
@@ -399,7 +396,7 @@ function entityRules(allowParameterReferences) {
     ),
 
     PEDecl: $ => seq(
-      '<!', 'ENTITY',
+      '<!ENTITY',
       choice($._S, ...externalOnly(() => seq(O($._S), repeat1(seq($.PEReference, O($._S)))))),
       '%',
       choice(
