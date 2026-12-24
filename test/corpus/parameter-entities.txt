@@ -92,22 +92,27 @@ External system identifiers may take their literal from a parameter reference
       (Name))))
 
 ================================================================================
-External attribute lists may take enumeration members and types from parameter references
+External attribute lists may take members, types, and defaults from parameter references
 :language(dtd)
 ================================================================================
 <!ENTITY % sizes "small|large">
+<!ENTITY % uri '"urn:example"'>
 <!ENTITY % kind "CDATA #IMPLIED">
 <!ENTITY % common "id ID #IMPLIED">
 <!ENTITY % lang "lang NMTOKEN #IMPLIED">
 <!ATTLIST item
   size (%sizes;) #IMPLIED
   shape (round|%sizes;) "round"
+  xmlns CDATA #FIXED %uri;
   label %kind;
   note CDATA #IMPLIED>
 <!ATTLIST other title %kind; >
 <!ATTLIST last %common; %lang; >
 --------------------------------------------------------------------------------
 (extSubset
+  (PEDecl
+    (Name)
+    (EntityValue))
   (PEDecl
     (Name)
     (EntityValue))
@@ -136,6 +141,12 @@ External attribute lists may take enumeration members and types from parameter r
           (Name)))
       (DefaultDecl
         (AttValue)))
+    (AttDef
+      (Name)
+      (StringType)
+      (DefaultDecl
+        (PEReference
+          (Name))))
     (AttDef
       (Name)
       (PEReference
