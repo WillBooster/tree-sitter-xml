@@ -40,6 +40,10 @@ export default grammar({
     $._Reference,
   ],
 
+  conflicts: $ => [
+    [$.ExternalID, $.PublicID],
+  ],
+
   word: $ => $.Name,
 
   rules: {

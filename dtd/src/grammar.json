@@ -1768,34 +1768,30 @@
       ]
     },
     "PublicID": {
-      "type": "PREC_RIGHT",
-      "value": 0,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "PUBLIC"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "PEReference"
-              }
-            ]
-          },
-          {
-            "type": "SYMBOL",
-            "name": "_S"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "PubidLiteral"
-          }
-        ]
-      }
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "PUBLIC"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "PEReference"
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_S"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "PubidLiteral"
+        }
+      ]
     },
     "SystemLiteral": {
       "type": "CHOICE",
@@ -2357,6 +2353,10 @@
     [
       "AttlistDecl",
       "AttDef"
+    ],
+    [
+      "ExternalID",
+      "PublicID"
     ]
   ],
   "precedences": [],

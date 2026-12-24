@@ -314,9 +314,7 @@ export const rules = (allowParameterReferences) => {
       seq('PUBLIC', $._S, $.PubidLiteral, $._S, $.SystemLiteral)
     ),
 
-    PublicID: $ => prec.right(
-      seq(reference($, 'PUBLIC'), $._S, $.PubidLiteral)
-    ),
+    PublicID: $ => seq(reference($, 'PUBLIC'), $._S, $.PubidLiteral),
 
     SystemLiteral: $ => choice(
       seq('"', alias(xmlChars('"', '*'), $.URI), '"'),

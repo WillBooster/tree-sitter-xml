@@ -37,6 +37,7 @@ export default grammar({
 
   conflicts: $ => [
     [$.AttlistDecl, $.AttDef],
+    [$.ExternalID, $.PublicID],
   ],
 
   word: $ => $.Name,

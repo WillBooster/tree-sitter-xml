@@ -2266,25 +2266,21 @@
       ]
     },
     "PublicID": {
-      "type": "PREC_RIGHT",
-      "value": 0,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "STRING",
-            "value": "PUBLIC"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "_S"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "PubidLiteral"
-          }
-        ]
-      }
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "PUBLIC"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_S"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "PubidLiteral"
+        }
+      ]
     },
     "SystemLiteral": {
       "type": "CHOICE",
@@ -2569,7 +2565,12 @@
     }
   },
   "extras": [],
-  "conflicts": [],
+  "conflicts": [
+    [
+      "ExternalID",
+      "PublicID"
+    ]
+  ],
   "precedences": [],
   "externals": [
     {
