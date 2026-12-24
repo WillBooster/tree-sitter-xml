@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Parses real-world XML and DTD files cloned into examples/, each with the grammar its extension belongs to in
-# tree-sitter.json, and rewrites script/known-failures.txt, the list of files that fail to parse. With --check, fails instead when that list would change.
+# tree-sitter.json, plus the listed entity files that hold declarations with the DTD grammar, and rewrites script/known-failures.txt, the list of files that fail to parse. With --check, fails instead when that list would change.
 
 set -euo pipefail
 
