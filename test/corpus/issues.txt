@@ -142,14 +142,12 @@ Parameter-entity references (#10)
       (StringType)
       (DefaultDecl
         (AttValue)))
-    (AttDef
-      (PEReference
-        (Name))
-      (PEReference
-        (Name))
-      (DefaultDecl
-        (PEReference
-          (Name))))
+    (PEReference
+      (Name))
+    (PEReference
+      (Name))
+    (PEReference
+      (Name))
     (AttDef
       (Name)
       (PEReference

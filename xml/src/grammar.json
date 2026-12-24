@@ -1425,42 +1425,38 @@
       ]
     },
     "AttDef": {
-      "type": "PREC_RIGHT",
-      "value": 0,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "SYMBOL",
-            "name": "_S"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "Name"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "_S"
-          },
-          {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "_AttType"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_S"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "DefaultDecl"
-              }
-            ]
-          }
-        ]
-      }
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_S"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "Name"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_S"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_AttType"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_S"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "DefaultDecl"
+            }
+          ]
+        }
+      ]
     },
     "_AttType": {
       "type": "CHOICE",

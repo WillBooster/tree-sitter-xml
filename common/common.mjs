@@ -206,14 +206,14 @@ export const rules = (allowParameterReferences) => {
 
     AttDef: $ => {
       const concrete = seq($._AttType, $._S, $.DefaultDecl);
-      return prec.right(seq(
+      return seq(
         $._S,
         reference($, $.Name),
         $._S,
         allowParameterReferences
-          ? choice(concrete, seq($.PEReference, O(seq($._S, $.DefaultDecl))))
+          ? choice(concrete, prec.dynamic(-1, seq($.PEReference, O(seq($._S, $.DefaultDecl)))))
           : concrete
-      ));
+      );
     },
 
     _AttType: $ => choice(
@@ -258,12 +258,12 @@ export const rules = (allowParameterReferences) => {
     Enumeration: $ => seq(
       '(',
       O($._S),
-      $.Nmtoken,
+      reference($, $.Nmtoken),
       rseq(
         O($._S),
         '|',
         O($._S),
-        $.Nmtoken
+        reference($, $.Nmtoken)
       ),
       O($._S),
       ')'
@@ -274,9 +274,8 @@ export const rules = (allowParameterReferences) => {
       '#IMPLIED',
       seq(
         O(seq('#FIXED', $._S)),
-        $.AttValue
-      ),
-      ...parameterReferences($)
+        reference($, $.AttValue)
+      )
     ),
 
     ...entityRules(allowParameterReferences),
