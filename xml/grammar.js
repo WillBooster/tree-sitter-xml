@@ -23,8 +23,6 @@ export default grammar({
 
     // XML
     $.CharData,
-    'xml-model',
-    'xml-stylesheet',
     $._start_tag_name,
     $._end_tag_name,
     '/>',
@@ -64,7 +62,7 @@ export default grammar({
 
     _Misc: $ => choice($._MiscMarkup, $._S),
 
-    _MiscMarkup: $ => choice($.PI, $.StyleSheetPI, $.XmlModelPI, $.Comment),
+    _MiscMarkup: $ => choice($.PI, $.Comment),
 
     XMLDecl: $ => seq(
       '<?',
@@ -141,29 +139,6 @@ export default grammar({
     CDStart: _ => '<![CDATA[',
 
     CData: _ => repeat1(choice(c.xmlChars(']', '+'), ']')),
-
-    StyleSheetPI: $ => seq(
-      '<?',
-      'xml-stylesheet',
-      c.rseq($._S, $.PseudoAtt),
-      O($._S),
-      '?>'
-    ),
-
-    XmlModelPI: $ => seq(
-      '<?',
-      'xml-model',
-      c.rseq($._S, $.PseudoAtt),
-      O($._S),
-      '?>'
-    ),
-
-    PseudoAtt: $ => seq($.Name, $._Eq, $.PseudoAttValue),
-
-    PseudoAttValue: $ => choice(
-      c.att_value($, '"'),
-      c.att_value($, "'")
-    ),
 
     ...c.rules(false)
   }

@@ -198,7 +198,7 @@ bool tree_sitter_dtd_external_scanner_scan(void *payload, TSLexer *lexer, const 
         return scan_char_ref(lexer);
 
     if (valid_symbols[PI_TARGET])
-        return scan_pi_target(lexer, valid_symbols);
+        return scan_pi_target(lexer);
 
     if (valid_symbols[PI_CONTENT])
         return scan_pi_content(lexer);
