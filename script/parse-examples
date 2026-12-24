@@ -68,6 +68,8 @@ clone exist https://github.com/eXist-db/exist b78d9598a9ae7e2a3bd87b200179be7dc6
   '/exist-jetty-config/src/main/resources/webapp/WEB-INF/entities/*.dtd' # LGPL-2.1
 clone opengl-net https://github.com/luca-piccioni/OpenGL.Net b64077490b5def63e9810abdee608439d8ca4505 \
   '/RefPages/DTD/xhtml-math11-f.dtd' # MIT
+clone xerces-j https://github.com/apache/xerces-j 8a5662181cfe1c6ca1fa37487b88dfdd1353df95 \
+  '/src/org/apache/xerces/validators/schema/versionInfo.ent' # Apache-1.1
 
 output=$(mktemp)
 failures=$(mktemp)
@@ -77,15 +79,19 @@ mkdir -p .tmp/parse-examples
 parsers=$(mktemp -d .tmp/parse-examples/run.XXXXXX)
 trap 'rm -rf "$output" "$failures" "$files" "$parsers"' EXIT
 
-# Parses the files with the given extensions with one grammar; `parse --grammar-path` would recompile the parser for
-# every file.
+# Parses the files with the given extensions, and the files at the given paths (arguments containing a slash), with one
+# grammar; `parse --grammar-path` would recompile the parser for every file.
 parse() {
   local grammar=$1
   shift
   local pattern=(-name "*.$1") extension
   shift
   for extension in "$@"; do
-    pattern+=(-o -name "*.$extension")
+    if [[ $extension == */* ]]; then
+      pattern+=(-o -path "$extension")
+    else
+      pattern+=(-o -name "*.$extension")
+    fi
   done
   # lemminx's content.xml, a 40 MB generated p2 repository index, takes several seconds alone and exceeds the timeout
   # on slow runners beside the other tests; upstream's CI leaves it out as well.
@@ -121,7 +127,8 @@ parse() {
 
 # The file types of each grammar in tree-sitter.json.
 parse xml xml svg xsd xslt xsl rng
-parse dtd dtd
+# Most `.ent` files are text entities rather than declarations, so only entity files known to hold declarations are parsed.
+parse dtd dtd examples/xerces-j/src/org/apache/xerces/validators/schema/versionInfo.ent
 LC_ALL=C sort -o "$failures" "$failures"
 if [[ $check == true ]]; then
   if ! diff -u script/known-failures.txt "$failures" >&2; then
