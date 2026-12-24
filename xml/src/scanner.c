@@ -214,7 +214,7 @@ bool tree_sitter_xml_external_scanner_scan(void *payload, TSLexer *lexer, const 
     }
 
     if (valid_symbols[PI_TARGET]) {
-        return scan_pi_target(lexer, valid_symbols);
+        return scan_pi_target(lexer);
     }
 
     if (valid_symbols[PI_CONTENT]) {

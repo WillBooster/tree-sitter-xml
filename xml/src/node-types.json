@@ -453,41 +453,6 @@
     }
   },
   {
-    "type": "PseudoAtt",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "Name",
-          "named": true
-        },
-        {
-          "type": "PseudoAttValue",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "PseudoAttValue",
-    "named": true,
-    "fields": {
-      "content": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "content",
-            "named": false
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "PublicID",
     "named": true,
     "fields": {},
@@ -522,21 +487,6 @@
     }
   },
   {
-    "type": "StyleSheetPI",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "PseudoAtt",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "SystemLiteral",
     "named": true,
     "fields": {},
@@ -565,21 +515,6 @@
         },
         {
           "type": "VersionNum",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "XmlModelPI",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "PseudoAtt",
           "named": true
         }
       ]
@@ -725,14 +660,6 @@
           "named": true
         },
         {
-          "type": "StyleSheetPI",
-          "named": true
-        },
-        {
-          "type": "XmlModelPI",
-          "named": true
-        },
-        {
           "type": "prolog",
           "named": true
         }
@@ -802,15 +729,7 @@
           "named": true
         },
         {
-          "type": "StyleSheetPI",
-          "named": true
-        },
-        {
           "type": "XMLDecl",
-          "named": true
-        },
-        {
-          "type": "XmlModelPI",
           "named": true
         },
         {
@@ -1034,14 +953,6 @@
   },
   {
     "type": "xml",
-    "named": false
-  },
-  {
-    "type": "xml-model",
-    "named": false
-  },
-  {
-    "type": "xml-stylesheet",
     "named": false
   },
   {

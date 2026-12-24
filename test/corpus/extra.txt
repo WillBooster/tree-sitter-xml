@@ -15,14 +15,10 @@ XML Model
   (prolog
     (XMLDecl
       (VersionNum))
-    (XmlModelPI
-      (PseudoAtt
-        (Name)
-        (PseudoAttValue)))
-    (XmlModelPI
-      (PseudoAtt
-        (Name)
-        (PseudoAttValue))))
+    (PI
+      (PITarget))
+    (PI
+      (PITarget)))
   (element
     (STag
       (Name)
@@ -56,34 +52,14 @@ XML Stylesheet
 
 (document
   (prolog
-    (StyleSheetPI
-      (PseudoAtt
-        (Name)
-        (PseudoAttValue)))
-    (StyleSheetPI
-      (PseudoAtt
-        (Name)
-        (PseudoAttValue))
-      (PseudoAtt
-        (Name)
-        (PseudoAttValue)))
-    (StyleSheetPI
-      (PseudoAtt
-        (Name)
-        (PseudoAttValue))
-      (PseudoAtt
-        (Name)
-        (PseudoAttValue))
-      (PseudoAtt
-        (Name)
-        (PseudoAttValue)))
-    (StyleSheetPI
-      (PseudoAtt
-        (Name)
-        (PseudoAttValue))
-      (PseudoAtt
-        (Name)
-        (PseudoAttValue))))
+    (PI
+      (PITarget))
+    (PI
+      (PITarget))
+    (PI
+      (PITarget))
+    (PI
+      (PITarget)))
   (element
     (STag
       (Name)

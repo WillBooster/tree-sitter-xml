@@ -10,8 +10,6 @@ enum TokenType {
 
 #ifdef TS_XML
     CHAR_DATA,
-    XML_MODEL,
-    XML_STYLESHEET,
     START_TAG_NAME,
     END_TAG_NAME,
     SELF_CLOSING_TAG_DELIMITER,
@@ -91,46 +89,23 @@ static inline bool is_valid_name_char(int32_t chr) {
            (chr >= 0x300 && chr <= 0x36F) || (chr >= 0x203F && chr <= 0x2040);
 }
 
-#ifdef TS_XML
-static inline bool ascii_equals(const char *buf, unsigned length, const char *literal, unsigned literal_len) {
-    if (length != literal_len) return false;
-    for (unsigned i = 0; i < literal_len; ++i) {
-        if (buf[i] != literal[i]) return false;
-    }
-    return true;
-}
-
-#define ASCII_EQUALS(buf, len, literal) ascii_equals((buf), (len), (literal), sizeof(literal) - 1)
-#endif
-
-static bool scan_pi_target(TSLexer *lexer, const bool *valid_symbols) {
+static bool scan_pi_target(TSLexer *lexer) {
     if (!is_valid_name_start_char(lexer->lookahead)) {
         return false;
     }
 
-    char ascii_target[sizeof("xml-stylesheet") + 1];
+    static const char xml[] = "xml";
     unsigned length = 0;
+    bool matches_xml = true;
     do {
-        if (length < sizeof(ascii_target)) {
-            ascii_target[length++] = lexer->lookahead < 0x80 ? (char)lexer->lookahead : 0x7F;
-        }
+        if (length < 3) matches_xml = matches_xml && (lexer->lookahead | 32) == xml[length];
+        length++;
         advance(lexer);
     } while (is_valid_name_char(lexer->lookahead));
 
-    if (length == 3 &&
-        (ascii_target[0] | 32) == 'x' &&
-        (ascii_target[1] | 32) == 'm' &&
-        (ascii_target[2] | 32) == 'l') {
+    if (length == 3 && matches_xml) {
         return false;
     }
-#ifdef TS_XML
-    if ((valid_symbols[XML_MODEL] && ASCII_EQUALS(ascii_target, length, "xml-model")) ||
-        (valid_symbols[XML_STYLESHEET] && ASCII_EQUALS(ascii_target, length, "xml-stylesheet"))) {
-        return false;
-    }
-#else
-    (void)valid_symbols;
-#endif
 
     lexer->result_symbol = PI_TARGET;
     return true;

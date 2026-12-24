@@ -25,6 +25,8 @@ ways:
 - The XML scanner retains paired tag names and nesting state without truncating either to the snapshot buffer's capacity.
 - Names and enumeration tokens use the [XML 1.0 Unicode character ranges](https://www.w3.org/TR/xml/#NT-NameStartChar),
   including supplementary characters, in attributes, references, and DTD declarations.
+- `xml-stylesheet` and `xml-model` processing instructions parse as generic `PI` nodes, without pseudo-attribute
+  children.
 - Generic processing instructions accept multiline content and question marks up to the closing `?>`, including
   when another instruction or markup immediately follows.
 - CDATA sections preserve closing-bracket runs as content and end at the first `]]>` delimiter.
@@ -44,7 +46,7 @@ ways:
 - Ignored DTD conditional sections preserve opaque text and nested section delimiters. Parameter-selected sections use the first local declaration of their selector, including references to an earlier selector. When the value is unresolved, a body starting with markup or a parameter reference is parsed as declarations, and other text is preserved as opaque content.
 - Attribute definitions with literal types require a default declaration.
 - External DTD subsets may be empty or end immediately after a text declaration.
-- Nonempty attribute values (`AttValue` and `PseudoAttValue`) and entity values (`EntityValue`) expose their full
+- Nonempty attribute values (`AttValue`) and entity values (`EntityValue`) expose their full
   unquoted value through the `content` field. This field points to an anonymous `content` node wrapping text and
   references. Access references through this wrapper using the node API; references are not direct children of the
   value node. Empty values have no `content` field.
@@ -146,5 +148,3 @@ cargo test
 ### References
 
 - [Extensible Markup Language (XML) 1.0](https://www.w3.org/TR/xml/)
-- [Associating Schemas with XML documents 1.0](https://www.w3.org/TR/xml-model/)
-- [Associating Style Sheets with XML documents 1.0](https://www.w3.org/TR/xml-stylesheet/)
