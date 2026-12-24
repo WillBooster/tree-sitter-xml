@@ -320,10 +320,10 @@ export const rules = (allowParameterReferences) => {
       seq("'", alias(xmlChars("'", '*'), $.URI), "'")
     ),
 
-    PubidLiteral: _ => choice(
+    PubidLiteral: _ => token(choice(
       seq('"', pubid_char("'"), '"'),
       seq("'", pubid_char(''), "'")
-    ),
+    )),
 
     _VersionInfo: $ => seq(
       $._S,

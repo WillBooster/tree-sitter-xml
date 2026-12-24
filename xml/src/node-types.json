@@ -488,11 +488,6 @@
     }
   },
   {
-    "type": "PubidLiteral",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "PublicID",
     "named": true,
     "fields": {},
@@ -984,6 +979,10 @@
   {
     "type": "PUBLIC",
     "named": false
+  },
+  {
+    "type": "PubidLiteral",
+    "named": true
   },
   {
     "type": "SYSTEM",
