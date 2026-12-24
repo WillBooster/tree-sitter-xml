@@ -252,6 +252,10 @@
         {
           "type": "Nmtoken",
           "named": true
+        },
+        {
+          "type": "PEReference",
+          "named": true
         }
       ]
     }

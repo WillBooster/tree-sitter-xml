@@ -726,53 +726,53 @@
       ]
     },
     "AttDef": {
-      "type": "PREC_RIGHT",
-      "value": 0,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "SYMBOL",
-            "name": "_S"
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "Name"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "PEReference"
-              }
-            ]
-          },
-          {
-            "type": "SYMBOL",
-            "name": "_S"
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "_AttType"
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "_S"
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "DefaultDecl"
-                  }
-                ]
-              },
-              {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_S"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "Name"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "PEReference"
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_S"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_AttType"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_S"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "DefaultDecl"
+                }
+              ]
+            },
+            {
+              "type": "PREC_DYNAMIC",
+              "value": -1,
+              "content": {
                 "type": "SEQ",
                 "members": [
                   {
@@ -802,10 +802,10 @@
                   }
                 ]
               }
-            ]
-          }
-        ]
-      }
+            }
+          ]
+        }
+      ]
     },
     "_AttType": {
       "type": "CHOICE",
@@ -1004,8 +1004,17 @@
           ]
         },
         {
-          "type": "SYMBOL",
-          "name": "Nmtoken"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "Nmtoken"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "PEReference"
+            }
+          ]
         },
         {
           "type": "REPEAT",
@@ -1041,8 +1050,17 @@
                 ]
               },
               {
-                "type": "SYMBOL",
-                "name": "Nmtoken"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "Nmtoken"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "PEReference"
+                  }
+                ]
               }
             ]
           }
@@ -1101,14 +1119,19 @@
               ]
             },
             {
-              "type": "SYMBOL",
-              "name": "AttValue"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "AttValue"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "PEReference"
+                }
+              ]
             }
           ]
-        },
-        {
-          "type": "SYMBOL",
-          "name": "PEReference"
         }
       ]
     },
@@ -2373,6 +2396,9 @@
   "conflicts": [
     [
       "AttlistDecl",
+      "AttDef"
+    ],
+    [
       "AttDef"
     ],
     [
