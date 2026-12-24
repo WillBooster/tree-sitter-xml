@@ -1137,92 +1137,69 @@
           "value": "<!ENTITY"
         },
         {
-          "type": "SEQ",
+          "type": "SYMBOL",
+          "name": "_S"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "Name"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_S"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "EntityValue"
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "ExternalID"
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SEQ",
+                      "members": [
+                        {
+                          "type": "SYMBOL",
+                          "name": "_S"
+                        },
+                        {
+                          "type": "SYMBOL",
+                          "name": "NDataDecl"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "SYMBOL",
+              "name": "PEReference"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
           "members": [
             {
               "type": "SYMBOL",
               "name": "_S"
             },
             {
-              "type": "SYMBOL",
-              "name": "Name"
-            },
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "_S"
-                    },
-                    {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "SEQ",
-                          "members": [
-                            {
-                              "type": "SYMBOL",
-                              "name": "EntityValue"
-                            },
-                            {
-                              "type": "CHOICE",
-                              "members": [
-                                {
-                                  "type": "SYMBOL",
-                                  "name": "_entityReferences"
-                                },
-                                {
-                                  "type": "BLANK"
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "type": "SYMBOL",
-                          "name": "_generalExternalDefinition"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "SYMBOL",
-                          "name": "_S"
-                        },
-                        {
-                          "type": "BLANK"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "SYMBOL",
-                          "name": "_S"
-                        },
-                        {
-                          "type": "BLANK"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "_referencedGeneralDefinition"
-                    }
-                  ]
-                }
-              ]
+              "type": "BLANK"
             }
           ]
         },
@@ -1240,6 +1217,57 @@
           "value": "<!ENTITY"
         },
         {
+          "type": "SYMBOL",
+          "name": "_S"
+        },
+        {
+          "type": "STRING",
+          "value": "%"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_S"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_parameter_name"
+              },
+              "named": true,
+              "value": "Name"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "PEReference"
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_S"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "EntityValue"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "ExternalID"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "PEReference"
+            }
+          ]
+        },
+        {
           "type": "CHOICE",
           "members": [
             {
@@ -1247,51 +1275,50 @@
               "name": "_S"
             },
             {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "_S"
-                    },
-                    {
-                      "type": "BLANK"
-                    }
-                  ]
-                },
-                {
-                  "type": "REPEAT1",
-                  "content": {
-                    "type": "SEQ",
-                    "members": [
-                      {
-                        "type": "SYMBOL",
-                        "name": "PEReference"
-                      },
-                      {
-                        "type": "CHOICE",
-                        "members": [
-                          {
-                            "type": "SYMBOL",
-                            "name": "_S"
-                          },
-                          {
-                            "type": "BLANK"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                }
-              ]
+              "type": "BLANK"
             }
           ]
         },
         {
           "type": "STRING",
-          "value": "%"
+          "value": ">"
+        }
+      ]
+    },
+    "EntityDecl": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "<!ENTITY"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_S"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "PEReference"
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "_S"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         },
         {
           "type": "CHOICE",
@@ -1300,19 +1327,6 @@
               "type": "SEQ",
               "members": [
                 {
-                  "type": "SYMBOL",
-                  "name": "_S"
-                },
-                {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "_parameter_name"
-                  },
-                  "named": true,
-                  "value": "Name"
-                },
-                {
                   "type": "CHOICE",
                   "members": [
                     {
@@ -1320,80 +1334,36 @@
                       "members": [
                         {
                           "type": "SYMBOL",
+                          "name": "Name"
+                        },
+                        {
+                          "type": "SYMBOL",
                           "name": "_S"
-                        },
-                        {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "SEQ",
-                              "members": [
-                                {
-                                  "type": "SYMBOL",
-                                  "name": "EntityValue"
-                                },
-                                {
-                                  "type": "CHOICE",
-                                  "members": [
-                                    {
-                                      "type": "SYMBOL",
-                                      "name": "_entityReferences"
-                                    },
-                                    {
-                                      "type": "BLANK"
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "type": "SYMBOL",
-                              "name": "ExternalID"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "SYMBOL",
-                              "name": "_S"
-                            },
-                            {
-                              "type": "BLANK"
-                            }
-                          ]
                         }
                       ]
                     },
                     {
-                      "type": "SEQ",
-                      "members": [
-                        {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "SYMBOL",
-                              "name": "_S"
-                            },
-                            {
-                              "type": "BLANK"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "SYMBOL",
-                          "name": "_referencedParameterBody"
-                        }
-                      ]
+                      "type": "BLANK"
                     }
                   ]
-                }
-              ]
-            },
-            {
-              "type": "SEQ",
-              "members": [
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "EntityValue"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "ExternalID"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "PEReference"
+                    }
+                  ]
+                },
                 {
                   "type": "CHOICE",
                   "members": [
@@ -1405,12 +1375,11 @@
                       "type": "BLANK"
                     }
                   ]
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "_referencedParameterBody"
                 }
               ]
+            },
+            {
+              "type": "BLANK"
             }
           ]
         },
@@ -1528,45 +1497,19 @@
       ]
     },
     "NDataDecl": {
-      "type": "CHOICE",
+      "type": "SEQ",
       "members": [
         {
-          "type": "PREC_DYNAMIC",
-          "value": 6,
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "NDATA"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_entitySeparator"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_notationName"
-              }
-            ]
-          }
+          "type": "STRING",
+          "value": "NDATA"
         },
         {
-          "type": "PREC_DYNAMIC",
-          "value": 1,
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "NDATA"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_entityReferences"
-              }
-            ]
-          }
+          "type": "SYMBOL",
+          "name": "_S"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "Name"
         }
       ]
     },
@@ -1793,61 +1736,83 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "_externalIdEndingInReference"
-        },
-        {
           "type": "SEQ",
           "members": [
             {
+              "type": "STRING",
+              "value": "SYSTEM"
+            },
+            {
               "type": "SYMBOL",
-              "name": "_externalIdEndingInLiteral"
+              "name": "_S"
             },
             {
               "type": "CHOICE",
               "members": [
                 {
                   "type": "SYMBOL",
-                  "name": "_entityReferences"
+                  "name": "SystemLiteral"
                 },
                 {
-                  "type": "BLANK"
+                  "type": "SYMBOL",
+                  "name": "PEReference"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "PUBLIC"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_S"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "PubidLiteral"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_S"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "SystemLiteral"
             }
           ]
         }
       ]
     },
     "PublicID": {
-      "type": "PREC_RIGHT",
-      "value": 0,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "PUBLIC"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "PEReference"
-              }
-            ]
-          },
-          {
-            "type": "SYMBOL",
-            "name": "_S"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "PubidLiteral"
-          }
-        ]
-      }
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "PUBLIC"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "PEReference"
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_S"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "PubidLiteral"
+        }
+      ]
     },
     "SystemLiteral": {
       "type": "CHOICE",
@@ -2396,1031 +2361,6 @@
         }
       ]
     },
-    "EntityDecl": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "<!ENTITY"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_S"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_referencedEntityBody"
-            },
-            {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "_entityReferences"
-                },
-                {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "_S"
-                    },
-                    {
-                      "type": "BLANK"
-                    }
-                  ]
-                },
-                {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "PREC_DYNAMIC",
-                      "value": 1,
-                      "content": {
-                        "type": "SEQ",
-                        "members": [
-                          {
-                            "type": "ALIAS",
-                            "content": {
-                              "type": "SYMBOL",
-                              "name": "_entityName"
-                            },
-                            "named": true,
-                            "value": "NDataDecl"
-                          },
-                          {
-                            "type": "CHOICE",
-                            "members": [
-                              {
-                                "type": "SYMBOL",
-                                "name": "_S"
-                              },
-                              {
-                                "type": "BLANK"
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    },
-                    {
-                      "type": "SEQ",
-                      "members": [
-                        {
-                          "type": "SYMBOL",
-                          "name": "_entityName"
-                        },
-                        {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "SYMBOL",
-                              "name": "_S"
-                            },
-                            {
-                              "type": "BLANK"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "SYMBOL",
-                          "name": "_referencedGeneralDefinition"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "STRING",
-          "value": ">"
-        }
-      ]
-    },
-    "_referencedGeneralDefinition": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "_referencedEntityBody"
-        },
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_entityReferences"
-            },
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "_S"
-                },
-                {
-                  "type": "BLANK"
-                }
-              ]
-            },
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "PREC_DYNAMIC",
-                  "value": 1,
-                  "content": {
-                    "type": "ALIAS",
-                    "content": {
-                      "type": "SYMBOL",
-                      "name": "_notationName"
-                    },
-                    "named": true,
-                    "value": "NDataDecl"
-                  }
-                },
-                {
-                  "type": "PREC_DYNAMIC",
-                  "value": 6,
-                  "content": {
-                    "type": "SEQ",
-                    "members": [
-                      {
-                        "type": "ALIAS",
-                        "content": {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "STRING",
-                              "value": "SYSTEM"
-                            },
-                            {
-                              "type": "STRING",
-                              "value": "PUBLIC"
-                            }
-                          ]
-                        },
-                        "named": true,
-                        "value": "Name"
-                      },
-                      {
-                        "type": "SYMBOL",
-                        "name": "_entityReferences"
-                      }
-                    ]
-                  }
-                }
-              ]
-            },
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "_S"
-                },
-                {
-                  "type": "BLANK"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    "_referencedEntityBody": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "PEReference"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "_prefixFragment"
-                  },
-                  {
-                    "type": "BLANK"
-                  }
-                ]
-              },
-              {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "_S"
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "PEReference"
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SYMBOL",
-                  "name": "_entityFragment"
-                },
-                {
-                  "type": "PREC_DYNAMIC",
-                  "value": 5,
-                  "content": {
-                    "type": "SEQ",
-                    "members": [
-                      {
-                        "type": "SYMBOL",
-                        "name": "_generalExternalDefinition"
-                      },
-                      {
-                        "type": "CHOICE",
-                        "members": [
-                          {
-                            "type": "SYMBOL",
-                            "name": "_S"
-                          },
-                          {
-                            "type": "BLANK"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                },
-                {
-                  "type": "PREC_DYNAMIC",
-                  "value": 1,
-                  "content": {
-                    "type": "SEQ",
-                    "members": [
-                      {
-                        "type": "CHOICE",
-                        "members": [
-                          {
-                            "type": "SYMBOL",
-                            "name": "NDataDecl"
-                          },
-                          {
-                            "type": "SYMBOL",
-                            "name": "_notationWithIdentifierLiterals"
-                          }
-                        ]
-                      },
-                      {
-                        "type": "CHOICE",
-                        "members": [
-                          {
-                            "type": "SYMBOL",
-                            "name": "_S"
-                          },
-                          {
-                            "type": "BLANK"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                }
-              ]
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        }
-      ]
-    },
-    "_referencedParameterBody": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "PEReference"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "_prefixFragment"
-                  },
-                  {
-                    "type": "BLANK"
-                  }
-                ]
-              },
-              {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "_S"
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "PEReference"
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_entityFragment"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        }
-      ]
-    },
-    "_prefixFragment": {
-      "type": "PREC_DYNAMIC",
-      "value": -5,
-      "content": {
-        "type": "SYMBOL",
-        "name": "_entityFragment"
-      }
-    },
-    "_entityFragment": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "_entityName"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "EntityValue"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_publicAndSystemLiterals"
-        },
-        {
-          "type": "PREC_DYNAMIC",
-          "value": -1,
-          "content": {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_fragmentSystemLiteral"
-            },
-            "named": true,
-            "value": "SystemLiteral"
-          }
-        },
-        {
-          "type": "PREC_DYNAMIC",
-          "value": 4,
-          "content": {
-            "type": "SYMBOL",
-            "name": "ExternalID"
-          }
-        }
-      ]
-    },
-    "_generalExternalDefinition": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_externalIdEndingInLiteral"
-              },
-              "named": true,
-              "value": "ExternalID"
-            },
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "_entityReferences"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "_notationAfterLiteral"
-                    }
-                  ]
-                },
-                {
-                  "type": "BLANK"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_externalIdEndingInReference"
-              },
-              "named": true,
-              "value": "ExternalID"
-            },
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "SYMBOL",
-                          "name": "_S"
-                        },
-                        {
-                          "type": "BLANK"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "SYMBOL",
-                          "name": "NDataDecl"
-                        },
-                        {
-                          "type": "ALIAS",
-                          "content": {
-                            "type": "SYMBOL",
-                            "name": "_notationName"
-                          },
-                          "named": true,
-                          "value": "NDataDecl"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "BLANK"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    "_notationAfterLiteral": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_entitySeparator"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "NDataDecl"
-            }
-          ]
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_referencedNotation"
-          },
-          "named": true,
-          "value": "NDataDecl"
-        }
-      ]
-    },
-    "_referencedNotation": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "_entityReferences"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_S"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_notationName"
-        }
-      ]
-    },
-    "_notationName": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "_entityName"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "_entityReferences"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        }
-      ]
-    },
-    "_entityName": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "Name"
-        },
-        {
-          "type": "ALIAS",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "PUBLIC"
-              },
-              {
-                "type": "STRING",
-                "value": "SYSTEM"
-              },
-              {
-                "type": "STRING",
-                "value": "NDATA"
-              }
-            ]
-          },
-          "named": true,
-          "value": "Name"
-        }
-      ]
-    },
-    "_externalIdEndingInLiteral": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "SYSTEM"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "_entitySeparator"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "SystemLiteral"
-            }
-          ]
-        },
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "PUBLIC"
-            },
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "_entitySeparator"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "PubidLiteral"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "_entitySeparator"
-                    }
-                  ]
-                },
-                {
-                  "type": "SEQ",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "_entityReferences"
-                    },
-                    {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "SYMBOL",
-                          "name": "_S"
-                        },
-                        {
-                          "type": "BLANK"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "SYMBOL",
-              "name": "SystemLiteral"
-            }
-          ]
-        }
-      ]
-    },
-    "_externalIdEndingInReference": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "SYSTEM"
-            },
-            {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "PUBLIC"
-                },
-                {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "SEQ",
-                      "members": [
-                        {
-                          "type": "SYMBOL",
-                          "name": "_entitySeparator"
-                        },
-                        {
-                          "type": "SYMBOL",
-                          "name": "PubidLiteral"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "BLANK"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_entityReferences"
-        }
-      ]
-    },
-    "_entitySeparator": {
-      "type": "REPEAT1",
-      "content": {
-        "type": "CHOICE",
-        "members": [
-          {
-            "type": "SYMBOL",
-            "name": "_S"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "PEReference"
-          }
-        ]
-      }
-    },
-    "_entityReferences": {
-      "type": "REPEAT1",
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "_S"
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          },
-          {
-            "type": "SYMBOL",
-            "name": "PEReference"
-          }
-        ]
-      }
-    },
-    "_notationWithIdentifierLiterals": {
-      "type": "PREC_DYNAMIC",
-      "value": 2,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "_fragmentSystemLiteral"
-                },
-                "named": true,
-                "value": "SystemLiteral"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_publicAndSystemLiterals"
-              }
-            ]
-          },
-          {
-            "type": "SYMBOL",
-            "name": "_notationAfterLiteral"
-          }
-        ]
-      }
-    },
-    "_publicAndSystemLiterals": {
-      "type": "PREC_DYNAMIC",
-      "value": 3,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_fragmentPublicLiteral"
-            },
-            "named": true,
-            "value": "PubidLiteral"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "_entitySeparator"
-          },
-          {
-            "type": "ALIAS",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_fragmentSystemLiteral"
-            },
-            "named": true,
-            "value": "SystemLiteral"
-          }
-        ]
-      }
-    },
-    "_fragmentSystemLiteral": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "\""
-            },
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "REPEAT1",
-                    "content": {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "PATTERN",
-                          "value": "[\\u{9}-\\u{a}\\u{d}\\u{20}-\\u{21}\\u{23}-\\u{24}\\u{27}-\\u{d7ff}\\u{e000}-\\u{fffd}\\u{10000}-\\u{10ffff}]+",
-                          "flags": "u"
-                        },
-                        {
-                          "type": "STRING",
-                          "value": "%"
-                        },
-                        {
-                          "type": "STRING",
-                          "value": "&"
-                        }
-                      ]
-                    }
-                  },
-                  "named": true,
-                  "value": "URI"
-                },
-                {
-                  "type": "BLANK"
-                }
-              ]
-            },
-            {
-              "type": "STRING",
-              "value": "\""
-            }
-          ]
-        },
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "'"
-            },
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "REPEAT1",
-                    "content": {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "PATTERN",
-                          "value": "[\\u{9}-\\u{a}\\u{d}\\u{20}-\\u{24}\\u{28}-\\u{d7ff}\\u{e000}-\\u{fffd}\\u{10000}-\\u{10ffff}]+",
-                          "flags": "u"
-                        },
-                        {
-                          "type": "STRING",
-                          "value": "%"
-                        },
-                        {
-                          "type": "STRING",
-                          "value": "&"
-                        }
-                      ]
-                    }
-                  },
-                  "named": true,
-                  "value": "URI"
-                },
-                {
-                  "type": "BLANK"
-                }
-              ]
-            },
-            {
-              "type": "STRING",
-              "value": "'"
-            }
-          ]
-        }
-      ]
-    },
-    "_fragmentPublicLiteral": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "\""
-            },
-            {
-              "type": "REPEAT",
-              "content": {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "PATTERN",
-                    "value": "[\\u{9}-\\u{a}\\u{d}\\u{20}-\\u{21}\\u{23}-\\u{24}\\u{27}-\\u{d7ff}\\u{e000}-\\u{fffd}\\u{10000}-\\u{10ffff}]+",
-                    "flags": "u"
-                  },
-                  {
-                    "type": "STRING",
-                    "value": "%"
-                  },
-                  {
-                    "type": "STRING",
-                    "value": "&"
-                  }
-                ]
-              }
-            },
-            {
-              "type": "STRING",
-              "value": "\""
-            }
-          ]
-        },
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "STRING",
-              "value": "'"
-            },
-            {
-              "type": "REPEAT",
-              "content": {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "PATTERN",
-                    "value": "[\\u{9}-\\u{a}\\u{d}\\u{20}-\\u{24}\\u{28}-\\u{d7ff}\\u{e000}-\\u{fffd}\\u{10000}-\\u{10ffff}]+",
-                    "flags": "u"
-                  },
-                  {
-                    "type": "STRING",
-                    "value": "%"
-                  },
-                  {
-                    "type": "STRING",
-                    "value": "&"
-                  }
-                ]
-              }
-            },
-            {
-              "type": "STRING",
-              "value": "'"
-            }
-          ]
-        }
-      ]
-    },
     "Ignore": {
       "type": "REPEAT1",
       "content": {
@@ -3432,102 +2372,12 @@
   "extras": [],
   "conflicts": [
     [
-      "_referencedGeneralDefinition",
-      "_entityName"
-    ],
-    [
-      "EntityDecl",
-      "_referencedEntityBody"
-    ],
-    [
-      "PEDecl",
-      "EntityDecl",
-      "_referencedEntityBody"
-    ],
-    [
-      "_referencedGeneralDefinition",
-      "_referencedEntityBody"
-    ],
-    [
-      "_notationAfterLiteral",
-      "_referencedNotation"
-    ],
-    [
-      "ExternalID",
-      "_generalExternalDefinition",
-      "_notationAfterLiteral",
-      "_referencedNotation"
-    ],
-    [
-      "_entityName",
-      "_externalIdEndingInLiteral",
-      "_externalIdEndingInReference"
-    ],
-    [
-      "NDataDecl",
-      "_entityName"
-    ],
-    [
-      "ExternalID",
-      "_generalExternalDefinition",
-      "_referencedNotation"
-    ],
-    [
-      "ExternalID",
-      "_generalExternalDefinition"
-    ],
-    [
-      "_notationName"
-    ],
-    [
-      "_generalExternalDefinition",
-      "_referencedNotation"
-    ],
-    [
-      "PublicID",
-      "_externalIdEndingInLiteral",
-      "_externalIdEndingInReference"
-    ],
-    [
-      "_generalExternalDefinition"
-    ],
-    [
-      "_externalIdEndingInReference"
-    ],
-    [
-      "_externalIdEndingInLiteral",
-      "_externalIdEndingInReference"
-    ],
-    [
-      "NDataDecl"
-    ],
-    [
-      "ExternalID"
-    ],
-    [
-      "_fragmentSystemLiteral",
-      "_fragmentPublicLiteral"
-    ],
-    [
-      "_fragmentSystemLiteral",
-      "_fragmentPublicLiteral",
-      "EntityValue"
-    ],
-    [
-      "_fragmentSystemLiteral",
-      "EntityValue"
-    ],
-    [
       "AttlistDecl",
       "AttDef"
     ],
     [
-      "_referencedEntityBody",
-      "PEDecl"
-    ],
-    [
-      "_entityFragment",
-      "_notationWithIdentifierLiterals"
+      "ExternalID",
+      "PublicID"
     ]
   ],
   "precedences": [],

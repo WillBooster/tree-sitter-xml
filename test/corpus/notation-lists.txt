@@ -37,3 +37,40 @@ Notation names require exactly one pipe between names
 ================================================================================
 <!ATTLIST root choice NOTATION (first||second) #IMPLIED>
 --------------------------------------------------------------------------------
+
+================================================================================
+DTD public notation identifiers may precede whitespace before the closing bracket
+:language(dtd)
+================================================================================
+<!NOTATION a PUBLIC "-//A//EN" >
+<!NOTATION b PUBLIC "-//B//EN" "b.txt" >
+--------------------------------------------------------------------------------
+(extSubset
+  (NotationDecl
+    (Name)
+    (PublicID
+      (PubidLiteral)))
+  (NotationDecl
+    (Name)
+    (ExternalID
+      (PubidLiteral)
+      (SystemLiteral
+        (URI)))))
+
+================================================================================
+XML public notation identifiers may precede whitespace before the closing bracket
+:language(xml)
+================================================================================
+<!DOCTYPE r [<!NOTATION a PUBLIC "-//A//EN" >]><r/>
+--------------------------------------------------------------------------------
+(document
+  (prolog
+    (doctypedecl
+      (Name)
+      (NotationDecl
+        (Name)
+        (PublicID
+          (PubidLiteral)))))
+  root: (element
+    (EmptyElemTag
+      (Name))))

@@ -13,3 +13,80 @@ XML internal entity values cannot contain a parameter reference
 ================================================================================
 <!DOCTYPE root [<!ENTITY % word "text"> <!ENTITY text "%word;"> ]><root/>
 --------------------------------------------------------------------------------
+
+================================================================================
+External entity declarations may take their marker, name, definition, or body from a parameter reference
+:language(dtd)
+================================================================================
+<!ENTITY % pct "&#37;">
+<!ENTITY % name "height">
+<!ENTITY % body 'note "text"'>
+<!ENTITY %pct; size "10">
+<!ENTITY % %name; "20">
+<!ENTITY %pct; logo SYSTEM "logo.txt">
+<!ENTITY %body;>
+<!ENTITY % value '"30"'>
+<!ENTITY % width %value;>
+--------------------------------------------------------------------------------
+(extSubset
+  (PEDecl
+    (Name)
+    (EntityValue
+      (CharRef)))
+  (PEDecl
+    (Name)
+    (EntityValue))
+  (PEDecl
+    (Name)
+    (EntityValue))
+  (EntityDecl
+    (PEReference
+      (Name))
+    (Name)
+    (EntityValue))
+  (PEDecl
+    (PEReference
+      (Name))
+    (EntityValue))
+  (EntityDecl
+    (PEReference
+      (Name))
+    (Name)
+    (ExternalID
+      (SystemLiteral
+        (URI))))
+  (EntityDecl
+    (PEReference
+      (Name)))
+  (PEDecl
+    (Name)
+    (EntityValue))
+  (PEDecl
+    (Name)
+    (PEReference
+      (Name))))
+
+================================================================================
+External system identifiers may take their literal from a parameter reference
+:language(dtd)
+================================================================================
+<!ENTITY % location '"chart.png"'>
+<!NOTATION png SYSTEM "image/png">
+<!ENTITY chart SYSTEM %location; NDATA png>
+--------------------------------------------------------------------------------
+(extSubset
+  (PEDecl
+    (Name)
+    (EntityValue))
+  (NotationDecl
+    (Name)
+    (ExternalID
+      (SystemLiteral
+        (URI))))
+  (GEDecl
+    (Name)
+    (ExternalID
+      (PEReference
+        (Name)))
+    (NDataDecl
+      (Name))))
