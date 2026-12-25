@@ -8,21 +8,34 @@ Unicode attribute, DOCTYPE and entity names
 --------------------------------------------------------------------------------
 
 (document
-  (prolog
-    (doctypedecl
+  (doctypedecl
+    (Name)
+    (GEDecl
       (Name)
-      (GEDecl (Name) (EntityValue))))
+      (EntityValue)))
   (element
     (STag
       (Name)
-      (Attribute (Name) (AttValue (EntityRef (Name))))
-      (Attribute (Name) (AttValue))
-      (Attribute (Name) (AttValue))
-      (Attribute (Name) (AttValue)))
+      (Attribute
+        (Name)
+        (AttValue
+          (EntityRef)))
+      (Attribute
+        (Name)
+        (AttValue))
+      (Attribute
+        (Name)
+        (AttValue))
+      (Attribute
+        (Name)
+        (AttValue)))
     (content
-      (EntityRef (Name))
-      (element (EmptyElemTag (Name))))
-    (ETag (Name))))
+      (EntityRef)
+      (element
+        (EmptyElemTag
+          (Name))))
+    (ETag
+      (Name))))
 
 ================================================================================
 Unicode DTD declaration names and enumeration tokens
@@ -37,13 +50,27 @@ Unicode DTD declaration names and enumeration tokens
 --------------------------------------------------------------------------------
 
 (extSubset
-  (elementdecl (Name) (contentspec))
+  (elementdecl
+    (Name)
+    (contentspec
+      (Name)))
   (AttlistDecl
     (Name)
     (AttDef
       (Name)
-      (Enumeration (Nmtoken) (Nmtoken) (Nmtoken) (Nmtoken))
+      (AttType
+        (Group
+          (Name)
+          (Name)
+          (Name)
+          (Name)))
       (DefaultDecl)))
-  (GEDecl (Name) (EntityValue))
-  (PEDecl (Name) (EntityValue))
-  (PEReference (Name)))
+  (GEDecl
+    (Name)
+    (EntityValue))
+  (PEDecl
+    (Name)
+    (EntityValue))
+  (PEReference
+    (Name)))
+

@@ -5,15 +5,27 @@ One XML notation name
 <!DOCTYPE root [<!ELEMENT root ANY> <!ATTLIST root choice NOTATION (first) #IMPLIED> <!NOTATION first SYSTEM "first"> ]><root/>
 --------------------------------------------------------------------------------
 (document
-  (prolog
-    (doctypedecl
+  (doctypedecl
+    (Name)
+    (elementdecl
       (Name)
-      (elementdecl (Name) (contentspec))
-      (AttlistDecl
+      (contentspec
+        (Name)))
+    (AttlistDecl
+      (Name)
+      (AttDef
         (Name)
-        (AttDef (Name) (NotationType (Name)) (DefaultDecl)))
-      (NotationDecl (Name) (ExternalID (SystemLiteral (URI))))))
-  (element (EmptyElemTag (Name))))
+        (AttType
+          (Group
+            (Name)))
+        (DefaultDecl)))
+    (NotationDecl
+      (Name)
+      (ExternalID
+        (Literal))))
+  (element
+    (EmptyElemTag
+      (Name))))
 
 ================================================================================
 Several DTD notation names
@@ -22,13 +34,32 @@ Several DTD notation names
 <!ELEMENT root ANY> <!ATTLIST root choice NOTATION (first|second|third) #IMPLIED> <!NOTATION first SYSTEM "first"> <!NOTATION second SYSTEM "second"> <!NOTATION third SYSTEM "third">
 --------------------------------------------------------------------------------
 (extSubset
-  (elementdecl (Name) (contentspec))
+  (elementdecl
+    (Name)
+    (contentspec
+      (Name)))
   (AttlistDecl
     (Name)
-    (AttDef (Name) (NotationType (Name) (Name) (Name)) (DefaultDecl)))
-  (NotationDecl (Name) (ExternalID (SystemLiteral (URI))))
-  (NotationDecl (Name) (ExternalID (SystemLiteral (URI))))
-  (NotationDecl (Name) (ExternalID (SystemLiteral (URI)))))
+    (AttDef
+      (Name)
+      (AttType
+        (Group
+          (Name)
+          (Name)
+          (Name)))
+      (DefaultDecl)))
+  (NotationDecl
+    (Name)
+    (ExternalID
+      (Literal)))
+  (NotationDecl
+    (Name)
+    (ExternalID
+      (Literal)))
+  (NotationDecl
+    (Name)
+    (ExternalID
+      (Literal))))
 
 ================================================================================
 DTD public notation identifiers may precede whitespace before the closing bracket
@@ -40,14 +71,13 @@ DTD public notation identifiers may precede whitespace before the closing bracke
 (extSubset
   (NotationDecl
     (Name)
-    (PublicID
-      (PubidLiteral)))
+    (ExternalID
+      (Literal)))
   (NotationDecl
     (Name)
     (ExternalID
-      (PubidLiteral)
-      (SystemLiteral
-        (URI)))))
+      (Literal)
+      (Literal))))
 
 ================================================================================
 XML public notation identifiers may precede whitespace before the closing bracket
@@ -56,13 +86,12 @@ XML public notation identifiers may precede whitespace before the closing bracke
 <!DOCTYPE r [<!NOTATION a PUBLIC "-//A//EN" >]><r/>
 --------------------------------------------------------------------------------
 (document
-  (prolog
-    (doctypedecl
+  (doctypedecl
+    (Name)
+    (NotationDecl
       (Name)
-      (NotationDecl
-        (Name)
-        (PublicID
-          (PubidLiteral)))))
-  root: (element
+      (ExternalID
+        (Literal))))
+  (element
     (EmptyElemTag
       (Name))))

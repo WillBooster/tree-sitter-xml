@@ -12,13 +12,14 @@ XML Model
 --------------------------------------------------------------------------------
 
 (document
-  (prolog
-    (XMLDecl
-      (VersionNum))
-    (PI
-      (PITarget))
-    (PI
-      (PITarget)))
+  (XMLDecl
+    (Attribute
+      (Name)
+      (AttValue)))
+  (PI
+    (PITarget))
+  (PI
+    (PITarget))
   (element
     (STag
       (Name)
@@ -51,15 +52,14 @@ XML Stylesheet
 --------------------------------------------------------------------------------
 
 (document
-  (prolog
-    (PI
-      (PITarget))
-    (PI
-      (PITarget))
-    (PI
-      (PITarget))
-    (PI
-      (PITarget)))
+  (PI
+    (PITarget))
+  (PI
+    (PITarget))
+  (PI
+    (PITarget))
+  (PI
+    (PITarget))
   (element
     (STag
       (Name)

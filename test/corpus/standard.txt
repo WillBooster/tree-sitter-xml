@@ -11,16 +11,19 @@ Prolog and Document Type
 --------------------------------------------------------------------------------
 
 (document
-  (prolog
-    (XMLDecl
-      (VersionNum)
-      (EncName))
-    (doctypedecl
+  (XMLDecl
+    (Attribute
       (Name)
-      (elementdecl
-        (Name)
-        (contentspec
-          (Mixed)))))
+      (AttValue))
+    (Attribute
+      (Name)
+      (AttValue)))
+  (doctypedecl
+    (Name)
+    (elementdecl
+      (Name)
+      (contentspec
+        (Group))))
   (element
     (STag
       (Name))
@@ -40,8 +43,7 @@ Comment
 --------------------------------------------------------------------------------
 
 (document
-  (prolog
-    (Comment))
+  (Comment)
   (element
     (EmptyElemTag
       (Name))))
@@ -63,9 +65,7 @@ CDATA Section
       (Name))
     (content
       (CharData)
-      (CDSect
-        (CDStart)
-        (CData))
+      (CDSect)
       (CharData))
     (ETag
       (Name))))
@@ -142,11 +142,12 @@ Element Declarations
 (extSubset
   (elementdecl
     (Name)
-    (contentspec))
+    (contentspec
+      (Name)))
   (elementdecl
     (Name)
     (contentspec
-      (Mixed
+      (Group
         (Name))))
   (elementdecl
     (PEReference
@@ -156,27 +157,29 @@ Element Declarations
         (Name))))
   (elementdecl
     (Name)
-    (contentspec))
+    (contentspec
+      (Name)))
   (elementdecl
     (Name)
     (contentspec
-      (children
+      (Group
         (Name)
         (Name)
         (Name))))
   (elementdecl
     (Name)
     (contentspec
-      (children
+      (Group
         (Name)
-        (Name)
-        (Name)
-        (Name)
+        (Group
+          (Name)
+          (Name)
+          (Name))
         (Name))))
   (elementdecl
     (Name)
     (contentspec
-      (children
+      (Group
         (PEReference
           (Name))
         (PEReference
@@ -184,7 +187,7 @@ Element Declarations
   (elementdecl
     (Name)
     (contentspec
-      (Mixed
+      (Group
         (Name)
         (Name)
         (Name)
@@ -193,7 +196,7 @@ Element Declarations
   (elementdecl
     (Name)
     (contentspec
-      (Mixed
+      (Group
         (PEReference
           (Name))
         (PEReference
@@ -205,7 +208,7 @@ Element Declarations
   (elementdecl
     (Name)
     (contentspec
-      (Mixed))))
+      (Group))))
 
 ================================================================================
 Attribute-List Declarations
@@ -227,27 +230,31 @@ Attribute-List Declarations
     (Name)
     (AttDef
       (Name)
-      (TokenizedType)
+      (AttType
+        (Name))
       (DefaultDecl))
     (AttDef
       (Name)
-      (StringType)
+      (AttType
+        (Name))
       (DefaultDecl)))
   (AttlistDecl
     (Name)
     (AttDef
       (Name)
-      (Enumeration
-        (Nmtoken)
-        (Nmtoken)
-        (Nmtoken))
+      (AttType
+        (Group
+          (Name)
+          (Name)
+          (Name)))
       (DefaultDecl
         (AttValue))))
   (AttlistDecl
     (Name)
     (AttDef
       (Name)
-      (StringType)
+      (AttType
+        (Name))
       (DefaultDecl
         (AttValue)))))
 
@@ -277,21 +284,17 @@ Entity Declarations
   (GEDecl
     (Name)
     (ExternalID
-      (SystemLiteral
-        (URI))))
+      (Literal)))
   (GEDecl
     (Name)
     (ExternalID
-      (PubidLiteral)
-      (SystemLiteral
-        (URI))))
+      (Literal)
+      (Literal)))
   (GEDecl
     (Name)
     (ExternalID
-      (SystemLiteral
-        (URI)))
-    (NDataDecl
-      (Name))))
+      (Literal))
+    (Name)))
 
 ================================================================================
 Conditional Sections
@@ -322,7 +325,7 @@ Conditional Sections
     (elementdecl
       (Name)
       (contentspec
-        (children
+        (Group
           (Name)
           (Name)
           (Name)
@@ -333,7 +336,7 @@ Conditional Sections
     (elementdecl
       (Name)
       (contentspec
-        (children
+        (Group
           (Name)
           (Name)
           (Name))))))

@@ -1,99 +1,5 @@
 [
   {
-    "type": "_AttType",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "StringType",
-        "named": true
-      },
-      {
-        "type": "TokenizedType",
-        "named": true
-      },
-      {
-        "type": "_EnumeratedType",
-        "named": true
-      }
-    ]
-  },
-  {
-    "type": "_EntityDecl",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "EntityDecl",
-        "named": true
-      },
-      {
-        "type": "GEDecl",
-        "named": true
-      },
-      {
-        "type": "PEDecl",
-        "named": true
-      }
-    ]
-  },
-  {
-    "type": "_EnumeratedType",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "Enumeration",
-        "named": true
-      },
-      {
-        "type": "NotationType",
-        "named": true
-      }
-    ]
-  },
-  {
-    "type": "_Reference",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "CharRef",
-        "named": true
-      },
-      {
-        "type": "EntityRef",
-        "named": true
-      }
-    ]
-  },
-  {
-    "type": "_markupdecl",
-    "named": true,
-    "subtypes": [
-      {
-        "type": "AttlistDecl",
-        "named": true
-      },
-      {
-        "type": "Comment",
-        "named": true
-      },
-      {
-        "type": "NotationDecl",
-        "named": true
-      },
-      {
-        "type": "PI",
-        "named": true
-      },
-      {
-        "type": "_EntityDecl",
-        "named": true
-      },
-      {
-        "type": "elementdecl",
-        "named": true
-      }
-    ]
-  },
-  {
     "type": "AttDef",
     "named": true,
     "fields": {},
@@ -101,6 +7,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "AttType",
+          "named": true
+        },
         {
           "type": "DefaultDecl",
           "named": true
@@ -112,9 +22,24 @@
         {
           "type": "PEReference",
           "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "AttType",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "Group",
+          "named": true
         },
         {
-          "type": "_AttType",
+          "type": "Name",
           "named": true
         }
       ]
@@ -123,17 +48,20 @@
   {
     "type": "AttValue",
     "named": true,
-    "fields": {
-      "content": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "content",
-            "named": false
-          }
-        ]
-      }
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "CharRef",
+          "named": true
+        },
+        {
+          "type": "EntityRef",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -154,6 +82,25 @@
         },
         {
           "type": "PEReference",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "Attribute",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "AttValue",
+          "named": true
+        },
+        {
+          "type": "Name",
           "named": true
         }
       ]
@@ -206,38 +153,7 @@
     }
   },
   {
-    "type": "EntityRef",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "Name",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "EntityValue",
-    "named": true,
-    "fields": {
-      "content": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "content",
-            "named": false
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "Enumeration",
     "named": true,
     "fields": {},
     "children": {
@@ -245,7 +161,11 @@
       "required": false,
       "types": [
         {
-          "type": "Nmtoken",
+          "type": "CharRef",
+          "named": true
+        },
+        {
+          "type": "EntityRef",
           "named": true
         },
         {
@@ -264,15 +184,11 @@
       "required": true,
       "types": [
         {
+          "type": "Literal",
+          "named": true
+        },
+        {
           "type": "PEReference",
-          "named": true
-        },
-        {
-          "type": "PubidLiteral",
-          "named": true
-        },
-        {
-          "type": "SystemLiteral",
           "named": true
         }
       ]
@@ -295,7 +211,26 @@
           "named": true
         },
         {
-          "type": "NDataDecl",
+          "type": "Name",
+          "named": true
+        },
+        {
+          "type": "PEReference",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "Group",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "Group",
           "named": true
         },
         {
@@ -315,40 +250,6 @@
     "fields": {}
   },
   {
-    "type": "Mixed",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "Name",
-          "named": true
-        },
-        {
-          "type": "PEReference",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "NDataDecl",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "Name",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "NotationDecl",
     "named": true,
     "fields": {},
@@ -360,29 +261,6 @@
           "type": "ExternalID",
           "named": true
         },
-        {
-          "type": "Name",
-          "named": true
-        },
-        {
-          "type": "PEReference",
-          "named": true
-        },
-        {
-          "type": "PublicID",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "NotationType",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
         {
           "type": "Name",
           "named": true
@@ -452,72 +330,15 @@
     }
   },
   {
-    "type": "PublicID",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "PEReference",
-          "named": true
-        },
-        {
-          "type": "PubidLiteral",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "SystemLiteral",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": false,
-      "types": [
-        {
-          "type": "URI",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "TextDecl",
     "named": true,
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "EncName",
-          "named": true
-        },
-        {
-          "type": "VersionNum",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "children",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
       "required": false,
       "types": [
         {
-          "type": "Name",
-          "named": true
-        },
-        {
-          "type": "PEReference",
+          "type": "Attribute",
           "named": true
         }
       ]
@@ -532,7 +353,31 @@
       "required": false,
       "types": [
         {
+          "type": "AttlistDecl",
+          "named": true
+        },
+        {
+          "type": "Comment",
+          "named": true
+        },
+        {
+          "type": "EntityDecl",
+          "named": true
+        },
+        {
+          "type": "GEDecl",
+          "named": true
+        },
+        {
           "type": "Ignore",
+          "named": true
+        },
+        {
+          "type": "NotationDecl",
+          "named": true
+        },
+        {
+          "type": "PEDecl",
           "named": true
         },
         {
@@ -540,30 +385,19 @@
           "named": true
         },
         {
-          "type": "_markupdecl",
+          "type": "PI",
+          "named": true
+        },
+        {
+          "type": "TextDecl",
           "named": true
         },
         {
           "type": "conditionalSect",
           "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "content",
-    "named": false,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "PEReference",
-          "named": true
         },
         {
-          "type": "_Reference",
+          "type": "elementdecl",
           "named": true
         }
       ]
@@ -575,18 +409,18 @@
     "fields": {},
     "children": {
       "multiple": false,
-      "required": false,
+      "required": true,
       "types": [
         {
-          "type": "Mixed",
+          "type": "Group",
+          "named": true
+        },
+        {
+          "type": "Name",
           "named": true
         },
         {
           "type": "PEReference",
-          "named": true
-        },
-        {
-          "type": "children",
           "named": true
         }
       ]
@@ -625,7 +459,35 @@
       "required": false,
       "types": [
         {
+          "type": "AttlistDecl",
+          "named": true
+        },
+        {
+          "type": "Comment",
+          "named": true
+        },
+        {
+          "type": "EntityDecl",
+          "named": true
+        },
+        {
+          "type": "GEDecl",
+          "named": true
+        },
+        {
+          "type": "NotationDecl",
+          "named": true
+        },
+        {
+          "type": "PEDecl",
+          "named": true
+        },
+        {
           "type": "PEReference",
+          "named": true
+        },
+        {
+          "type": "PI",
           "named": true
         },
         {
@@ -633,11 +495,11 @@
           "named": true
         },
         {
-          "type": "_markupdecl",
+          "type": "conditionalSect",
           "named": true
         },
         {
-          "type": "conditionalSect",
+          "type": "elementdecl",
           "named": true
         }
       ]
@@ -665,10 +527,6 @@
   },
   {
     "type": "%",
-    "named": false
-  },
-  {
-    "type": "&",
     "named": false
   },
   {
@@ -740,14 +598,6 @@
     "named": false
   },
   {
-    "type": "?>",
-    "named": false
-  },
-  {
-    "type": "ANY",
-    "named": false
-  },
-  {
     "type": "CharRef",
     "named": true
   },
@@ -756,11 +606,7 @@
     "named": true
   },
   {
-    "type": "EMPTY",
-    "named": false
-  },
-  {
-    "type": "EncName",
+    "type": "EntityRef",
     "named": true
   },
   {
@@ -770,6 +616,10 @@
   {
     "type": "INCLUDE",
     "named": false
+  },
+  {
+    "type": "Literal",
+    "named": true
   },
   {
     "type": "NDATA",
@@ -784,10 +634,6 @@
     "named": true
   },
   {
-    "type": "Nmtoken",
-    "named": true
-  },
-  {
     "type": "PITarget",
     "named": true
   },
@@ -796,32 +642,12 @@
     "named": false
   },
   {
-    "type": "PubidLiteral",
-    "named": true
-  },
-  {
     "type": "SDATA",
     "named": false
   },
   {
     "type": "SYSTEM",
     "named": false
-  },
-  {
-    "type": "StringType",
-    "named": true
-  },
-  {
-    "type": "TokenizedType",
-    "named": true
-  },
-  {
-    "type": "URI",
-    "named": true
-  },
-  {
-    "type": "VersionNum",
-    "named": true
   },
   {
     "type": "[",
@@ -833,14 +659,6 @@
   },
   {
     "type": "]]>",
-    "named": false
-  },
-  {
-    "type": "encoding",
-    "named": false
-  },
-  {
-    "type": "version",
     "named": false
   },
   {

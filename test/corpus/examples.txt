@@ -25,51 +25,54 @@ note.xml
 --------------------------------------------------------------------------------
 
 (document
-  (prolog
-    (XMLDecl
-      (VersionNum)
-      (EncName))
-    (doctypedecl
+  (XMLDecl
+    (Attribute
       (Name)
-      (elementdecl
-        (Name)
-        (contentspec
-          (children
-            (Name)
-            (Name)
-            (Name)
-            (Name)
-            (Name))))
-      (elementdecl
-        (Name)
-        (contentspec
-          (Mixed)))
-      (elementdecl
-        (Name)
-        (contentspec
-          (Mixed)))
-      (elementdecl
-        (Name)
-        (contentspec
-          (Mixed)))
-      (elementdecl
-        (Name)
-        (contentspec
-          (Mixed)))
-      (elementdecl
-        (Name)
-        (contentspec
-          (Mixed)))
-      (GEDecl
-        (Name)
-        (EntityValue
-          (CharRef)))
-      (GEDecl
-        (Name)
-        (EntityValue))
-      (GEDecl
-        (Name)
-        (EntityValue))))
+      (AttValue))
+    (Attribute
+      (Name)
+      (AttValue)))
+  (doctypedecl
+    (Name)
+    (elementdecl
+      (Name)
+      (contentspec
+        (Group
+          (Name)
+          (Name)
+          (Name)
+          (Name)
+          (Name))))
+    (elementdecl
+      (Name)
+      (contentspec
+        (Group)))
+    (elementdecl
+      (Name)
+      (contentspec
+        (Group)))
+    (elementdecl
+      (Name)
+      (contentspec
+        (Group)))
+    (elementdecl
+      (Name)
+      (contentspec
+        (Group)))
+    (elementdecl
+      (Name)
+      (contentspec
+        (Group)))
+    (GEDecl
+      (Name)
+      (EntityValue
+        (CharRef)))
+    (GEDecl
+      (Name)
+      (EntityValue))
+    (GEDecl
+      (Name)
+      (EntityValue)))
   (element
     (STag
       (Name))
@@ -111,12 +114,9 @@ note.xml
         (STag
           (Name))
         (content
-          (EntityRef
-            (Name))
-          (EntityRef
-            (Name))
-          (EntityRef
-            (Name)))
+          (EntityRef)
+          (EntityRef)
+          (EntityRef))
         (ETag
           (Name)))
       (CharData))
@@ -138,15 +138,20 @@ address.xml
 --------------------------------------------------------------------------------
 
 (document
-  (prolog
-    (XMLDecl
-      (VersionNum)
-      (EncName))
-    (doctypedecl
+  (XMLDecl
+    (Attribute
       (Name)
-      (ExternalID
-        (SystemLiteral
-          (URI)))))
+      (AttValue))
+    (Attribute
+      (Name)
+      (AttValue))
+    (Attribute
+      (Name)
+      (AttValue)))
+  (doctypedecl
+    (Name)
+    (ExternalID
+      (Literal)))
   (element
     (STag
       (Name))
@@ -201,52 +206,55 @@ BookStore.dtd
   (elementdecl
     (Name)
     (contentspec
-      (children
+      (Group
         (Name))))
   (elementdecl
     (Name)
     (contentspec
-      (children
+      (Group
         (Name)
         (Name)
         (Name))))
   (elementdecl
     (Name)
     (contentspec
-      (Mixed)))
+      (Group)))
   (elementdecl
     (Name)
     (contentspec
-      (children
+      (Group
         (Name)
         (Name))))
   (elementdecl
     (Name)
     (contentspec
-      (Mixed)))
+      (Group)))
   (elementdecl
     (Name)
     (contentspec
-      (Mixed)))
+      (Group)))
   (elementdecl
     (Name)
     (contentspec
-      (Mixed)))
+      (Group)))
   (AttlistDecl
     (Name)
     (AttDef
       (Name)
-      (StringType)
+      (AttType
+        (Name))
       (DefaultDecl)))
   (AttlistDecl
     (Name)
     (AttDef
       (Name)
-      (StringType)
+      (AttType
+        (Name))
       (DefaultDecl)))
   (AttlistDecl
     (Name)
     (AttDef
       (Name)
-      (StringType)
+      (AttType
+        (Name))
       (DefaultDecl))))

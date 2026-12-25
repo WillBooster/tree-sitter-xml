@@ -15,41 +15,29 @@ to its authors and contributors. This is not an official release of that project
 This fork builds on the grammars of upstream's version 0.7.0 and generates the parsers with the
 [WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator. The generated parsers carry ABI
 `0x57420015`, which upstream `tree-sitter` runtimes reject, and support `willbooster-tree-sitter`
-and `@willbooster/web-tree-sitter` version 33.4.0 through 33.x, 34.x, 36.0.3 through 36.x, 38.x, or 52.0.2 through 52.x. The parsers differ from upstream's 0.7.0 packages in these
-ways:
+and `@willbooster/web-tree-sitter` version 33.4.0 through 33.x, 34.x, 36.0.3 through 36.x, 38.x, or 52.0.2 through 52.x. The parsers differ from upstream's 0.7.0 packages in these ways:
 
-- The parsers have no external scanner. They skip the whitespace that the XML grammar allows between tokens; whitespace
-  in element content is `CharData`.
-- To stay small and fast, the parsers accept much ill-formed input without an error. In particular, they do not compare
-  the names of start and end tags, check characters against the XML 1.0 `Char` and name ranges beyond ASCII names, reject
-  `]]>` in character data, check separators in declaration lists, or restrict where an XML declaration, a document type
-  declaration, or a processing instruction named `xml` occurs.
-- Names and enumeration tokens may contain any character outside ASCII, in tags, attributes, references, and DTD
-  declarations.
-- `xml-stylesheet` and `xml-model` processing instructions parse as generic `PI` nodes, without pseudo-attribute
-  children.
-- Processing instructions accept multiline content and question marks up to the closing `?>`, including when another
-  instruction or markup immediately follows.
-- CDATA sections preserve closing-bracket runs as content and end at the first `]]>` delimiter.
-- Entity replacement values accept literal markup, including opening angle brackets.
-- Internal-subset declarations may directly adjoin one another and the closing bracket.
-- Parameter references are accepted between internal declarations and within external DTD declarations, but not
-  inside internal declarations, including entity values. In an external entity declaration, a reference may supply the
-  `%` marker, the entity name, the definition, or the whole body. A `SYSTEM` identifier may take its literal from a
-  reference, but `PUBLIC` identifiers and `NDATA` clauses contain none.
+- They have no external scanner and check only what is needed to read valid input, which keeps them small and fast. In
+  particular, end tags are not compared with their start tags, names and text may contain any character that does not
+  delimit them, and required spaces, attributes of the XML declaration, and the order of top-level items are not
+  checked. Use a validating or conforming XML parser to check documents.
+- Whitespace between tokens is not part of any node, except in character data and quoted values.
+- `document` holds the XML declaration, processing instructions, comments, the document type declaration, and the root
+  element directly, without a `prolog` node. `XMLDecl` and `TextDecl` hold `Attribute` nodes.
+- `CDSect`, `Comment`, `EntityRef`, `CharRef`, and `Literal` (a public or system identifier with its quotes) are single
+  tokens. `AttValue` and `EntityValue` span their quotes and hold only references as named children.
+- `xml-stylesheet` and `xml-model` processing instructions parse as generic `PI` nodes.
+- `Group` stands for a parenthesized list with its occurrence indicator: a content model, a group nested in one, or the
+  values of an enumerated attribute type. `EMPTY`, `ANY`, and attribute types such as `CDATA` are `Name` nodes in
+  `contentspec` and `AttType`.
+- Parameter references are accepted between internal declarations and within external DTD declarations. In an external
+  entity declaration, a reference may supply the `%` marker, the entity name, the definition, or the whole body.
 - In external attribute-list declarations, enumeration members, `#FIXED` values, and an attribute's type and default may
   be parameter references. References that stand alone between attribute definitions are read as attribute-list
   references rather than as an attribute named by a reference.
-- NOTATION attribute types accept one or more names.
-- External DTD text declarations require encoding and permit an omitted version.
 - `IGNORE` sections of a DTD preserve opaque text and nested section delimiters. The content of a section selected by a
   parameter reference is parsed as declarations, whatever the entity's value; to read DocBook 4, whose sections for SGML
   hold `SDATA` entities, external entity declarations accept that keyword.
-- External DTD subsets may be empty or end immediately after a text declaration.
-- Nonempty attribute values (`AttValue`) and entity values (`EntityValue`) expose their full
-  unquoted value through the `content` field. This field points to an anonymous `content` node wrapping text and
-  references. Access references through this wrapper using the node API; references are not direct children of the
-  value node. Empty values have no `content` field.
 
 It holds two grammars, as upstream does: `xml` parses XML documents, including an internal DTD subset, and `dtd`
 parses external DTD files.

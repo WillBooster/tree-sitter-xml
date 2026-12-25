@@ -1,82 +1,52 @@
-/**
- * @file Tree-sitter grammar definition for XML
- * @author ObserverOfTime
- * @license MIT
- */
-
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-import * as c from '../common/common.mjs';
-
-const O = optional;
+import { rules } from '../common/common.mjs';
 
 export default grammar({
   name: 'xml',
 
-  extras: _ => [/[ \t\r\n]/],
-
-  supertypes: $ => [
-    $._markupdecl,
-    $._AttType,
-    $._EnumeratedType,
-    $._EntityDecl,
-    $._Reference,
-  ],
+  extras: _ => [/[ \t\r\n]+/],
 
   word: $ => $.Name,
 
   rules: {
-    document: $ => seq(O($.prolog), field('root', $.element), repeat($._Misc)),
+    document: $ => repeat(choice($.XMLDecl, $.PI, $.Comment, $.doctypedecl, $.element)),
 
-    prolog: $ => repeat1(choice($.XMLDecl, $._Misc, $.doctypedecl)),
-
-    _Misc: $ => choice($.PI, $.Comment),
-
-    XMLDecl: $ => seq('<?', 'xml', $._VersionInfo, O($._EncodingDecl), O($._SDDecl), $._pi_end),
-
-    _SDDecl: $ => seq('standalone', '=', $._quote, choice('yes', 'no'), $._quote),
+    XMLDecl: $ => seq('<?', 'xml', repeat($.Attribute), $._pi_end),
 
     doctypedecl: $ => seq(
       '<!DOCTYPE',
       $.Name,
-      O($.ExternalID),
-      O(seq('[', repeat(choice($._markupdecl, $.PEReference)), ']')),
+      optional($.ExternalID),
+      optional(seq('[', repeat($._declaration), ']')),
       '>'
     ),
 
     element: $ => choice(
       $.EmptyElemTag,
-      seq($.STag, O($.content), $.ETag)
+      seq($.STag, optional($.content), $.ETag)
     ),
 
     EmptyElemTag: $ => seq('<', $.Name, repeat($.Attribute), '/>'),
-
-    Attribute: $ => seq($.Name, '=', $.AttValue),
 
     STag: $ => seq('<', $.Name, repeat($.Attribute), '>'),
 
     ETag: $ => seq('</', $.Name, '>'),
 
-    content: $ => repeat1(
-      choice(
-        $.CharData,
-        $.element,
-        $._Reference,
-        $.CDSect,
-        $.PI,
-        $.Comment
-      )
-    ),
+    content: $ => repeat1(choice(
+      $.CharData,
+      $.element,
+      $._Reference,
+      $.CDSect,
+      $.PI,
+      $.Comment
+    )),
 
-    CharData: _ => c.text(/[^<&]+/),
+    CharData: _ => token(prec(1, /[^<&]+/)),
 
-    CDSect: $ => seq($.CDStart, O($.CData), ']]>'),
+    CDSect: _ => /<!\[CDATA\[([^\]]|\][^\]]|\]\]+[^\]>])*\]\]+>/,
 
-    CDStart: _ => '<![CDATA[',
-
-    CData: _ => repeat1(choice(c.text(/[^\]]+/), ']')),
-
-    ...c.rules(false)
+    ...rules(false)
   }
 });

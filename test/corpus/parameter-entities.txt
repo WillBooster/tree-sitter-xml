@@ -1,20 +1,4 @@
 ================================================================================
-XML internal declarations cannot contain a parameter reference
-:error
-:language(xml)
-================================================================================
-<!DOCTYPE root [<!ENTITY % model "EMPTY"> <!ELEMENT root %model;> ]><root/>
---------------------------------------------------------------------------------
-
-================================================================================
-XML internal entity values cannot contain a parameter reference
-:error
-:language(xml)
-================================================================================
-<!DOCTYPE root [<!ENTITY % word "text"> <!ENTITY text "%word;"> ]><root/>
---------------------------------------------------------------------------------
-
-================================================================================
 External entity declarations may take their marker, name, definition, or body from a parameter reference
 :language(dtd)
 ================================================================================
@@ -53,8 +37,7 @@ External entity declarations may take their marker, name, definition, or body fr
       (Name))
     (Name)
     (ExternalID
-      (SystemLiteral
-        (URI))))
+      (Literal)))
   (EntityDecl
     (PEReference
       (Name)))
@@ -81,15 +64,13 @@ External system identifiers may take their literal from a parameter reference
   (NotationDecl
     (Name)
     (ExternalID
-      (SystemLiteral
-        (URI))))
+      (Literal)))
   (GEDecl
     (Name)
     (ExternalID
       (PEReference
         (Name)))
-    (NDataDecl
-      (Name))))
+    (Name)))
 
 ================================================================================
 External attribute lists may take members, types, and defaults from parameter references
@@ -129,21 +110,24 @@ External attribute lists may take members, types, and defaults from parameter re
     (Name)
     (AttDef
       (Name)
-      (Enumeration
-        (PEReference
-          (Name)))
+      (AttType
+        (Group
+          (PEReference
+            (Name))))
       (DefaultDecl))
     (AttDef
       (Name)
-      (Enumeration
-        (Nmtoken)
-        (PEReference
-          (Name)))
+      (AttType
+        (Group
+          (Name)
+          (PEReference
+            (Name))))
       (DefaultDecl
         (AttValue)))
     (AttDef
       (Name)
-      (StringType)
+      (AttType
+        (Name))
       (DefaultDecl
         (PEReference
           (Name))))
@@ -153,7 +137,8 @@ External attribute lists may take members, types, and defaults from parameter re
         (Name)))
     (AttDef
       (Name)
-      (StringType)
+      (AttType
+        (Name))
       (DefaultDecl)))
   (AttlistDecl
     (Name)

@@ -11,7 +11,8 @@ Ignored raw text and nested delimiters
     (Ignore))
   (elementdecl
     (Name)
-    (contentspec)))
+    (contentspec
+      (Name))))
 
 ==================
 Included declarations beside ignored raw text
@@ -24,6 +25,37 @@ Included declarations beside ignored raw text
   (conditionalSect
     (elementdecl
       (Name)
-      (contentspec))
+      (contentspec
+        (Name)))
     (conditionalSect
       (Ignore))))
+
+==================
+Sections selected by a parameter reference hold declarations
+:language(dtd)
+==================
+<!ENTITY % draft "IGNORE">
+<![%draft;[
+<!ENTITY % prefixed "%prefix;:"> <!-- draft only -->
+<![ %final; [ %module; ]]>
+]]>
+---
+
+(extSubset
+  (PEDecl
+    (Name)
+    (EntityValue))
+  (conditionalSect
+    (PEReference
+      (Name))
+    (PEDecl
+      (Name)
+      (EntityValue
+        (PEReference
+          (Name))))
+    (Comment)
+    (conditionalSect
+      (PEReference
+        (Name))
+      (PEReference
+        (Name)))))

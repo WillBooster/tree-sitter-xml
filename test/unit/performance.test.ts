@@ -9,6 +9,12 @@ const ErrorSources = {
   xml: (lines: number): string => `<r>\n${'<a b=c/>\n'.repeat(lines)}</r>\n`,
   dtd: (lines: number): string => '<!ELEMENT a (b>\n'.repeat(lines),
 };
+// Each construct is one token or holds one that runs up to its closing delimiter, so a lexer that looks for the delimiter
+// again from every line would read the rest of the input each time.
+const UnterminatedLines: Record<string, string[]> = {
+  xml: ['<?target data', '<!-- text', '<![CDATA[ text', '<a b="', '<nested>'],
+  dtd: ['<?target data', '<!-- text', '<!ENTITY a "text', '<![INCLUDE[', '<![IGNORE[ text'],
+};
 await Parser.init();
 
 for (const [grammar, errorSource] of Object.entries(ErrorSources)) {
@@ -27,7 +33,7 @@ for (const [grammar, errorSource] of Object.entries(ErrorSources)) {
         `generation inputs changed after ${grammar}/src/parser.c was generated; run \`bun run build/ci\``
       ).toBe(false);
       expect(
-        Math.max(mtime(`${grammar}/src/parser.c`), mtime(`${grammar}/src/tree_sitter/parser.h`)) >
+        Math.max(...['parser.c', 'tree_sitter/parser.h'].map((file) => mtime(`${grammar}/src/${file}`))) >
           fs.statSync(wasmPath).mtimeMs,
         `${grammar}/src/ changed after the Wasm build was built; run \`bun run build/ci\``
       ).toBe(false);
@@ -54,18 +60,17 @@ for (const [grammar, errorSource] of Object.entries(ErrorSources)) {
       expect(largeFastest / smallFastest).toBeLessThan(18);
     });
 
-    test('reads repeated unterminated processing instructions in linear input volume', () => {
-      const small = countInstructionReads(parser, grammar, 200);
-      const large = countInstructionReads(parser, grammar, 2000);
+    test.each(UnterminatedLines[grammar]!)('reads lines of the unterminated %s in linear input volume', (line) => {
+      const small = countReads(parser, grammar, line, 200);
+      const large = countReads(parser, grammar, line, 2000);
       expect(small).toBeGreaterThan(0);
       expect(large / small).toBeLessThan(18);
     });
   });
 }
 
-function countInstructionReads(parser: Parser, grammar: string, lines: number): number {
-  const instructions = '<?target data\n'.repeat(lines);
-  const source = grammar === 'xml' ? `<root>${instructions}</root>` : instructions;
+function countReads(parser: Parser, grammar: string, line: string, lines: number): number {
+  const source = (grammar === 'xml' ? '<root>' : '') + `${line}\n`.repeat(lines);
   let reads = 0;
   const tree = parser.parse((index) => {
     reads++;

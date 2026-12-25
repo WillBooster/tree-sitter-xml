@@ -4,22 +4,30 @@ XML processing instructions with unrestricted content and adjacent markup
 ================================================================================
 
 <?target first?second?><?target first
-second??third?><root><?target data?><following/><?target ?></root><?target trailing?>
+second??third?><root><?target a > b?><following/><?target ?></root><?target trailing??>
 
 --------------------------------------------------------------------------------
 
 (document
-  (prolog
-    (PI (PITarget))
-    (PI (PITarget)))
+  (PI
+    (PITarget))
+  (PI
+    (PITarget))
   (element
-    (STag (Name))
+    (STag
+      (Name))
     (content
-      (PI (PITarget))
-      (element (EmptyElemTag (Name)))
-      (PI (PITarget)))
-    (ETag (Name)))
-  (PI (PITarget)))
+      (PI
+        (PITarget))
+      (element
+        (EmptyElemTag
+          (Name)))
+      (PI
+        (PITarget)))
+    (ETag
+      (Name)))
+  (PI
+    (PITarget)))
 
 ================================================================================
 DTD processing instructions with unrestricted content and adjacent declarations
@@ -27,13 +35,20 @@ DTD processing instructions with unrestricted content and adjacent declarations
 ================================================================================
 
 <?target first?second?><?target first
-second??third?><!ELEMENT following EMPTY><?target ?><?target trailing?>
+second??third?><!ELEMENT following EMPTY><?target ?><?target trailing??>
 
 --------------------------------------------------------------------------------
 
 (extSubset
-  (PI (PITarget))
-  (PI (PITarget))
-  (elementdecl (Name) (contentspec))
-  (PI (PITarget))
-  (PI (PITarget)))
+  (PI
+    (PITarget))
+  (PI
+    (PITarget))
+  (elementdecl
+    (Name)
+    (contentspec
+      (Name)))
+  (PI
+    (PITarget))
+  (PI
+    (PITarget)))
