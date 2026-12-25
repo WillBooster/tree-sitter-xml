@@ -157,10 +157,8 @@ External attribute lists may take members, types, and defaults from parameter re
 Sections that a parameter reference selects for SGML may declare SDATA entities
 :language(dtd)
 ================================================================================
-<!ENTITY % sgml.features "IGNORE">
-<![%sgml.features;[
-<!ENTITY euro SDATA "[euro  ]"><!-- euro sign -->
-]]>
+<!ENTITY % legacy "IGNORE">
+<![%legacy;[<!ENTITY dash SDATA "x">]]>
 --------------------------------------------------------------------------------
 (extSubset
   (PEDecl
@@ -171,39 +169,6 @@ Sections that a parameter reference selects for SGML may declare SDATA entities
       (Name))
     (GEDecl
       (Name)
-      (EntityValue))
-    (Comment)))
+      (EntityValue))))
 
-================================================================================
-A parameter reference may supply an attribute's name and type before a literal default
-:language(dtd)
-================================================================================
-<!ENTITY % scope "scope (local|global)">
-<!ATTLIST syntax %scope; #IMPLIED cat CDATA #IMPLIED>
-<!ATTLIST optionlist %scope; "local" %common;>
---------------------------------------------------------------------------------
-
-(extSubset
-  (PEDecl
-    (Name)
-    (EntityValue))
-  (AttlistDecl
-    (Name)
-    (AttDef
-      (PEReference
-        (Name))
-      (DefaultDecl))
-    (AttDef
-      (Name)
-      (AttType
-        (Name))
-      (DefaultDecl)))
-  (AttlistDecl
-    (Name)
-    (AttDef
-      (PEReference
-        (Name))
-      (DefaultDecl
-        (AttValue)))
-    (PEReference
-      (Name))))
+=========================================================================
