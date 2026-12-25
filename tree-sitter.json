@@ -6,7 +6,6 @@
       "camelcase": "XML",
       "scope": "source.xml",
       "path": "xml",
-      "external-files": ["common/scanner.h"],
       "file-types": ["xml", "svg", "xsd", "xslt", "xsl", "rng"],
       "injection-regex": "^(xml|svg|xsd|xslt|xsl|rng)$"
     },
@@ -15,7 +14,6 @@
       "camelcase": "DTD",
       "scope": "source.dtd",
       "path": "dtd",
-      "external-files": ["common/scanner.h"],
       "file-types": ["dtd"],
       "injection-regex": "^dtd$"
     }

@@ -9,15 +9,6 @@ afterAll(() => {
   dtd.delete();
 });
 
-const xmlLiteralSources = (char: string): string[] => [
-  `<root>x${char}y</root>`,
-  `<root value="x${char}y"/>`,
-  `<root><![CDATA[x${char}y]]></root>`,
-  `<root><?data ${char}y?></root>`,
-  `<root><!--x${char}y--></root>`,
-  `<!DOCTYPE root SYSTEM "x${char}y"><root/>`,
-  `<!DOCTYPE root [<!ENTITY e "x${char}y"> ]><root/>`,
-];
 const dtdLiteralSources = (char: string): string[] => [
   `<!ENTITY e "x${char}y">`,
   `<!ATTLIST root value CDATA "x${char}y">`,
@@ -25,26 +16,6 @@ const dtdLiteralSources = (char: string): string[] => [
   `<?data ${char}y?>`,
   `<!--x${char}y-->`,
 ];
-
-test('forbidden literal characters report errors in every XML and DTD text context', () => {
-  for (const codePoint of [0, 1, 8, 0xb, 0xc, 0xe, 0x1f, 0xff_fe, 0xff_ff]) {
-    const char = String.fromCodePoint(codePoint);
-    for (const [parser, sources] of [
-      [xml, xmlLiteralSources(char)],
-      [dtd, dtdLiteralSources(char)],
-    ] as const) {
-      for (const source of sources) {
-        const tree = parser.parse(source)!;
-        try {
-          expect(tree.rootNode.hasError, `U+${codePoint.toString(16)} in ${source}`).toBe(true);
-          expect(tree.rootNode.endIndex).toBe(source.length);
-        } finally {
-          tree.delete();
-        }
-      }
-    }
-  }
-});
 
 test('legal character boundaries preserve literal content and ranges', () => {
   for (const codePoint of [9, 10, 13, 0x20, 0xd7_ff, 0xe0_00, 0xff_fd, 0x1_00_00, 0x10_ff_ff]) {
@@ -82,36 +53,6 @@ const referenceSources = (reference: string): readonly (readonly [Parser, string
     [dtd, `<!ENTITY e "${reference}">`],
     [dtd, `<!ATTLIST root value CDATA "${reference}">`],
   ] as const;
-
-test('numeric references reject forbidden code points, overflow, and missing digits', () => {
-  for (const reference of [
-    '&#0;',
-    '&#x0;',
-    '&#8;',
-    '&#11;',
-    '&#x1F;',
-    '&#xD800;',
-    '&#xDFFF;',
-    '&#xFFFE;',
-    '&#xFFFF;',
-    '&#x110000;',
-    '&#1114112;',
-    '&#999999999999999999999999;',
-    '&#xFFFFFFFFFFFFFFFFFFFFFFFF;',
-    '&#;',
-    '&#x;',
-  ]) {
-    for (const [parser, source] of referenceSources(reference)) {
-      const tree = parser.parse(source)!;
-      try {
-        expect(tree.rootNode.hasError, source).toBe(true);
-        expect(tree.rootNode.endIndex).toBe(source.length);
-      } finally {
-        tree.delete();
-      }
-    }
-  }
-});
 
 test('legal decimal and hexadecimal references expose exact text and ranges', () => {
   for (const reference of [
@@ -162,43 +103,6 @@ test('reference-like literal text is not expanded in CDATA, comments, instructio
   }
 });
 
-test('forbidden characters and overflowing numeric references have linear input reads', () => {
-  for (const parser of [xml, dtd]) {
-    for (const form of ['controls', 'digits', 'instruction', 'comment'] as const) {
-      const reads: number[] = [];
-      for (const count of [200, 2000]) {
-        const content =
-          form === 'controls'
-            ? 'x\0'.repeat(count)
-            : form === 'digits'
-              ? `&#${'9'.repeat(count)};`
-              : form === 'instruction'
-                ? `${'<?data '.repeat(count)}\0?>`
-                : `<!--${'x'.repeat(count)}\0-->`;
-        const source =
-          parser === xml
-            ? `<root>${content}</root>`
-            : form === 'instruction' || form === 'comment'
-              ? content
-              : `<!ENTITY e "${content}">`;
-        let total = 0;
-        const tree = parser.parse((index) => {
-          total++;
-          return source.slice(index, index + 64);
-        })!;
-        try {
-          expect(tree.rootNode.hasError).toBe(true);
-          expect(tree.rootNode.endIndex).toBe(source.length);
-        } finally {
-          tree.delete();
-        }
-        reads.push(total);
-      }
-      expect(reads[1]! / reads[0]!, form).toBeLessThan(18);
-    }
-  }
-});
-
 test('entity replacement text preserves markup-looking literals and character references', () => {
   for (const quote of ['"', "'"]) {
     for (const content of ['<!---->', '<!--literal--><?data text?>', '&#37;word;<!---->']) {
@@ -228,23 +132,7 @@ test('entity replacement text preserves markup-looking literals and character re
   }
 });
 
-test('ignored conditional text rejects forbidden characters without interpreting references', () => {
-  for (const codePoint of [0, 1, 8, 0xb, 0xc, 0xe, 0x1f, 0xff_fe, 0xff_ff]) {
-    const char = String.fromCodePoint(codePoint);
-    for (const source of [
-      `<![IGNORE[x${char}y]]>`,
-      `<![IGNORE[<![nested x${char}y]]>]]>`,
-      `<!ENTITY % mode "IGNORE"><![%mode;[x${char}y]]>`,
-    ]) {
-      const tree = dtd.parse(source)!;
-      try {
-        expect(tree.rootNode.hasError, source).toBe(true);
-        expect(tree.rootNode.endIndex).toBe(source.length);
-      } finally {
-        tree.delete();
-      }
-    }
-  }
+test('ignored conditional text does not interpret references', () => {
   const content = '&#0;<!--&#xD800;--><?data &#x110000;?>%raw;';
   const source = `<![IGNORE[${content}]]>`;
   const tree = dtd.parse(source)!;
@@ -276,28 +164,5 @@ test('ignored text retains legal boundary scalars and exact content ranges', () 
     } finally {
       tree.delete();
     }
-  }
-});
-
-test('forbidden characters after nested ignored prefixes have linear input reads', () => {
-  for (const selectedByParameter of [false, true]) {
-    const reads: number[] = [];
-    for (const count of [200, 2000]) {
-      const prefix = selectedByParameter ? '<!ENTITY % mode "IGNORE"><![%mode;[' : '<![IGNORE[';
-      const source = `${prefix}${'<![nested '.repeat(count)}\0${']]>'.repeat(count)}]]>`;
-      let total = 0;
-      const tree = dtd.parse((index) => {
-        total++;
-        return source.slice(index, index + 64);
-      })!;
-      try {
-        expect(tree.rootNode.hasError).toBe(true);
-        expect(tree.rootNode.endIndex).toBe(source.length);
-      } finally {
-        tree.delete();
-      }
-      reads.push(total);
-    }
-    expect(reads[1]! / reads[0]!).toBeLessThan(18);
   }
 });

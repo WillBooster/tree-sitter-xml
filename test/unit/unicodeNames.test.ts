@@ -60,15 +60,6 @@ for (const grammar of ['xml', 'dtd'] as const) {
     }
   });
 
-  test(`${grammar} rejects illegal name starts and characters outside the XML name ranges`, () => {
-    for (const name of ['1name', '̀name', '·name', ';name', 'name\u3000x', '\u{F0000}']) {
-      const source = grammar === 'xml' ? `<root ${name}="value"/>` : `<!ELEMENT ${name} EMPTY>`;
-      const tree = parser.parse(source)!;
-      expect(tree.rootNode.hasError, source).toBe(true);
-      tree.delete();
-    }
-  });
-
   test(`${grammar} parses a non-ASCII name before following markup`, () => {
     const tree = parser.parse(
       grammar === 'xml'

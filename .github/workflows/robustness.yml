@@ -26,8 +26,7 @@ jobs:
       - run: git add --intent-to-add -- xml/src/ dtd/src/ && git diff --exit-code -- xml/src/ dtd/src/
       - run: bun run test/ci
   # Runs each parser under libFuzzer with AddressSanitizer and UndefinedBehaviorSanitizer, seeded with the
-  # input of each corpus case. A grammar change alters which tokens the scanner is asked for, so it runs on every
-  # change, not only on scanner changes. The parser runs on WillBooster/tree-sitter at the willbooster-tree-sitter
+  # input of each corpus case. The parser runs on WillBooster/tree-sitter at the willbooster-tree-sitter
   # version in Cargo.lock, the runtime the Rust tests use: the error recovery of upstream's runtime never ends on some
   # inputs.
   fuzz:
@@ -65,11 +64,6 @@ jobs:
         run: |
           jq '.. | select((.type? == "STRING" or (.type? == "ALIAS" and .named? == false)) and .value? != "") | .value' \
             "$GRAMMAR/src/grammar.json" | grep -v '\\' | iconv -c -f UTF-8 -t ASCII//TRANSLIT > .tmp/fuzz-dict
-          cat << 'EOF' > .tmp/ignorelist.ini
-          [nonnull-attribute]
-          fun:tree_sitter_*_external_scanner_serialize
-          fun:tree_sitter_*_external_scanner_deserialize
-          EOF
           # tree-sitter/fuzz-action builds upstream's runtime and passes the removed old_tree argument to
           # ts_parser_parse_string, so write an inline harness for the 3-argument WillBooster/tree-sitter API.
           cat << 'EOF' > .tmp/fuzzer.c
@@ -95,8 +89,8 @@ jobs:
           clang -std=c11 -Og -g -c -D_POSIX_C_SOURCE=200112L -D_DEFAULT_SOURCE -I.tmp/tree-sitter/lib/include \
             -I.tmp/tree-sitter/lib/src .tmp/tree-sitter/lib/src/lib.c -o .tmp/tree-sitter.o
           clang -std=c11 -Og -g -fsanitize=fuzzer,address,undefined \
-            -fsanitize-ignorelist=.tmp/ignorelist.ini -I.tmp/tree-sitter/lib/include -I"$GRAMMAR/src" \
-            -DTS_LANG="tree_sitter_$GRAMMAR" .tmp/fuzzer.c "$GRAMMAR/src/parser.c" "$GRAMMAR/src/scanner.c" \
+            -I.tmp/tree-sitter/lib/include -I"$GRAMMAR/src" \
+            -DTS_LANG="tree_sitter_$GRAMMAR" .tmp/fuzzer.c "$GRAMMAR/src/parser.c" \
             .tmp/tree-sitter.o -o .tmp/fuzzer
         env:
           GRAMMAR: ${{ matrix.grammar }}

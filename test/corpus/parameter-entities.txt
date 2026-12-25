@@ -167,3 +167,21 @@ External attribute lists may take members, types, and defaults from parameter re
       (Name))
     (PEReference
       (Name))))
+
+================================================================================
+Sections that a parameter reference selects for SGML may declare SDATA entities
+:language(dtd)
+================================================================================
+<!ENTITY % legacy "IGNORE">
+<![%legacy;[<!ENTITY dash SDATA "x">]]>
+--------------------------------------------------------------------------------
+(extSubset
+  (PEDecl
+    (Name)
+    (EntityValue))
+  (conditionalSect
+    (PEReference
+      (Name))
+    (GEDecl
+      (Name)
+      (EntityValue))))

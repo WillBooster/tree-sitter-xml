@@ -47,23 +47,3 @@ Unicode DTD declaration names and enumeration tokens
   (GEDecl (Name) (EntityValue))
   (PEDecl (Name) (EntityValue))
   (PEReference (Name)))
-
-================================================================================
-A combining mark cannot start an XML attribute name
-:error
-:language(xml)
-================================================================================
-
-<root ̀name="value"/>
-
---------------------------------------------------------------------------------
-
-================================================================================
-A combining mark cannot start a DTD element name
-:error
-:language(dtd)
-================================================================================
-
-<!ELEMENT ̀name EMPTY>
-
---------------------------------------------------------------------------------

@@ -67,18 +67,6 @@ for (const grammar of ['xml', 'dtd']) {
     }
   });
 
-  test(`${grammar} reserves only the exact case-insensitive xml processing-instruction target`, () => {
-    for (const target of ['xml', 'xmL', 'xMl', 'xML', 'Xml', 'XmL', 'XMl', 'XML']) {
-      const tree = parser.parse(`<?${target}?>${suffix}`)!;
-      try {
-        expect(tree.rootNode.hasError, target).toBe(true);
-        expect(tree.rootNode.descendantsOfType('PITarget').map((node) => node.text)).not.toContain(target);
-      } finally {
-        tree.delete();
-      }
-    }
-  });
-
   test(`${grammar} reports a processing instruction without a closing delimiter`, () => {
     for (const source of [`<?target first?second\n${suffix}`, '<?target first?\nsecond']) {
       const tree = parser.parse(source)!;

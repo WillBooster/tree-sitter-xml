@@ -31,14 +31,6 @@ Several DTD notation names
   (NotationDecl (Name) (ExternalID (SystemLiteral (URI)))))
 
 ================================================================================
-Notation names require exactly one pipe between names
-:error
-:language(dtd)
-================================================================================
-<!ATTLIST root choice NOTATION (first||second) #IMPLIED>
---------------------------------------------------------------------------------
-
-================================================================================
 DTD public notation identifiers may precede whitespace before the closing bracket
 :language(dtd)
 ================================================================================

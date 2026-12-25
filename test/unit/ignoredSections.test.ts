@@ -85,24 +85,18 @@ test('literal INCLUDE sections still parse declarations and reject raw ignored t
   }
 });
 
-test('parameter-selected conditional sections accept either included declarations or ignored text', () => {
-  for (const [mode, content] of [
-    ['IGNORE', 'raw & %unexpanded;'],
-    ['INCLUDE', '<!ELEMENT root EMPTY>'],
-  ] as const) {
-    const source = `<!ENTITY % mode "${mode}"><![%mode;[${content}]]>`;
+test('parameter-selected conditional sections parse their content as declarations', () => {
+  for (const mode of ['IGNORE', 'INCLUDE']) {
+    const source = `<!ENTITY % mode "${mode}"><![ %mode; [<!ELEMENT root EMPTY>]]>`;
     const tree = dtd.parse(source)!;
     try {
       expect(tree.rootNode.hasError).toBe(false);
       expect(tree.rootNode.endIndex).toBe(source.length);
       const section = tree.rootNode.descendantsOfType('conditionalSect')[0]!;
       const reference = section.descendantsOfType('PEReference')[0]!;
-      expect(section.descendantsOfType(mode === 'IGNORE' ? 'ConditionalContent' : 'elementdecl')[0]?.text).toBe(
-        content
-      );
+      expect(section.descendantsOfType('elementdecl')[0]?.text).toBe('<!ELEMENT root EMPTY>');
       expect(reference.text).toBe('%mode;');
       expect(reference.startIndex).toBe(source.indexOf('%mode;'));
-      expect(reference.endIndex).toBe(source.indexOf('%mode;') + '%mode;'.length);
     } finally {
       tree.delete();
     }

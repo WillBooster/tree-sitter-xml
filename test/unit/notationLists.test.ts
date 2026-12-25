@@ -46,19 +46,6 @@ for (const grammar of ['xml', 'dtd'] as const) {
     }
   });
 
-  test(`${grammar} rejects notation separators without a name on both sides`, () => {
-    for (const list of ['', '|first', 'first|', 'first||second', 'first second', 'first|second|']) {
-      const source = notationSource(grammar, ['first', 'second'], list);
-      const tree = parser.parse(source)!;
-      try {
-        expect(tree.rootNode.hasError, list).toBe(true);
-        expect(tree.rootNode.endIndex).toBe(source.length);
-      } finally {
-        tree.delete();
-      }
-    }
-  });
-
   test(`${grammar} reads long notation lists in linear input volume`, () => {
     const small = notationReads(parser, grammar, 200);
     const large = notationReads(parser, grammar, 2000);

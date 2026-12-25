@@ -16,7 +16,6 @@ examples/lemminx/org.eclipse.lemminx/src/test/resources/validation/dtd/MSG_OPEN_
 examples/lemminx/org.eclipse.lemminx/src/test/resources/validation/syntax/AttributeNSNotUnique.xml
 examples/lemminx/org.eclipse.lemminx/src/test/resources/validation/syntax/ContentIllegalInProlog.xml
 examples/lemminx/org.eclipse.lemminx/src/test/resources/validation/syntax/DashDashInComment.xml
-examples/lemminx/org.eclipse.lemminx/src/test/resources/validation/syntax/ETagRequired.xml
 examples/lemminx/org.eclipse.lemminx/src/test/resources/validation/syntax/ETagUnterminated.xml
 examples/lemminx/org.eclipse.lemminx/src/test/resources/validation/syntax/ElementUnterminated.xml
 examples/lemminx/org.eclipse.lemminx/src/test/resources/validation/syntax/EmptyPrefixedAttName.xml
@@ -78,10 +77,7 @@ examples/libxml2/test/errors/759573-2.xml
 examples/libxml2/test/errors/759573.xml
 examples/libxml2/test/errors/attr1.xml
 examples/libxml2/test/errors/attr2.xml
-examples/libxml2/test/errors/attr4.xml
 examples/libxml2/test/errors/cdata.xml
-examples/libxml2/test/errors/charref1.xml
-examples/libxml2/test/errors/comment1.xml
 examples/libxml2/test/errors/content1.xml
 examples/libxml2/test/errors/empty.xml
 examples/libxml2/test/errors/extra-content.xml
@@ -119,8 +115,5 @@ examples/libxml2/test/valid/index.xml
 examples/maven/maven-core/src/test/resources-project-builder/pom-encoding/latin-1/pom.xml
 examples/maven/maven-core/src/test/resources/projects/bad-project.xml
 examples/maven/maven-embedder/src/test/error-reporting-projects/ext-realm-error/ext/src/main/resources/META-INF/plexus/components.xml
-examples/maven/maven-embedder/src/test/error-reporting-projects/load-extern-profiles-xex/profiles.xml
 examples/maven/maven-embedder/src/test/error-reporting-projects/parent-parse-ioex/pom.xml
-examples/maven/maven-embedder/src/test/error-reporting-projects/parent-parse-xex/pom.xml
-examples/maven/maven-embedder/src/test/error-reporting-projects/project-parse-xex/pom.xml
 examples/maven/maven-embedder/src/test/resources/settings/invalid-settings.xml
