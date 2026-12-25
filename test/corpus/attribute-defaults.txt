@@ -23,7 +23,7 @@ External parameter entity may supply the type and default together
 Parameter references before an attribute stand for other attributes
 :language(dtd)
 ================================================================================
-<!ATTLIST library %global-attrs; %top-attrs; %nds; %URIref; #FIXED "http://www.w3.org/ns/xproc">
+<!ATTLIST book %shared; %extra; %key; %kind; #FIXED "x">
 <!ATTLIST step %attrs; name %tail; next CDATA #IMPLIED>
 --------------------------------------------------------------------------------
 

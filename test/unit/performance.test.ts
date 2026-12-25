@@ -16,7 +16,7 @@ const UnterminatedLines: Record<string, [start: string, line: string][]> = {
     ['<root>', '<?target data'],
     ['<root>', '<!-- text'],
     ['<root>', '<![CDATA[ text'],
-    ['<root>', '<a b="'],
+    ['<root><a b="', '<c>&d; text'],
     ['<root>', '<nested>'],
     ['<!DOCTYPE root [', '<!ATTLIST a b CDATA<?target data'],
     ['<!DOCTYPE root [', '<!ATTLIST a b CDATA<![CDATA['],
@@ -24,7 +24,7 @@ const UnterminatedLines: Record<string, [start: string, line: string][]> = {
   dtd: [
     ['', '<?target data'],
     ['', '<!-- text'],
-    ['', '<!ENTITY a "text'],
+    ['<!ENTITY a "', '<!-- text -->&b; %c;'],
     ['', '<![INCLUDE['],
     ['', '<![IGNORE[ text'],
     ['', '<!ATTLIST a b CDATA<?target data'],
