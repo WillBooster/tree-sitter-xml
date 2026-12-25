@@ -23,8 +23,8 @@ differ from upstream's 0.7.0 packages in these ways:
   character outside ASCII, text may contain any character that does not delimit it, and required spaces, attributes of
   the XML declaration, and the order of top-level items are not checked. Use a validating or conforming XML parser to
   check documents.
-- Whitespace between tokens has no node of its own and lies outside the first and last token of a node, but the range of
-  a node includes the whitespace between its children.
+- Whitespace in element content is `CharData`, even without other text. Whitespace between tokens elsewhere has no node
+  of its own; it is part of a node's range only between the first and last token of that node.
 - `document` holds the XML declaration, processing instructions, comments, the document type declaration, and the root
   element directly, without a `prolog` node. `XMLDecl` and `TextDecl` hold `Attribute` nodes.
 - `CDSect`, `Comment`, `EntityRef`, `CharRef`, and `Literal` (a public or system identifier with its quotes) are single
