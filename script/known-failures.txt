@@ -16,10 +16,8 @@ examples/lemminx/org.eclipse.lemminx/src/test/resources/validation/syntax/Markup
 examples/lemminx/org.eclipse.lemminx/src/test/resources/validation/syntax/MarkupNotRecognizedInContent.xml
 examples/lemminx/org.eclipse.lemminx/src/test/resources/validation/syntax/NameRequiredInReference.xml
 examples/lemminx/org.eclipse.lemminx/src/test/resources/validation/syntax/OpenQuoteExpected.xml
-examples/lemminx/org.eclipse.lemminx/src/test/resources/validation/syntax/PITargetRequired.xml
 examples/lemminx/org.eclipse.lemminx/src/test/resources/validation/syntax/PseudoAttrNameExpected.xml
 examples/lemminx/org.eclipse.lemminx/src/test/resources/validation/syntax/QuoteRequiredInXMLDecl.xml
-examples/lemminx/org.eclipse.lemminx/src/test/resources/validation/syntax/SpaceRequiredInPI.xml
 examples/lemminx/org.eclipse.lemminx/src/test/resources/validation/syntax/XMLDeclUnterminated.xml
 examples/lemminx/org.eclipse.lemminx/src/test/resources/wtp/testfiles/xml/xml-221279-fmt.xml
 examples/lemminx/org.eclipse.lemminx/src/test/resources/wtp/testfiles/xml/xml-221279.xml
