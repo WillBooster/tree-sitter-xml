@@ -171,4 +171,36 @@ Sections that a parameter reference selects for SGML may declare SDATA entities
       (Name)
       (EntityValue))))
 
-=========================================================================
+================================================================================
+A parameter reference may supply an attribute's name and type before a literal default
+:language(dtd)
+================================================================================
+<!ENTITY % scope "scope (local|global)">
+<!ATTLIST syntax %scope; #IMPLIED cat CDATA #IMPLIED>
+<!ATTLIST optionlist %scope; "local" %common;>
+--------------------------------------------------------------------------------
+
+(extSubset
+  (PEDecl
+    (Name)
+    (EntityValue))
+  (AttlistDecl
+    (Name)
+    (AttDef
+      (PEReference
+        (Name))
+      (DefaultDecl))
+    (AttDef
+      (Name)
+      (AttType
+        (Name))
+      (DefaultDecl)))
+  (AttlistDecl
+    (Name)
+    (AttDef
+      (PEReference
+        (Name))
+      (DefaultDecl
+        (AttValue)))
+    (PEReference
+      (Name))))
