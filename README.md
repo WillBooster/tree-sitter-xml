@@ -22,8 +22,9 @@ differ from upstream's 0.7.0 packages in these ways:
   in element content is `CharData`.
 - To stay small and fast, the parsers accept much ill-formed input without an error. In particular, they do not compare
   the names of start and end tags, check characters against the ranges that XML 1.0 allows in text and non-ASCII names, reject
-  `]]>` in character data, check separators in declaration lists, or restrict where an XML declaration, a document type
-  declaration, or a processing instruction named `xml` occurs.
+  `]]>` in character data, or check separators in declaration lists. The XML declaration and the document type
+  declaration may occur in any order and number before the root element, and a processing instruction named `xml`
+  elsewhere is a `PI`.
 - Names and enumeration tokens may contain any character outside ASCII, in tags, attributes, references, and DTD
   declarations.
 - `xml-stylesheet` and `xml-model` processing instructions parse as generic `PI` nodes, without pseudo-attribute
