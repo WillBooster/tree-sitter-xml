@@ -18,9 +18,10 @@ This fork builds on the grammars of upstream's version 0.7.0 and generates the p
 and `@willbooster/web-tree-sitter` version 33.4.0 through 33.x, 34.x, 36.0.3 through 36.x, 38.x, or 52.0.2 through 52.x. The parsers differ from upstream's 0.7.0 packages in these ways:
 
 - They have no external scanner and check only what is needed to read valid input, which keeps them small and fast. In
-  particular, end tags are not compared with their start tags, names and text may contain any character that does not
-  delimit them, and required spaces, attributes of the XML declaration, and the order of top-level items are not
-  checked. Use a validating or conforming XML parser to check documents.
+  particular, end tags are not compared with their start tags, names may start with any name character and contain any
+  character outside ASCII, text may contain any character that does not delimit it, and required spaces, attributes of
+  the XML declaration, and the order of top-level items are not checked. Use a validating or conforming XML parser to
+  check documents.
 - Whitespace between tokens has no node of its own and lies outside the first and last token of a node, but the range of
   a node includes the whitespace between its children.
 - `document` holds the XML declaration, processing instructions, comments, the document type declaration, and the root
