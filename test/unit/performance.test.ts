@@ -27,13 +27,9 @@ for (const [grammar, errorSource] of Object.entries(ErrorSources)) {
         `generation inputs changed after ${grammar}/src/parser.c was generated; run \`bun run build/ci\``
       ).toBe(false);
       expect(
-        Math.max(
-          ...[
-            'common/scanner.h',
-            ...['parser.c', 'scanner.c', 'tree_sitter/parser.h'].map((file) => `${grammar}/src/${file}`),
-          ].map(mtime)
-        ) > fs.statSync(wasmPath).mtimeMs,
-        `${grammar}/src/ or common/scanner.h changed after the Wasm build was built; run \`bun run build/ci\``
+        Math.max(mtime(`${grammar}/src/parser.c`), mtime(`${grammar}/src/tree_sitter/parser.h`)) >
+          fs.statSync(wasmPath).mtimeMs,
+        `${grammar}/src/ changed after the Wasm build was built; run \`bun run build/ci\``
       ).toBe(false);
     });
 

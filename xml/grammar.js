@@ -14,21 +14,7 @@ const O = optional;
 export default grammar({
   name: 'xml',
 
-  externals: $ => [
-    // DTD
-    $.PITarget,
-    $._pi_content,
-    $.Comment,
-    $.CharRef,
-
-    // XML
-    $.CharData,
-    $._start_tag_name,
-    $._end_tag_name,
-    '/>',
-  ],
-
-  extras: _ => [],
+  extras: _ => [/[ \t\r\n]/],
 
   supertypes: $ => [
     $._markupdecl,
@@ -38,61 +24,24 @@ export default grammar({
     $._Reference,
   ],
 
-  conflicts: $ => [
-    [$.ExternalID, $.PublicID],
-  ],
-
   word: $ => $.Name,
 
   rules: {
-    document: $ => prec(2, seq(
-      O(choice($.prolog, $._S)),
-      field('root', $.element),
-      repeat($._Misc),
-    )),
+    document: $ => seq(O($.prolog), field('root', $.element), repeat($._Misc)),
 
-    prolog: $ => choice(
-      seq(
-        choice($.XMLDecl, seq(O($._S), $._MiscMarkup)),
-        repeat($._Misc),
-        O(seq($.doctypedecl, repeat($._Misc)))
-      ),
-      seq(O($._S), $.doctypedecl, repeat($._Misc))
-    ),
+    prolog: $ => repeat1(choice($.XMLDecl, $._Misc, $.doctypedecl)),
 
-    _Misc: $ => choice($._MiscMarkup, $._S),
+    _Misc: $ => choice($.PI, $.Comment),
 
-    _MiscMarkup: $ => choice($.PI, $.Comment),
+    XMLDecl: $ => seq('<?', 'xml', $._VersionInfo, O($._EncodingDecl), O($._SDDecl), $._pi_end),
 
-    XMLDecl: $ => seq(
-      '<?',
-      'xml',
-      $._VersionInfo,
-      O($._EncodingDecl),
-      O($._SDDecl),
-      O($._S),
-      '?>'
-    ),
-
-    _SDDecl: $ => seq(
-      $._S,
-      'standalone',
-      $._Eq,
-      c.str(choice('yes', 'no'))
-    ),
+    _SDDecl: $ => seq('standalone', '=', $._quote, choice('yes', 'no'), $._quote),
 
     doctypedecl: $ => seq(
       '<!DOCTYPE',
-      $._S,
       $.Name,
-      O(seq($._S, $.ExternalID)),
-      O($._S),
-      O(seq(
-        '[',
-        repeat(choice($._markupdecl, $._DeclSep)),
-        ']',
-        O($._S)
-      )),
+      O($.ExternalID),
+      O(seq('[', repeat(choice($._markupdecl, $.PEReference)), ']')),
       '>'
     ),
 
@@ -101,25 +50,13 @@ export default grammar({
       seq($.STag, O($.content), $.ETag)
     ),
 
-    EmptyElemTag: $ => seq(
-      '<',
-      alias($._start_tag_name, $.Name),
-      c.rseq($._S, $.Attribute),
-      O($._S),
-      '/>'
-    ),
+    EmptyElemTag: $ => seq('<', $.Name, repeat($.Attribute), '/>'),
 
-    Attribute: $ => seq($.Name, $._Eq, $.AttValue),
+    Attribute: $ => seq($.Name, '=', $.AttValue),
 
-    STag: $ => seq(
-      '<',
-      alias($._start_tag_name, $.Name),
-      c.rseq($._S, $.Attribute),
-      O($._S),
-      '>'
-    ),
+    STag: $ => seq('<', $.Name, repeat($.Attribute), '>'),
 
-    ETag: $ => seq('</', alias($._end_tag_name, $.Name), O($._S), '>'),
+    ETag: $ => seq('</', $.Name, '>'),
 
     content: $ => repeat1(
       choice(
@@ -132,13 +69,13 @@ export default grammar({
       )
     ),
 
-    CDSect: $ => prec.left(
-      seq($.CDStart, optional($.CData), ']]>')
-    ),
+    CharData: _ => c.text(/[^<&]+/),
+
+    CDSect: $ => seq($.CDStart, O($.CData), ']]>'),
 
     CDStart: _ => '<![CDATA[',
 
-    CData: _ => repeat1(choice(c.xmlChars(']', '+'), ']')),
+    CData: _ => repeat1(choice(c.text(/[^\]]+/), ']')),
 
     ...c.rules(false)
   }

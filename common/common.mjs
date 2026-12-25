@@ -7,109 +7,39 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-const xmlCharRanges = [[9, 10], [13, 13], [0x20, 0xD7FF], [0xE000, 0xFFFD], [0x10000, 0x10FFFF]];
-
-/**
- * @param {string} excluded
- * @param {'' | '+' | '*'} repetitions
- */
-export const xmlChars = (excluded, repetitions = '') => {
-  const omitted = Array.from(excluded, char => char.codePointAt(0) ?? 0).sort((a, b) => a - b);
-  const ranges = xmlCharRanges.flatMap(([start, end]) => subtractXmlRange(start, end, omitted));
-  /** @param {number} point */
-  const escape = (point) => `\\u{${point.toString(16)}}`;
-  return new RegExp(`[${ranges.map(([start, end]) => start === end ? escape(start) : `${escape(start)}-${escape(end)}`).join('')}]${repetitions}`, 'u');
-};
-
-/**
- * @param {number} start
- * @param {number} end
- * @param {number[]} omitted
- */
-const subtractXmlRange = (start, end, omitted) => {
-  const ranges = [];
-  for (const point of omitted) {
-    if (point < start || point > end) continue;
-    if (point > start) ranges.push([start, point - 1]);
-    start = point + 1;
-  }
-  if (start <= end) ranges.push([start, end]);
-  return ranges;
-};
-
-/**
- * @param {"'" | ''} q
- * @see {@link https://www.w3.org/TR/xml/#NT-PubidChar}
- */
-export const pubid_char = (q) =>
-  new RegExp(`[ \\r\\na-zA-Z0-9\\-${q}()+,./:=?;!*#@$_%]*`);
-
-/**
- * @param {GrammarSymbols<any>} $
- * @param {'"' | "'"} q
- */
-export const att_value = ($, q) =>
-  seq(
-    q,
-    optional(field(
-      'content',
-      alias(repeat1(choice(
-        xmlChars(`<&${q}`, '+'),
-        $._Reference
-      )), 'content')
-    )),
-    q
-  );
-
-/**
- * @param {GrammarSymbols<any>} $
- * @param {'"' | "'"} q
- */
-export const entity_value = ($, q, allowParameterReferences = true) =>
-  seq(
-    q,
-    optional(field(
-      'content',
-      alias(repeat1(choice(
-        xmlChars(`%&${q}`, '+'),
-        ...(allowParameterReferences ? [$.PEReference] : []),
-        $._Reference
-      )), 'content')
-    )),
-    q
-  );
-
-
-/** @param {RuleOrLiteral[]} choices */
-export const str = (...choices) =>
-  choice(
-    seq("'", ...choices, "'"),
-    seq('"', ...choices, '"')
-  );
-
-/** @param {RuleOrLiteral[]} rules */
-export const rseq = (...rules) => repeat(seq(...rules));
-
-const nameStartChars = String.raw`:A-Z_a-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u{10000}-\u{EFFFF}`;
-const nameChars = String.raw`${nameStartChars}\-.0-9\u00B7\u0300-\u036F\u203F-\u2040`;
-
 const O = optional;
+
+/**
+ * Literal text, which takes whitespace that would otherwise separate tokens.
+ *
+ * @param {RegExp} pattern
+ */
+export const text = (pattern) => token(prec(1, pattern));
+
+/**
+ * @param {GrammarSymbols<any>} $
+ * @param {RuleOrLiteral[]} references
+ * @param {string} excluded
+ */
+const literal = ($, references, excluded) =>
+  choice(...['"', "'"].map((q) => seq(
+    q,
+    O(field('content', alias(repeat1(choice(text(new RegExp(`[^${excluded}${q}]+`)), ...references)), 'content'))),
+    q
+  )));
 
 /**
  * @param {boolean} allowParameterReferences
  * @returns {Record<string, ($: GrammarSymbols<any>) => RuleOrLiteral>}
  */
 export const rules = (allowParameterReferences) => {
-  /** @param {GrammarSymbols<any>} $ */
-  const parameterReferences = ($) => allowParameterReferences ? [$.PEReference] : [];
   /**
    * @param {GrammarSymbols<any>} $
-   * @param {RuleOrLiteral} first
-   * @param {RuleOrLiteral[]} rest
+   * @param {RuleOrLiteral[]} alternatives
    */
-  const reference = ($, first, ...rest) => {
-    const alternatives = [first, ...rest, ...parameterReferences($)];
-    return alternatives.length > 1 ? choice(...alternatives) : first;
+  const reference = ($, ...alternatives) => {
+    if (allowParameterReferences) alternatives.push($.PEReference);
+    return alternatives.length > 1 ? choice(...alternatives) : alternatives[0];
   };
   return {
     _markupdecl: $ => choice(
@@ -121,106 +51,31 @@ export const rules = (allowParameterReferences) => {
       $.Comment
     ),
 
-    _DeclSep: $ => choice($.PEReference, $._S),
+    elementdecl: $ => seq('<!ELEMENT', reference($, $.Name), $.contentspec, '>'),
 
-    elementdecl: $ => seq(
-      '<!ELEMENT',
-      $._S,
-      reference($, $.Name),
-      $._S,
-      $.contentspec,
-      O($._S),
-      '>'
-    ),
+    contentspec: $ => reference($, 'EMPTY', 'ANY', $.Mixed, $.children),
 
-    contentspec: $ => choice(
-      'EMPTY',
-      'ANY',
-      $.Mixed,
-      $.children,
-      ...parameterReferences($)
-    ),
+    Mixed: $ => seq('(', '#PCDATA', repeat(reference($, '|', $.Name)), ')', O('*')),
 
-    Mixed: $ => choice(
-      seq(
-        '(',
-        O($._S),
-        reference($, '#PCDATA'),
-        rseq(
-          O($._S),
-          '|',
-          O($._S),
-          reference($, $.Name),
-        ),
-        O($._S),
-        ...(allowParameterReferences ? [rseq($.PEReference, O($._S))] : []),
-        ')',
-        '*'
-      ),
-      prec(-1, seq(
-        '(',
-        O($._S),
-        reference($, '#PCDATA'),
-        O($._S),
-        ...(allowParameterReferences ? [rseq($.PEReference, O($._S))] : []),
-        ')'
-      ))
-    ),
+    children: $ => seq($._group, O($._occurrence)),
 
-    children: $ => prec(1, seq(
-      $._choice,
-      O(choice('?', '*', '+'))
-    )),
+    _group: $ => seq('(', repeat1(choice('|', ',', seq(reference($, $.Name, $._group), O($._occurrence)))), ')'),
 
-    _cp: $ => prec.left(seq(
-      reference($, $.Name, $._choice),
-      O(choice('?', '*', '+'))
-    )),
+    _occurrence: _ => choice('?', '*', '+'),
 
-    _choice: $ => choice(...['|', ','].map(separator => seq(
-      '(',
-      O($._S),
-      $._cp,
-      rseq(
-        O($._S),
-        separator,
-        O($._S),
-        $._cp
-      ),
-      ...(allowParameterReferences ? [rseq(O($._S), $.PEReference)] : []),
-      O($._S),
-      ')'
-    ))),
-
-    AttlistDecl: $ => seq(
-      '<!ATTLIST',
-      $._S,
-      reference($, $.Name),
-      repeat(choice(
-        $.AttDef,
-        ...(allowParameterReferences ? [seq($._S, $.PEReference)] : [])
-      )),
-      O($._S),
-      '>'
-    ),
+    AttlistDecl: $ => seq('<!ATTLIST', reference($, $.Name), repeat(reference($, $.AttDef)), '>'),
 
     AttDef: $ => {
-      const concrete = seq($._AttType, $._S, $.DefaultDecl);
+      const concrete = seq($._AttType, $.DefaultDecl);
       return seq(
-        $._S,
         reference($, $.Name),
-        $._S,
         allowParameterReferences
-          ? choice(concrete, prec.dynamic(-1, seq($.PEReference, O(seq($._S, $.DefaultDecl)))))
+          ? choice(concrete, prec.dynamic(-1, seq($.PEReference, O($.DefaultDecl))))
           : concrete
       );
     },
 
-    _AttType: $ => choice(
-      $.StringType,
-      $.TokenizedType,
-      $._EnumeratedType
-    ),
+    _AttType: $ => choice($.StringType, $.TokenizedType, $._EnumeratedType),
 
     StringType: _ => 'CDATA',
 
@@ -234,123 +89,64 @@ export const rules = (allowParameterReferences) => {
       'NMTOKENS',
     )),
 
-    _EnumeratedType: $ => choice(
-      $.NotationType,
-      $.Enumeration
-    ),
+    _EnumeratedType: $ => choice($.NotationType, $.Enumeration),
 
-    NotationType: $ => seq(
-      'NOTATION',
-      $._S,
-      '(',
-      O($._S),
-      reference($, $.Name),
-      rseq(
-        O($._S),
-        '|',
-        O($._S),
-        reference($, $.Name)
-      ),
-      O($._S),
-      ')'
-    ),
+    NotationType: $ => seq('NOTATION', '(', repeat1(reference($, '|', $.Name)), ')'),
 
-    Enumeration: $ => seq(
-      '(',
-      O($._S),
-      reference($, $.Nmtoken),
-      rseq(
-        O($._S),
-        '|',
-        O($._S),
-        reference($, $.Nmtoken)
-      ),
-      O($._S),
-      ')'
-    ),
+    Enumeration: $ => seq('(', repeat1(reference($, '|', $.Nmtoken)), ')'),
 
-    DefaultDecl: $ => choice(
-      '#REQUIRED',
-      '#IMPLIED',
-      seq(
-        O(seq('#FIXED', $._S)),
-        reference($, $.AttValue)
-      )
-    ),
+    DefaultDecl: $ => choice('#REQUIRED', '#IMPLIED', seq(O('#FIXED'), reference($, $.AttValue))),
 
     ...entityRules(allowParameterReferences),
 
-    NotationDecl: $ => seq(
-      '<!NOTATION',
-      $._S,
-      reference($, $.Name),
-      $._S,
-      choice($.ExternalID, $.PublicID),
-      O($._S),
-      '>'
-    ),
+    NotationDecl: $ => seq('<!NOTATION', reference($, $.Name), choice($.ExternalID, $.PublicID), '>'),
 
     PEReference: $ => seq('%', $.Name, ';'),
 
-    _S: _ => /[ \t\r\n]+/,
+    Name: _ => /[:A-Z_a-z\u0080-\u{10FFFF}][:A-Z_a-z\u0080-\u{10FFFF}\-.0-9]*/u,
 
-    Name: _ => new RegExp(`[${nameStartChars}][${nameChars}]*`, 'u'),
-
-    Nmtoken: _ => new RegExp(`[${nameChars}]+`, 'u'),
+    Nmtoken: _ => /[:A-Z_a-z\u0080-\u{10FFFF}\-.0-9]+/u,
 
     _Reference: $ => choice($.EntityRef, $.CharRef),
 
     EntityRef: $ => seq('&', $.Name, ';'),
 
+    CharRef: _ => /&#([0-9]+|x[0-9A-Fa-f]+);/,
 
-    AttValue: $ => choice(
-      att_value($, '"'),
-      att_value($, "'")
-    ),
+    AttValue: $ => literal($, [$._Reference], '<&'),
 
     ExternalID: $ => choice(
-      seq('SYSTEM', $._S, reference($, $.SystemLiteral)),
-      seq('PUBLIC', $._S, $.PubidLiteral, $._S, $.SystemLiteral)
+      seq('SYSTEM', reference($, $.SystemLiteral)),
+      seq('PUBLIC', $.PubidLiteral, $.SystemLiteral)
     ),
 
-    PublicID: $ => seq(reference($, 'PUBLIC'), $._S, $.PubidLiteral),
+    PublicID: $ => seq(reference($, 'PUBLIC'), $.PubidLiteral),
 
     SystemLiteral: $ => choice(
-      seq('"', alias(xmlChars('"', '*'), $.URI), '"'),
-      seq("'", alias(xmlChars("'", '*'), $.URI), "'")
+      seq('"', O(alias(text(/[^"]+/), $.URI)), '"'),
+      seq("'", O(alias(text(/[^']+/), $.URI)), "'")
     ),
 
-    PubidLiteral: _ => token(choice(
-      seq('"', pubid_char("'"), '"'),
-      seq("'", pubid_char(''), "'")
-    )),
+    PubidLiteral: _ => /"[^"]*"|'[^']*'/,
 
-    _VersionInfo: $ => seq(
-      $._S,
-      'version',
-      $._Eq,
-      str($.VersionNum)
-    ),
+    _VersionInfo: $ => seq('version', '=', $._quote, $.VersionNum, $._quote),
 
     VersionNum: _ => /1\.[0-9]+/,
 
-    _EncodingDecl: $ => seq(
-      $._S,
-      'encoding',
-      $._Eq,
-      str($.EncName)
-    ),
+    _EncodingDecl: $ => seq('encoding', '=', $._quote, $.EncName, $._quote),
 
     EncName: _ => /[A-Za-z][A-Za-z0-9._\-]*/,
 
-    PI: $ => seq(
-      '<?',
-      $.PITarget,
-      O(seq($._S, $._pi_content)),
-      '?>'
-    ),
+    _quote: _ => choice('"', "'"),
 
-    _Eq: $ => seq(O($._S), '=', O($._S))
+    PI: $ => seq('<?', alias($.Name, $.PITarget), O($._pi_content), $._pi_end),
+
+    _pi_content: _ => text(/([^?]|\?+[^?>])+/),
+
+    // Data may end in question marks, which cannot be told from the delimiter before the closing bracket.
+    _pi_end: _ => alias(/\?+>/, '?>'),
+
+    Comment: _ => /<!--([^-]|-[^-])*-->/,
   };
 };
 
@@ -362,43 +158,38 @@ function entityRules(allowParameterReferences) {
   /** @param {() => RuleOrLiteral} rule */
   const externalOnly = rule => allowParameterReferences ? [rule()] : [];
   return {
-    _EntityDecl: $ => choice(
-      $.GEDecl,
-      $.PEDecl,
-      ...externalOnly(() => $.EntityDecl)
-    ),
+    _EntityDecl: $ => choice($.GEDecl, $.PEDecl, ...externalOnly(() => $.EntityDecl)),
 
     GEDecl: $ => seq(
-      '<!ENTITY', $._S, $.Name, $._S,
-      choice($.EntityValue, seq($.ExternalID, O(seq($._S, $.NDataDecl))), ...externalOnly(() => $.PEReference)),
-      O($._S), '>'
+      '<!ENTITY', $.Name,
+      choice(
+        $.EntityValue,
+        seq($.ExternalID, O($.NDataDecl)),
+        // DocBook 4 declares SGML entities in sections that a parameter entity excludes from XML.
+        ...externalOnly(() => seq('SDATA', $.EntityValue)),
+        ...externalOnly(() => $.PEReference)
+      ),
+      '>'
     ),
 
     PEDecl: $ => seq(
-      '<!ENTITY', $._S, '%', $._S,
-      allowParameterReferences ? choice(alias($._parameter_name, $.Name), $.PEReference) : $.Name,
-      $._S, choice($.EntityValue, $.ExternalID, ...externalOnly(() => $.PEReference)),
-      O($._S), '>'
+      '<!ENTITY', '%',
+      choice($.Name, ...externalOnly(() => $.PEReference)),
+      choice($.EntityValue, $.ExternalID, ...externalOnly(() => $.PEReference)),
+      '>'
     ),
 
     // An external DTD may supply the leading `%` or the name of an entity, or its whole body, by a parameter reference.
     ...(allowParameterReferences ? {
       EntityDecl: $ => seq(
-        '<!ENTITY', O($._S), $.PEReference, O($._S),
-        O(seq(
-          O(seq($.Name, $._S)),
-          choice($.EntityValue, $.ExternalID, $.PEReference),
-          O($._S)
-        )),
+        '<!ENTITY', $.PEReference,
+        O(seq(O($.Name), choice($.EntityValue, $.ExternalID, $.PEReference))),
         '>'
       ),
     } : {}),
 
-    EntityValue: $ => choice(
-      entity_value($, '"', allowParameterReferences),
-      entity_value($, "'", allowParameterReferences)
-    ),
+    EntityValue: $ => literal($, [...externalOnly(() => $.PEReference), $._Reference], '%&'),
 
-    NDataDecl: $ => seq('NDATA', $._S, $.Name)
+    NDataDecl: $ => seq('NDATA', $.Name)
   };
 }

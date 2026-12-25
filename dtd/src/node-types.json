@@ -160,11 +160,6 @@
     }
   },
   {
-    "type": "ConditionalContent",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "DefaultDecl",
     "named": true,
     "fields": {},
@@ -247,7 +242,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "Nmtoken",
@@ -386,7 +381,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "Name",
@@ -481,7 +476,7 @@
     "fields": {},
     "children": {
       "multiple": false,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "URI",
@@ -515,7 +510,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "Name",
@@ -536,10 +531,6 @@
       "multiple": true,
       "required": false,
       "types": [
-        {
-          "type": "ConditionalContent",
-          "named": true
-        },
         {
           "type": "Ignore",
           "named": true
@@ -709,6 +700,10 @@
     "named": false
   },
   {
+    "type": "<",
+    "named": false
+  },
+  {
     "type": "<!ATTLIST",
     "named": false
   },
@@ -805,6 +800,10 @@
     "named": true
   },
   {
+    "type": "SDATA",
+    "named": false
+  },
+  {
     "type": "SYSTEM",
     "named": false
   },
@@ -826,6 +825,10 @@
   },
   {
     "type": "[",
+    "named": false
+  },
+  {
+    "type": "]",
     "named": false
   },
   {

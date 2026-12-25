@@ -15,36 +15,36 @@ to its authors and contributors. This is not an official release of that project
 This fork builds on the grammars of upstream's version 0.7.0 and generates the parsers with the
 [WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator. The generated parsers carry ABI
 `0x57420015`, which upstream `tree-sitter` runtimes reject, and support `willbooster-tree-sitter`
-and `@willbooster/web-tree-sitter` version 33.4.0 through 33.x, 34.x, 36.0.3 through 36.x, 38.x, or 52.0.2 through 52.x. The XML scanner adapts to the generated
-array API with the change upstream itself made after 0.7.0. The parsers differ from upstream's 0.7.0 packages in these
+and `@willbooster/web-tree-sitter` version 33.4.0 through 33.x, 34.x, 36.0.3 through 36.x, 38.x, or 52.0.2 through 52.x. The parsers differ from upstream's 0.7.0 packages in these
 ways:
 
-- Decoded literal text and numeric character references follow the XML 1.0 Char ranges; forbidden controls and invalid
-  scalar references report errors. Malformed UTF-16 strings containing isolated surrogates are not rejected in every
-  context.
-- The XML scanner retains paired tag names and nesting state without truncating either to the snapshot buffer's capacity.
-- Names and enumeration tokens use the [XML 1.0 Unicode character ranges](https://www.w3.org/TR/xml/#NT-NameStartChar),
-  including supplementary characters, in attributes, references, and DTD declarations.
+- The parsers have no external scanner. They skip the whitespace that the XML grammar allows between tokens; whitespace
+  in element content is `CharData`.
+- To stay small and fast, the parsers accept much ill-formed input without an error. In particular, they do not compare
+  the names of start and end tags, check characters against the XML 1.0 `Char` and name ranges beyond ASCII names, reject
+  `]]>` in character data, check separators in declaration lists, or restrict where an XML declaration, a document type
+  declaration, or a processing instruction named `xml` occurs.
+- Names and enumeration tokens may contain any character outside ASCII, in tags, attributes, references, and DTD
+  declarations.
 - `xml-stylesheet` and `xml-model` processing instructions parse as generic `PI` nodes, without pseudo-attribute
   children.
-- Generic processing instructions accept multiline content and question marks up to the closing `?>`, including
-  when another instruction or markup immediately follows.
+- Processing instructions accept multiline content and question marks up to the closing `?>`, including when another
+  instruction or markup immediately follows.
 - CDATA sections preserve closing-bracket runs as content and end at the first `]]>` delimiter.
-- Ordinary character data rejects `]]>` while preserving bracket runs beside markup and references.
 - Entity replacement values accept literal markup, including opening angle brackets.
 - Internal-subset declarations may directly adjoin one another and the closing bracket.
-- Parameter references are accepted between internal declarations and within external DTD declarations, but rejected
+- Parameter references are accepted between internal declarations and within external DTD declarations, but not
   inside internal declarations, including entity values. In an external entity declaration, a reference may supply the
   `%` marker, the entity name, the definition, or the whole body. A `SYSTEM` identifier may take its literal from a
   reference, but `PUBLIC` identifiers and `NDATA` clauses contain none.
 - In external attribute-list declarations, enumeration members, `#FIXED` values, and an attribute's type and default may
   be parameter references. References that stand alone between attribute definitions are read as attribute-list
   references rather than as an attribute named by a reference.
-- NOTATION attribute types accept one or more names separated by single pipes.
-- Content-model groups reject mixed pipe/comma separators; nested groups choose separators independently.
+- NOTATION attribute types accept one or more names.
 - External DTD text declarations require encoding and permit an omitted version.
-- Ignored DTD conditional sections preserve opaque text and nested section delimiters. Parameter-selected sections use the first local declaration of their selector, including references to an earlier selector. When the value is unresolved, a body starting with markup or a parameter reference is parsed as declarations, and other text is preserved as opaque content.
-- Attribute definitions with literal types require a default declaration.
+- `IGNORE` sections of a DTD preserve opaque text and nested section delimiters. The content of a section selected by a
+  parameter reference is parsed as declarations, whatever the entity's value; to read DocBook 4, whose sections for SGML
+  hold `SDATA` entities, external entity declarations accept that keyword.
 - External DTD subsets may be empty or end immediately after a text declaration.
 - Nonempty attribute values (`AttValue`) and entity values (`EntityValue`) expose their full
   unquoted value through the `content` field. This field points to an anonymous `content` node wrapping text and
@@ -141,7 +141,7 @@ cargo test
 ```
 
 - Run CLI subcommands through `script/tree-sitter` so the generator and runtime match the version locked in `Cargo.lock` and `package.json`.
-- Run `bun run build/ci` after editing grammars, scanners, or `tree-sitter.json`, and commit the updated files under `xml/src/` and `dtd/src/`.
+- Run `bun run build/ci` after editing grammars or `tree-sitter.json`, and commit the updated files under `xml/src/` and `dtd/src/`.
 - Declare `:language(xml)` or `:language(dtd)` immediately below each `test/corpus/` case title without a blank line.
 - Run `script/parse-examples` to update `script/known-failures.txt` when grammar changes or updated pins alter real-world parse results.
 
