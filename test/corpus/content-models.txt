@@ -1,0 +1,44 @@
+================================================================================
+Content models nest groups with their occurrence indicators
+:language(dtd)
+================================================================================
+<!ELEMENT a ANY>
+<!ELEMENT b EMPTY>
+<!ELEMENT c (a,(b|c)+,d?)>
+<!ELEMENT d ((a , b) | c)*>
+<!ELEMENT e ( #PCDATA | a | %more; )*>
+--------------------------------------------------------------------------------
+
+(extSubset
+  (elementdecl
+    (Name)
+    (contentspec
+      (Name)))
+  (elementdecl
+    (Name)
+    (contentspec
+      (Name)))
+  (elementdecl
+    (Name)
+    (contentspec
+      (Group
+        (Name)
+        (Group
+          (Name)
+          (Name))
+        (Name))))
+  (elementdecl
+    (Name)
+    (contentspec
+      (Group
+        (Group
+          (Name)
+          (Name))
+        (Name))))
+  (elementdecl
+    (Name)
+    (contentspec
+      (Group
+        (Name)
+        (PEReference
+          (Name))))))

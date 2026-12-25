@@ -5,14 +5,15 @@ Literal markup in XML entity replacement text
 <!DOCTYPE root [<!ENTITY fragment "<child>first &amp; last</child>"> ]><root/>
 --------------------------------------------------------------------------------
 (document
-  (prolog
-    (doctypedecl
+  (doctypedecl
+    (Name)
+    (GEDecl
       (Name)
-      (GEDecl
-        (Name)
-        (EntityValue
-          (EntityRef (Name))))))
-  (element (EmptyElemTag (Name))))
+      (EntityValue
+        (EntityRef))))
+  (element
+    (EmptyElemTag
+      (Name))))
 
 ================================================================================
 Literal markup and both quote styles in DTD entity values
@@ -23,7 +24,9 @@ Literal markup and both quote styles in DTD entity values
 (extSubset
   (GEDecl
     (Name)
-    (EntityValue (EntityRef (Name))))
+    (EntityValue
+      (EntityRef)))
   (GEDecl
     (Name)
-    (EntityValue (CharRef))))
+    (EntityValue
+      (CharRef))))

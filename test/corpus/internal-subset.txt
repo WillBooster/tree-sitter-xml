@@ -5,9 +5,16 @@ Adjacent XML internal subset declarations need no separator
 <!DOCTYPE root [<!ELEMENT root EMPTY><!ELEMENT child EMPTY>]><root/>
 --------------------------------------------------------------------------------
 (document
-  (prolog
-    (doctypedecl
+  (doctypedecl
+    (Name)
+    (elementdecl
       (Name)
-      (elementdecl (Name) (contentspec))
-      (elementdecl (Name) (contentspec))))
-  (element (EmptyElemTag (Name))))
+      (contentspec
+        (Name)))
+    (elementdecl
+      (Name)
+      (contentspec
+        (Name))))
+  (element
+    (EmptyElemTag
+      (Name))))

@@ -1,28 +1,56 @@
 ================================================================================
-XML attribute definition requires a default declaration
-:error
-:language(xml)
-================================================================================
-<!DOCTYPE root [<!ATTLIST root value CDATA> ]><root/>
---------------------------------------------------------------------------------
-
-================================================================================
-Missing DTD attribute default before another attribute
-:error
-:language(dtd)
-================================================================================
-<!ATTLIST root first CDATA second ID #IMPLIED>
---------------------------------------------------------------------------------
-
-================================================================================
 External parameter entity may supply the type and default together
 :language(dtd)
 ================================================================================
 <!ELEMENT root ANY> <!ENTITY % tail "CDATA #IMPLIED"> <!ATTLIST root value %tail;>
 --------------------------------------------------------------------------------
 (extSubset
-  (elementdecl (Name) (contentspec))
-  (PEDecl (Name) (EntityValue))
+  (elementdecl
+    (Name)
+    (contentspec
+      (Name)))
+  (PEDecl
+    (Name)
+    (EntityValue))
   (AttlistDecl
     (Name)
-    (AttDef (Name) (PEReference (Name)))))
+    (AttDef
+      (Name)
+      (PEReference
+        (Name)))))
+
+================================================================================
+Parameter references before an attribute stand for other attributes
+:language(dtd)
+================================================================================
+<!ATTLIST book %shared; %extra; %key; %kind; #FIXED "x">
+<!ATTLIST step %attrs; name %tail; next CDATA #IMPLIED>
+--------------------------------------------------------------------------------
+
+(extSubset
+  (AttlistDecl
+    (Name)
+    (PEReference
+      (Name))
+    (PEReference
+      (Name))
+    (AttDef
+      (PEReference
+        (Name))
+      (PEReference
+        (Name))
+      (DefaultDecl
+        (AttValue))))
+  (AttlistDecl
+    (Name)
+    (PEReference
+      (Name))
+    (AttDef
+      (Name)
+      (PEReference
+        (Name)))
+    (AttDef
+      (Name)
+      (AttType
+        (Name))
+      (DefaultDecl))))

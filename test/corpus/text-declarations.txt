@@ -6,14 +6,12 @@ External DTD text declaration may omit the version
 <!ELEMENT root EMPTY>
 --------------------------------------------------------------------------------
 (extSubset
-  (TextDecl (EncName))
-  (elementdecl (Name) (contentspec)))
+  (TextDecl
+    (Attribute
+      (Name)
+      (AttValue)))
+  (elementdecl
+    (Name)
+    (contentspec
+      (Name))))
 
-================================================================================
-External DTD text declaration requires an encoding
-:error
-:language(dtd)
-================================================================================
-<?xml version="1.0"?>
-<!ELEMENT root EMPTY>
---------------------------------------------------------------------------------

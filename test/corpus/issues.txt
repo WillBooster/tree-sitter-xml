@@ -18,8 +18,7 @@ Empty CDATA (#7)
         (Name)
         (AttValue)))
     (content
-      (CDSect
-        (CDStart)))
+      (CDSect))
     (ETag
       (Name))))
 
@@ -86,7 +85,7 @@ Parameter-entity references (#10)
   (elementdecl
     (Name)
     (contentspec
-      (children
+      (Group
         (Name)
         (Name)
         (Name)
@@ -134,12 +133,14 @@ Parameter-entity references (#10)
     (Name)
     (AttDef
       (Name)
-      (StringType)
+      (AttType
+        (Name))
       (DefaultDecl
         (AttValue)))
     (AttDef
       (Name)
-      (StringType)
+      (AttType
+        (Name))
       (DefaultDecl
         (AttValue)))
     (PEReference
@@ -168,9 +169,10 @@ Parameter-entity references (#10)
         (AttValue)))
     (AttDef
       (Name)
-      (Enumeration
-        (Nmtoken)
-        (Nmtoken))
+      (AttType
+        (Group
+          (Name)
+          (Name)))
       (DefaultDecl
         (AttValue)))
     (PEReference
@@ -218,13 +220,13 @@ Parameter-entity references (#10)
   (elementdecl
     (Name)
     (contentspec
-      (Mixed
+      (Group
         (PEReference
           (Name)))))
   (elementdecl
     (Name)
     (contentspec
-      (children
+      (Group
         (PEReference
           (Name))
         (PEReference
@@ -234,7 +236,7 @@ Parameter-entity references (#10)
     (PEReference
       (Name))
     (contentspec
-      (children
+      (Group
         (PEReference
           (Name))
         (PEReference

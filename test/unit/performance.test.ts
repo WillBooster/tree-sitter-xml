@@ -9,6 +9,27 @@ const ErrorSources = {
   xml: (lines: number): string => `<r>\n${'<a b=c/>\n'.repeat(lines)}</r>\n`,
   dtd: (lines: number): string => '<!ELEMENT a (b>\n'.repeat(lines),
 };
+// Each construct is one token or holds one that runs up to its closing delimiter, so a lexer that looks for the delimiter
+// again from every line would read the rest of the input each time.
+const UnterminatedLines: Record<string, [start: string, line: string][]> = {
+  xml: [
+    ['<root>', '<?target data'],
+    ['<root>', '<!-- text'],
+    ['<root>', '<![CDATA[ text'],
+    ['<root><a b="', '<c>&d; text'],
+    ['<root>', '<nested>'],
+    ['<!DOCTYPE root [', '<!ATTLIST a b CDATA<?target data'],
+    ['<!DOCTYPE root [', '<!ATTLIST a b CDATA<![CDATA['],
+  ],
+  dtd: [
+    ['', '<?target data'],
+    ['', '<!-- text'],
+    ['<!ENTITY a "', '<!-- text -->&b; %c;'],
+    ['', '<![INCLUDE['],
+    ['', '<![IGNORE[ text'],
+    ['', '<!ATTLIST a b CDATA<?target data'],
+  ],
+};
 await Parser.init();
 
 for (const [grammar, errorSource] of Object.entries(ErrorSources)) {
@@ -27,7 +48,7 @@ for (const [grammar, errorSource] of Object.entries(ErrorSources)) {
         `generation inputs changed after ${grammar}/src/parser.c was generated; run \`bun run build/ci\``
       ).toBe(false);
       expect(
-        Math.max(mtime(`${grammar}/src/parser.c`), mtime(`${grammar}/src/tree_sitter/parser.h`)) >
+        Math.max(...['parser.c', 'tree_sitter/parser.h'].map((file) => mtime(`${grammar}/src/${file}`))) >
           fs.statSync(wasmPath).mtimeMs,
         `${grammar}/src/ changed after the Wasm build was built; run \`bun run build/ci\``
       ).toBe(false);
@@ -54,19 +75,19 @@ for (const [grammar, errorSource] of Object.entries(ErrorSources)) {
       expect(largeFastest / smallFastest).toBeLessThan(18);
     });
 
-    for (const line of ['<?target data\n', '<!ATTLIST a b CDATA<?target data\n', '<!ATTLIST a b CDATA<![CDATA[\n']) {
-      test(`reads repeated unterminated ${JSON.stringify(line)} in linear input volume`, () => {
-        const small = countReads(parser, grammar, line.repeat(200));
-        const large = countReads(parser, grammar, line.repeat(2000));
+    test.each(UnterminatedLines[grammar]!)(
+      'reads after %j lines of the unterminated %j in linear input volume',
+      (start, line) => {
+        const small = countReads(parser, start + `${line}\n`.repeat(200));
+        const large = countReads(parser, start + `${line}\n`.repeat(2000));
         expect(small).toBeGreaterThan(0);
         expect(large / small).toBeLessThan(18);
-      });
-    }
+      }
+    );
   });
 }
 
-function countReads(parser: Parser, grammar: string, content: string): number {
-  const source = grammar === 'xml' ? `<root>${content}</root>` : content;
+function countReads(parser: Parser, source: string): number {
   let reads = 0;
   const tree = parser.parse((index) => {
     reads++;

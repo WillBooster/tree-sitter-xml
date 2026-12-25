@@ -1,15 +1,93 @@
 ================================================================================
-Bracket text preserves markup and reference boundaries
+Character data keeps whitespace and brackets between markup and references
 :language(xml)
 ================================================================================
-<root>]]]&amp;]]<following/></root>
+<root> a ]] > b <child/>
+]]&amp; &#x1F642; <!-- - -> --><child/> </root>
 --------------------------------------------------------------------------------
+
 (document
   (element
-    (STag (Name))
+    (STag
+      (Name))
     (content
       (CharData)
-      (EntityRef (Name))
+      (element
+        (EmptyElemTag
+          (Name)))
       (CharData)
-      (element (EmptyElemTag (Name))))
-    (ETag (Name))))
+      (EntityRef)
+      (CharData)
+      (CharRef)
+      (CharData)
+      (Comment)
+      (element
+        (EmptyElemTag
+          (Name)))
+      (CharData))
+    (ETag
+      (Name))))
+
+================================================================================
+Whitespace-only character data and the space around names and equals signs
+:language(xml)
+================================================================================
+<root a = '1'
+  b= "&lt; 100%" > <child /> </root >
+--------------------------------------------------------------------------------
+
+(document
+  (element
+    (STag
+      (Name)
+      (Attribute
+        (Name)
+        (AttValue))
+      (Attribute
+        (Name)
+        (AttValue
+          (EntityRef))))
+    (content
+      (CharData)
+      (element
+        (EmptyElemTag
+          (Name)))
+      (CharData))
+    (ETag
+      (Name))))
+
+================================================================================
+An element holds sibling elements of the same and other names
+:language(xml)
+================================================================================
+<a><a><b>x</b></a><a/><b></b></a>
+--------------------------------------------------------------------------------
+
+(document
+  (element
+    (STag
+      (Name))
+    (content
+      (element
+        (STag
+          (Name))
+        (content
+          (element
+            (STag
+              (Name))
+            (content
+              (CharData))
+            (ETag
+              (Name))))
+        (ETag
+          (Name)))
+      (element
+        (EmptyElemTag
+          (Name)))
+      (element
+        (STag
+          (Name))
+        (ETag
+          (Name))))
+    (ETag
+      (Name))))

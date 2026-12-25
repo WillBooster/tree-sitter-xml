@@ -1,56 +1,46 @@
-/**
- * @file Tree-sitter grammar definition for DTD
- * @author ObserverOfTime
- * @license MIT
- */
-
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-import * as c from '../common/common.mjs';
-
-const O = optional;
+import { rules } from '../common/common.mjs';
 
 export default grammar({
   name: 'dtd',
 
-  extras: _ => [/[ \t\r\n]/],
+  extras: _ => [/[ \t\r\n]+/],
 
-  supertypes: $ => [
-    $._markupdecl,
-    $._AttType,
-    $._EnumeratedType,
-    $._EntityDecl,
-    $._Reference,
-  ],
-
-  conflicts: $ => [
-    [$.AttlistDecl, $.AttDef],
-    [$.AttDef],
-  ],
+  conflicts: $ => [[$.AttlistDecl, $.AttDef]],
 
   word: $ => $.Name,
 
   rules: {
-    extSubset: $ => seq(O($.TextDecl), repeat($._extSubsetDecl)),
+    extSubset: $ => repeat($._extSubsetDecl),
 
-    ...c.rules(true),
+    ...rules(true),
 
-    TextDecl: $ => seq('<?', 'xml', O($._VersionInfo), $._EncodingDecl, $._pi_end),
+    TextDecl: $ => seq('<?', 'xml', repeat($.Attribute), $._pi_end),
 
-    _extSubsetDecl: $ => choice($._markupdecl, $.conditionalSect, $.PEReference),
+    _extSubsetDecl: $ => choice($.TextDecl, $._declaration, $.EntityDecl, $.conditionalSect),
+
+    // An external DTD may supply the leading `%` or the name of an entity, or its whole body, by a parameter reference.
+    EntityDecl: $ => seq(
+      '<!ENTITY', $.PEReference,
+      optional(seq(optional($.Name), $._definition)),
+      '>'
+    ),
 
     conditionalSect: $ => seq(
       '<![',
       choice(
         seq(choice('INCLUDE', $.PEReference), '[', repeat($._extSubsetDecl)),
-        seq('IGNORE', '[', O($.Ignore))
+        seq('IGNORE', '[', optional($.Ignore))
       ),
       ']]>'
     ),
 
     Ignore: $ => $._ignored_text,
 
-    _ignored_text: $ => repeat1(choice(c.text(/[^<\]]+/), '<', ']', seq('<![', O($._ignored_text), ']]>')))
+    _ignored_text: $ => repeat1(choice(
+      token(prec(1, /[^<\]]+/)), '<', ']', seq('<![', optional($._ignored_text), ']]>')
+    ))
   }
 });
