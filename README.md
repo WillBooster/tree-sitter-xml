@@ -15,13 +15,20 @@ to its authors and contributors. This is not an official release of that project
 This fork builds on the grammars of upstream's version 0.7.0 and generates the parsers with the
 [WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator. The generated parsers carry ABI
 `0x57420015`, which upstream `tree-sitter` runtimes reject, and support `willbooster-tree-sitter`
+<<<<<<< HEAD
 and `@willbooster/web-tree-sitter` version 33.4.0 through 33.x, 34.x, 36.0.3 through 36.x, 38.x, or 52.0.2 through 52.x. The parsers differ from upstream's 0.7.0 packages in these
-ways:
+=======
+
+and `@willbooster/web-tree-sitter` version 33.4.0 through 33.x, 34.x, 36.0.3 through 36.x, 38.x, 52.0.2 through 52.x, or 53.0.2 through 53.x. The XML scanner adapts to the generated
+array API with the change upstream itself made after 0.7.0. The parsers differ from upstream's 0.7.0 packages in these
+
+> > > > > > > origin/main
+> > > > > > > ways:
 
 - The parsers have no external scanner. They skip the whitespace that the XML grammar allows between tokens; whitespace
   in element content is `CharData`.
 - To stay small and fast, the parsers accept much ill-formed input without an error. In particular, they do not compare
-  the names of start and end tags, check characters against the XML 1.0 `Char` and name ranges beyond ASCII names, reject
+  the names of start and end tags, check characters against the ranges that XML 1.0 allows in text and non-ASCII names, reject
   `]]>` in character data, check separators in declaration lists, or restrict where an XML declaration, a document type
   declaration, or a processing instruction named `xml` occurs.
 - Names and enumeration tokens may contain any character outside ASCII, in tags, attributes, references, and DTD
@@ -67,7 +74,7 @@ recovery produces may change; such changes are released as new major versions.
 ## Usage
 
 The npm package ships `tree-sitter-xml.wasm` and `tree-sitter-dtd.wasm` for
-[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) version 33.4.0 through 33.x, 34.x, 36.0.3 through 36.x, 38.x, or 52.0.2 through 52.x, which runs in Node.js, Bun, browsers, and Cloudflare Workers.
+[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) version 33.4.0 through 33.x, 34.x, 36.0.3 through 36.x, 38.x, 52.0.2 through 52.x, or 53.0.2 through 53.x, which runs in Node.js, Bun, browsers, and Cloudflare Workers.
 In Node.js and Bun, load the grammar from its path:
 
 ```js
@@ -116,7 +123,7 @@ In Rust, depend on the [crate](https://crates.io/crates/willbooster-tree-sitter-
 fuzzed with:
 
 ```sh
-cargo add willbooster-tree-sitter@52.0.2 --rename tree-sitter
+cargo add willbooster-tree-sitter@53.0.2 --rename tree-sitter
 cargo add willbooster-tree-sitter-xml --rename tree-sitter-xml
 ```
 
