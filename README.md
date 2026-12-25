@@ -24,7 +24,7 @@ differ from upstream's 0.7.0 packages in these ways:
   the XML declaration, and the order of top-level items are not checked. Use a validating or conforming XML parser to
   check documents.
 - Whitespace in element content is `CharData`, even without other text. Whitespace between tokens elsewhere has no node
-  of its own; it is part of a node's range only between the first and last token of that node.
+  of its own.
 - `document` holds the XML declaration, processing instructions, comments, the document type declaration, and the root
   element directly, without a `prolog` node. `XMLDecl` and `TextDecl` hold `Attribute` nodes.
 - `CDSect`, `Comment`, `EntityRef`, `CharRef`, and `Literal` (a public or system identifier with its quotes) are single
