@@ -141,7 +141,9 @@ export const rules = (allowParameterReferences) => {
 
     PI: $ => seq('<?', alias($.Name, $.PITarget), O($._pi_content), $._pi_end),
 
-    _pi_content: _ => text(/([^?]|\?+[^?>])+/),
+    // Error recovery may read an instruction at every `<?` of unterminated ones. Tokens that stop there let these
+    // attempts merge instead of each reading the rest of the input.
+    _pi_content: _ => repeat1(choice(text(/([^?<]|\?+[^?<>]|<[^?<])+/), /\?+/, '<')),
 
     // Data may end in question marks, which cannot be told from the delimiter before the closing bracket.
     _pi_end: _ => alias(/\?+>/, '?>'),

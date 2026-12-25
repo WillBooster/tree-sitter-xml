@@ -75,7 +75,8 @@ export default grammar({
 
     CDStart: _ => '<![CDATA[',
 
-    CData: _ => repeat1(choice(c.text(/[^\]]+/), ']')),
+    // Like `_pi_content`, text stops at `<![`, where error recovery may start another section.
+    CData: _ => repeat1(choice(c.text(/([^<\]]|<[^!<\]]|<![^<\[\]])+/), '<', ']')),
 
     ...c.rules(false)
   }
