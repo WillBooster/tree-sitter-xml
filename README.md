@@ -21,7 +21,8 @@ and `@willbooster/web-tree-sitter` version 33.4.0 through 33.x, 34.x, 36.0.3 thr
   particular, end tags are not compared with their start tags, names and text may contain any character that does not
   delimit them, and required spaces, attributes of the XML declaration, and the order of top-level items are not
   checked. Use a validating or conforming XML parser to check documents.
-- Whitespace between tokens is not part of any node, except in character data and quoted values.
+- Whitespace between tokens has no node of its own and lies outside the first and last token of a node, but the range of
+  a node includes the whitespace between its children.
 - `document` holds the XML declaration, processing instructions, comments, the document type declaration, and the root
   element directly, without a `prolog` node. `XMLDecl` and `TextDecl` hold `Attribute` nodes.
 - `CDSect`, `Comment`, `EntityRef`, `CharRef`, and `Literal` (a public or system identifier with its quotes) are single
