@@ -17,11 +17,10 @@ const O = optional;
 export const text = (pattern) => token(prec(1, pattern));
 
 /**
- * @param {GrammarSymbols<any>} $
  * @param {RuleOrLiteral[]} references
  * @param {string} excluded
  */
-const literal = ($, references, excluded) =>
+const literal = (references, excluded) =>
   choice(...['"', "'"].map((q) => seq(
     q,
     O(field('content', alias(repeat1(choice(text(new RegExp(`[^${excluded}${q}]+`)), ...references)), 'content'))),
@@ -113,7 +112,7 @@ export const rules = (allowParameterReferences) => {
 
     CharRef: _ => /&#([0-9]+|x[0-9A-Fa-f]+);/,
 
-    AttValue: $ => literal($, [$._Reference], '<&'),
+    AttValue: $ => literal([$._Reference], '<&'),
 
     ExternalID: $ => choice(
       seq('SYSTEM', reference($, $.SystemLiteral)),
@@ -190,7 +189,7 @@ function entityRules(allowParameterReferences) {
       ),
     } : {}),
 
-    EntityValue: $ => literal($, [...externalOnly(() => $.PEReference), $._Reference], '%&'),
+    EntityValue: $ => literal([...externalOnly(() => $.PEReference), $._Reference], '%&'),
 
     NDataDecl: $ => seq('NDATA', $.Name)
   };
