@@ -106,9 +106,9 @@ export const rules = (external) => {
 
     PI: $ => seq('<?', alias($.Name, $.PITarget), optional($._pi_content), $._pi_end),
 
-    // A single token up to the closing delimiter would be scanned to the end of the file, and fail, at every
-    // instruction of a file whose instructions are not closed.
-    _pi_content: _ => /[ \t\r\n]([^?]|\?+[^?>])*/,
+    // Error recovery may read an instruction at every `<?` of unterminated ones. Tokens that stop there let these
+    // attempts merge instead of each reading the rest of the input.
+    _pi_content: _ => repeat1(choice(token(prec(1, /[^?<]+/)), '?', '<')),
 
     _pi_end: _ => /\?+>/,
 

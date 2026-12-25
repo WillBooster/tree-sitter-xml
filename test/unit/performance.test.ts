@@ -11,9 +11,24 @@ const ErrorSources = {
 };
 // Each construct is one token or holds one that runs up to its closing delimiter, so a lexer that looks for the delimiter
 // again from every line would read the rest of the input each time.
-const UnterminatedLines: Record<string, string[]> = {
-  xml: ['<?target data', '<!-- text', '<![CDATA[ text', '<a b="', '<nested>'],
-  dtd: ['<?target data', '<!-- text', '<!ENTITY a "text', '<![INCLUDE[', '<![IGNORE[ text'],
+const UnterminatedLines: Record<string, [start: string, line: string][]> = {
+  xml: [
+    ['<root>', '<?target data'],
+    ['<root>', '<!-- text'],
+    ['<root>', '<![CDATA[ text'],
+    ['<root>', '<a b="'],
+    ['<root>', '<nested>'],
+    ['<!DOCTYPE root [', '<!ATTLIST a b CDATA<?target data'],
+    ['<!DOCTYPE root [', '<!ATTLIST a b CDATA<![CDATA['],
+  ],
+  dtd: [
+    ['', '<?target data'],
+    ['', '<!-- text'],
+    ['', '<!ENTITY a "text'],
+    ['', '<![INCLUDE['],
+    ['', '<![IGNORE[ text'],
+    ['', '<!ATTLIST a b CDATA<?target data'],
+  ],
 };
 await Parser.init();
 
@@ -60,17 +75,19 @@ for (const [grammar, errorSource] of Object.entries(ErrorSources)) {
       expect(largeFastest / smallFastest).toBeLessThan(18);
     });
 
-    test.each(UnterminatedLines[grammar]!)('reads lines of the unterminated %s in linear input volume', (line) => {
-      const small = countReads(parser, grammar, line, 200);
-      const large = countReads(parser, grammar, line, 2000);
-      expect(small).toBeGreaterThan(0);
-      expect(large / small).toBeLessThan(18);
-    });
+    test.each(UnterminatedLines[grammar]!)(
+      'reads after %j lines of the unterminated %j in linear input volume',
+      (start, line) => {
+        const small = countReads(parser, start + `${line}\n`.repeat(200));
+        const large = countReads(parser, start + `${line}\n`.repeat(2000));
+        expect(small).toBeGreaterThan(0);
+        expect(large / small).toBeLessThan(18);
+      }
+    );
   });
 }
 
-function countReads(parser: Parser, grammar: string, line: string, lines: number): number {
-  const source = (grammar === 'xml' ? '<root>' : '') + `${line}\n`.repeat(lines);
+function countReads(parser: Parser, source: string): number {
   let reads = 0;
   const tree = parser.parse((index) => {
     reads++;

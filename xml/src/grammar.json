@@ -905,8 +905,31 @@
       ]
     },
     "_pi_content": {
-      "type": "PATTERN",
-      "value": "[ \\t\\r\\n]([^?]|\\?+[^?>])*"
+      "type": "REPEAT1",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC",
+              "value": 1,
+              "content": {
+                "type": "PATTERN",
+                "value": "[^?<]+"
+              }
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "?"
+          },
+          {
+            "type": "STRING",
+            "value": "<"
+          }
+        ]
+      }
     },
     "_pi_end": {
       "type": "PATTERN",
