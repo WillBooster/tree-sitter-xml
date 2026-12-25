@@ -49,9 +49,10 @@ export const rules = (external) => {
 
     AttDef: $ => external
       ? prec.right(choice(
-        seq(orReference($, $.Name), $.AttType, orReference($, $.DefaultDecl)),
+        seq($.Name, $.AttType, orReference($, $.DefaultDecl)),
         prec.dynamic(-1, seq(orReference($, $.Name), $.PEReference, optional(orReference($, $.DefaultDecl)))),
-        prec.dynamic(-1, seq($.PEReference, $.DefaultDecl))
+        prec.dynamic(-2, seq($.PEReference, optional($.AttType), $.DefaultDecl)),
+        prec.dynamic(-2, seq($.PEReference, $.AttType, $.PEReference))
       ))
       : seq($.Name, $.AttType, $.DefaultDecl),
 

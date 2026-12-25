@@ -242,17 +242,8 @@
             "type": "SEQ",
             "members": [
               {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "Name"
-                  },
-                  {
-                    "type": "SYMBOL",
-                    "name": "PEReference"
-                  }
-                ]
+                "type": "SYMBOL",
+                "name": "Name"
               },
               {
                 "type": "SYMBOL",
@@ -322,7 +313,36 @@
           },
           {
             "type": "PREC_DYNAMIC",
-            "value": -1,
+            "value": -2,
+            "content": {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "PEReference"
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "AttType"
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "DefaultDecl"
+                }
+              ]
+            }
+          },
+          {
+            "type": "PREC_DYNAMIC",
+            "value": -2,
             "content": {
               "type": "SEQ",
               "members": [
@@ -332,7 +352,11 @@
                 },
                 {
                   "type": "SYMBOL",
-                  "name": "DefaultDecl"
+                  "name": "AttType"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "PEReference"
                 }
               ]
             }

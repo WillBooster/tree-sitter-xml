@@ -81,6 +81,8 @@ clone forrest https://github.com/apache/forrest ecd535ca6f2e50f2b371c6210499af23
 clone tdom https://github.com/tDOM/tdom 363cbda3ac91b8955edbfd2b64625c725385d5b4 '/doc/tmml.dtd' # MPL-1.1
 clone tapestry4 https://github.com/apache/tapestry4 29e4bc62755db00758788be45cba3b6b9f0c03a0 \
   '/tapestry-framework/src/java/org/apache/tapestry/parse/*.dtd' # Apache-2.0
+clone xmlsh https://github.com/xmlsh/xmlsh 79d391113970ffde666949dd9e67c80047beb5fa \
+  '/extensions/xproc/schemas/xproc.dtd' # BSD-3-Clause
 
 # DocBook 4, whose sections for SGML declare entities that XML does not allow.
 clone fvwm https://github.com/fvwmorg/fvwm 02f28e29610d482360f4ec466a4527ccd3c3feae '/doc/docbook-xml/docbookx.dtd' # GPL-2.0

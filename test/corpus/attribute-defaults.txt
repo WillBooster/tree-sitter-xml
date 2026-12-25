@@ -18,3 +18,39 @@ External parameter entity may supply the type and default together
       (Name)
       (PEReference
         (Name)))))
+
+================================================================================
+Parameter references before an attribute stand for other attributes
+:language(dtd)
+================================================================================
+<!ATTLIST library %global-attrs; %top-attrs; %nds; %URIref; #FIXED "http://www.w3.org/ns/xproc">
+<!ATTLIST step %attrs; name %tail; next CDATA #IMPLIED>
+--------------------------------------------------------------------------------
+
+(extSubset
+  (AttlistDecl
+    (Name)
+    (PEReference
+      (Name))
+    (PEReference
+      (Name))
+    (AttDef
+      (PEReference
+        (Name))
+      (PEReference
+        (Name))
+      (DefaultDecl
+        (AttValue))))
+  (AttlistDecl
+    (Name)
+    (PEReference
+      (Name))
+    (AttDef
+      (Name)
+      (PEReference
+        (Name)))
+    (AttDef
+      (Name)
+      (AttType
+        (Name))
+      (DefaultDecl))))
