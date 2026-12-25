@@ -236,47 +236,69 @@
       "type": "PREC_RIGHT",
       "value": 0,
       "content": {
-        "type": "SEQ",
+        "type": "CHOICE",
         "members": [
           {
-            "type": "CHOICE",
+            "type": "SEQ",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "Name"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "PEReference"
-              }
-            ]
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SEQ",
+                "type": "CHOICE",
                 "members": [
                   {
                     "type": "SYMBOL",
-                    "name": "AttType"
+                    "name": "Name"
                   },
                   {
                     "type": "SYMBOL",
-                    "name": "DefaultDecl"
+                    "name": "PEReference"
                   }
                 ]
               },
               {
-                "type": "PREC_DYNAMIC",
-                "value": -1,
-                "content": {
-                  "type": "SEQ",
+                "type": "SYMBOL",
+                "name": "AttType"
+              },
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "DefaultDecl"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "PEReference"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "PREC_DYNAMIC",
+            "value": -1,
+            "content": {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "CHOICE",
                   "members": [
                     {
                       "type": "SYMBOL",
-                      "name": "PEReference"
+                      "name": "Name"
                     },
+                    {
+                      "type": "SYMBOL",
+                      "name": "PEReference"
+                    }
+                  ]
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "PEReference"
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
                     {
                       "type": "CHOICE",
                       "members": [
@@ -285,14 +307,35 @@
                           "name": "DefaultDecl"
                         },
                         {
-                          "type": "BLANK"
+                          "type": "SYMBOL",
+                          "name": "PEReference"
                         }
                       ]
+                    },
+                    {
+                      "type": "BLANK"
                     }
                   ]
                 }
-              }
-            ]
+              ]
+            }
+          },
+          {
+            "type": "PREC_DYNAMIC",
+            "value": -1,
+            "content": {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "PEReference"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "DefaultDecl"
+                }
+              ]
+            }
           }
         ]
       }
@@ -339,19 +382,15 @@
           "value": "#IMPLIED"
         },
         {
+          "type": "SYMBOL",
+          "name": "AttValue"
+        },
+        {
           "type": "SEQ",
           "members": [
             {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "#FIXED"
-                },
-                {
-                  "type": "BLANK"
-                }
-              ]
+              "type": "STRING",
+              "value": "#FIXED"
             },
             {
               "type": "CHOICE",

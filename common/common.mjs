@@ -48,12 +48,10 @@ export const rules = (external) => {
     ),
 
     AttDef: $ => external
-      ? prec.right(seq(
-        orReference($, $.Name),
-        choice(
-          seq($.AttType, $.DefaultDecl),
-          prec.dynamic(-1, seq($.PEReference, optional($.DefaultDecl)))
-        )
+      ? prec.right(choice(
+        seq(orReference($, $.Name), $.AttType, orReference($, $.DefaultDecl)),
+        prec.dynamic(-1, seq(orReference($, $.Name), $.PEReference, optional(orReference($, $.DefaultDecl)))),
+        prec.dynamic(-1, seq($.PEReference, $.DefaultDecl))
       ))
       : seq($.Name, $.AttType, $.DefaultDecl),
 
@@ -62,7 +60,8 @@ export const rules = (external) => {
     DefaultDecl: $ => choice(
       '#REQUIRED',
       '#IMPLIED',
-      seq(optional('#FIXED'), orReference($, $.AttValue))
+      $.AttValue,
+      seq('#FIXED', orReference($, $.AttValue))
     ),
 
     GEDecl: $ => seq('<!ENTITY', $.Name, $._definition, '>'),

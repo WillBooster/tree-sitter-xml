@@ -33,8 +33,8 @@ and `@willbooster/web-tree-sitter` version 33.4.0 through 33.x, 34.x, 36.0.3 thr
 - Parameter references are accepted between internal declarations and within external DTD declarations. In an external
   entity declaration, a reference may supply the `%` marker, the entity name, the definition, or the whole body.
 - In external attribute-list declarations, enumeration members, `#FIXED` values, and an attribute's type and default may
-  be parameter references. References that stand alone between attribute definitions are read as attribute-list
-  references rather than as an attribute named by a reference.
+  be parameter references, and a reference may supply the name and type before a literal default. Other references that
+  stand alone between attribute definitions are read as attribute-list references.
 - `IGNORE` sections of a DTD preserve opaque text and nested section delimiters. The content of a section selected by a
   parameter reference is parsed as declarations, whatever the entity's value; to read DocBook 4, whose sections for SGML
   hold `SDATA` entities, external entity declarations accept that keyword.

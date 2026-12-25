@@ -78,6 +78,7 @@ clone epubcheck https://github.com/w3c/epubcheck 6000e8e2e9d2625af371bad95399377
   '/src/main/resources/com/adobe/epubcheck/schema/20/dtd/*.dtd' # BSD-3-Clause
 clone forrest https://github.com/apache/forrest ecd535ca6f2e50f2b371c6210499af232eeeb93b \
   '/main/webapp/resources/schema/dtd/v10/*.dtd' # Apache-2.0
+clone tdom https://github.com/tDOM/tdom 363cbda3ac91b8955edbfd2b64625c725385d5b4 '/doc/tmml.dtd' # MPL-1.1
 clone tapestry4 https://github.com/apache/tapestry4 29e4bc62755db00758788be45cba3b6b9f0c03a0 \
   '/tapestry-framework/src/java/org/apache/tapestry/parse/*.dtd' # Apache-2.0
 

@@ -494,19 +494,15 @@
           "value": "#IMPLIED"
         },
         {
+          "type": "SYMBOL",
+          "name": "AttValue"
+        },
+        {
           "type": "SEQ",
           "members": [
             {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "#FIXED"
-                },
-                {
-                  "type": "BLANK"
-                }
-              ]
+              "type": "STRING",
+              "value": "#FIXED"
             },
             {
               "type": "SYMBOL",
