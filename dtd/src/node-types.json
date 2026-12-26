@@ -542,18 +542,6 @@
     "named": false
   },
   {
-    "type": "*",
-    "named": false
-  },
-  {
-    "type": "+",
-    "named": false
-  },
-  {
-    "type": ",",
-    "named": false
-  },
-  {
     "type": ";",
     "named": false
   },
@@ -663,10 +651,6 @@
   },
   {
     "type": "xml",
-    "named": false
-  },
-  {
-    "type": "|",
     "named": false
   }
 ]
