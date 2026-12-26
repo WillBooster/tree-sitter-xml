@@ -68,18 +68,6 @@
           ]
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "PEReference"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
           "type": "SYMBOL",
           "name": "contentspec"
         },
@@ -90,26 +78,24 @@
       ]
     },
     "contentspec": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "Name"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "Group"
-            },
-            {
-              "type": "SYMBOL",
-              "name": "PEReference"
-            }
-          ]
-        }
-      ]
+      "type": "REPEAT1",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "Name"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "Group"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "PEReference"
+          }
+        ]
+      }
     },
     "Group": {
       "type": "PREC_RIGHT",

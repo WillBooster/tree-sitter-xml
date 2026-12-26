@@ -26,19 +26,11 @@ export const rules = (external) => {
       $.PEReference
     ),
 
-    elementdecl: $ => seq(
-      '<!ELEMENT',
-      orReference($, $.Name),
-      // DocBook puts a reference for SGML's tag omission indicators, which is empty in XML, before the content.
-      ...(external ? [optional($.PEReference)] : []),
-      $.contentspec,
-      '>'
-    ),
+    elementdecl: $ => seq('<!ELEMENT', orReference($, $.Name), $.contentspec, '>'),
 
-    contentspec: $ => choice(
-      $.Name,
-      orReference($, $.Group)
-    ),
+    // DocBook puts references for SGML's tag omission indicators and exceptions, which are empty in XML, around the
+    // content model.
+    contentspec: $ => external ? repeat1(choice($.Name, $.Group, $.PEReference)) : choice($.Name, $.Group),
 
     Group: $ => prec.right(seq(
       '(',
