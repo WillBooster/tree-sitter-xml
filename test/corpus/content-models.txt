@@ -42,3 +42,37 @@ Content models nest groups with their occurrence indicators
         (Name)
         (PEReference
           (Name))))))
+
+================================================================================
+A parameter reference may stand before the content, as in DocBook 4
+:language(dtd)
+================================================================================
+<!ENTITY % ho "">
+<!ELEMENT table %ho; (%tbl.table.mdl;)>
+<!ELEMENT colspec %ho; EMPTY >
+<!ELEMENT entry %content;>
+--------------------------------------------------------------------------------
+
+(extSubset
+  (PEDecl
+    (Name)
+    (EntityValue))
+  (elementdecl
+    (Name)
+    (PEReference
+      (Name))
+    (contentspec
+      (Group
+        (PEReference
+          (Name)))))
+  (elementdecl
+    (Name)
+    (PEReference
+      (Name))
+    (contentspec
+      (Name)))
+  (elementdecl
+    (Name)
+    (contentspec
+      (PEReference
+        (Name)))))

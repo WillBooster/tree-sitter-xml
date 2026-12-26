@@ -84,8 +84,9 @@ clone tapestry4 https://github.com/apache/tapestry4 29e4bc62755db00758788be45cba
 clone xmlsh https://github.com/xmlsh/xmlsh 79d391113970ffde666949dd9e67c80047beb5fa \
   '/extensions/xproc/schemas/xproc.dtd' # BSD-3-Clause
 
-# DocBook 4, whose sections for SGML declare entities that XML does not allow.
-clone fvwm https://github.com/fvwmorg/fvwm 02f28e29610d482360f4ec466a4527ccd3c3feae '/doc/docbook-xml/docbookx.dtd' # GPL-2.0
+# DocBook 4, whose sections for SGML declare entities that XML does not allow, and whose element declarations hold a
+# parameter reference before the content model.
+clone fvwm https://github.com/fvwmorg/fvwm 02f28e29610d482360f4ec466a4527ccd3c3feae '/doc/docbook-xml/*.dtd' # GPL-2.0
 
 output=$(mktemp)
 failures=$(mktemp)
