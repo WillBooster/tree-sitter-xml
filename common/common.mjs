@@ -1,6 +1,7 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
+const occurrence = /[?*+]/;
 const nameChars = String.raw`\w:.\-\u{80}-\u{10FFFF}`;
 
 /**
@@ -34,9 +35,9 @@ export const rules = (external) => {
 
     Group: $ => prec.right(seq(
       '(',
-      repeat1(choice(orReference($, $.Name), '#PCDATA', $.Group, '|', ',', '?', '*', '+')),
+      repeat1(choice(orReference($, $.Name), '#PCDATA', $.Group, /[|,]/, occurrence)),
       ')',
-      optional(choice('?', '*', '+'))
+      optional(occurrence)
     )),
 
     AttlistDecl: $ => seq(
@@ -69,7 +70,7 @@ export const rules = (external) => {
     PEDecl: $ => seq('<!ENTITY', '%', orReference($, $.Name), $._definition, '>'),
 
     _definition: $ => choice(
-      orReference($, $.EntityValue),
+      external ? choice($.EntityValue, $.PEReference) : alias($.AttValue, $.EntityValue),
       seq($.ExternalID, optional(seq('NDATA', $.Name))),
       // DocBook 4 declares SGML entities in sections that a parameter entity excludes from XML.
       ...(external ? [seq('SDATA', $.EntityValue)] : [])
@@ -93,9 +94,9 @@ export const rules = (external) => {
 
     AttValue: $ => value(/[^&"]+/, /[^&']+/, $._Reference),
 
-    EntityValue: $ => external
-      ? value(/[^%&"]+/, /[^%&']+/, choice($._Reference, $.PEReference))
-      : value(/[^&"]+/, /[^&']+/, $._Reference),
+    ...(external ? {
+      EntityValue: $ => value(/[^%&"]+/, /[^%&']+/, choice($._Reference, $.PEReference))
+    } : {}),
 
     _Reference: $ => choice($.EntityRef, $.CharRef),
 

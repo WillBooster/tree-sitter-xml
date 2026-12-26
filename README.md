@@ -14,8 +14,8 @@ to its authors and contributors. This is not an official release of that project
 
 This fork builds on the grammars of upstream's version 0.7.0 and generates the parsers with the
 [WillBooster/tree-sitter](https://github.com/WillBooster/tree-sitter) generator. The generated parsers carry ABI
-`0x57420015`, which upstream `tree-sitter` runtimes reject, and support `willbooster-tree-sitter`
-and `@willbooster/web-tree-sitter` version 33.4.0 through 33.x, 34.x, 36.0.3 through 36.x, 38.x, 52.0.2 through 52.x, or 53.0.2 and later. The parsers
+`0x57420016`, which upstream `tree-sitter` runtimes reject, and support `willbooster-tree-sitter`
+and `@willbooster/web-tree-sitter` version 56.0.0 and later. The parsers
 differ from upstream's 0.7.0 packages in these ways:
 
 - They have no external scanner and check only what is needed to read valid input, which keeps them small and fast. In
@@ -31,7 +31,7 @@ differ from upstream's 0.7.0 packages in these ways:
   tokens. `AttValue` and `EntityValue` span their quotes and hold only references as named children.
 - `xml-stylesheet` and `xml-model` processing instructions parse as generic `PI` nodes.
 - `Group` stands for a parenthesized list with its occurrence indicator: a content model, a group nested in one, or the
-  values of an enumerated attribute type. `EMPTY`, `ANY`, and attribute types such as `CDATA` are `Name` nodes in
+  values of an enumerated attribute type. Read the source text for separators and occurrence indicators. `EMPTY`, `ANY`, and attribute types such as `CDATA` are `Name` nodes in
   `contentspec` and `AttType`.
 - Parameter references are accepted between internal declarations and within external DTD declarations. In an external
   entity declaration, a reference may supply the `%` marker, the entity name, the definition, or the whole body.
@@ -58,7 +58,7 @@ recovery produces may change; such changes are released as new major versions.
 ## Usage
 
 The npm package ships `tree-sitter-xml.wasm` and `tree-sitter-dtd.wasm` for
-[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) version 33.4.0 through 33.x, 34.x, 36.0.3 through 36.x, 38.x, 52.0.2 through 52.x, or 53.0.2 and later, which runs in Node.js, Bun, browsers, and Cloudflare Workers.
+[@willbooster/web-tree-sitter](https://www.npmjs.com/package/@willbooster/web-tree-sitter) version 56.0.0 and later, which runs in Node.js, Bun, browsers, and Cloudflare Workers.
 In Node.js and Bun, load the grammar from its path:
 
 ```js
@@ -107,7 +107,7 @@ In Rust, depend on the [crate](https://crates.io/crates/willbooster-tree-sitter-
 fuzzed with:
 
 ```sh
-cargo add willbooster-tree-sitter@54.0.0 --rename tree-sitter
+cargo add willbooster-tree-sitter@59.0.0 --rename tree-sitter
 cargo add willbooster-tree-sitter-xml --rename tree-sitter-xml
 ```
 
