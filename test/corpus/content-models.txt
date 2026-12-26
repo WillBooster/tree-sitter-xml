@@ -42,3 +42,37 @@ Content models nest groups with their occurrence indicators
         (Name)
         (PEReference
           (Name))))))
+
+================================================================================
+Parameter references may surround the content model, as in DocBook 4
+:language(dtd)
+================================================================================
+<!ELEMENT set %ho; ((%div.title.content;)?, book+) %ubiq.inclusion;>
+<!ELEMENT colspec %ho; EMPTY >
+<!ELEMENT entry %content;>
+--------------------------------------------------------------------------------
+
+(extSubset
+  (elementdecl
+    (Name)
+    (contentspec
+      (PEReference
+        (Name))
+      (Group
+        (Group
+          (PEReference
+            (Name)))
+        (Name))
+      (PEReference
+        (Name))))
+  (elementdecl
+    (Name)
+    (contentspec
+      (PEReference
+        (Name))
+      (Name)))
+  (elementdecl
+    (Name)
+    (contentspec
+      (PEReference
+        (Name)))))
