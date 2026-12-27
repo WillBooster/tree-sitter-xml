@@ -9,8 +9,7 @@ Literal markup in XML entity replacement text
     (Name)
     (GEDecl
       (Name)
-      (EntityValue
-        (EntityRef))))
+      (EntityValue)))
   (element
     (EmptyElemTag
       (Name))))
@@ -24,9 +23,7 @@ Literal markup and both quote styles in DTD entity values
 (extSubset
   (GEDecl
     (Name)
-    (EntityValue
-      (EntityRef)))
+    (EntityValue))
   (GEDecl
     (Name)
-    (EntityValue
-      (CharRef))))
+    (EntityValue)))

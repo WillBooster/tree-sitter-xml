@@ -46,25 +46,6 @@
     }
   },
   {
-    "type": "AttValue",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "CharRef",
-          "named": true
-        },
-        {
-          "type": "EntityRef",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "AttlistDecl",
     "named": true,
     "fields": {},
@@ -143,29 +124,6 @@
         },
         {
           "type": "Name",
-          "named": true
-        },
-        {
-          "type": "PEReference",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "EntityValue",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "CharRef",
-          "named": true
-        },
-        {
-          "type": "EntityRef",
           "named": true
         },
         {
@@ -506,10 +464,6 @@
     }
   },
   {
-    "type": "\"",
-    "named": false
-  },
-  {
     "type": "#FIXED",
     "named": false
   },
@@ -527,10 +481,6 @@
   },
   {
     "type": "%",
-    "named": false
-  },
-  {
-    "type": "'",
     "named": false
   },
   {
@@ -586,7 +536,7 @@
     "named": false
   },
   {
-    "type": "CharRef",
+    "type": "AttValue",
     "named": true
   },
   {
@@ -594,7 +544,7 @@
     "named": true
   },
   {
-    "type": "EntityRef",
+    "type": "EntityValue",
     "named": true
   },
   {

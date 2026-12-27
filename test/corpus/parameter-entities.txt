@@ -15,8 +15,7 @@ External entity declarations may take their marker, name, definition, or body fr
 (extSubset
   (PEDecl
     (Name)
-    (EntityValue
-      (CharRef)))
+    (EntityValue))
   (PEDecl
     (Name)
     (EntityValue))

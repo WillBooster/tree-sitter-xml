@@ -12,6 +12,8 @@ export default grammar({
 
   word: $ => $.Name,
 
+  inline: $ => [$._declaration, $._extSubsetDecl],
+
   rules: {
     extSubset: $ => repeat($._extSubsetDecl),
 

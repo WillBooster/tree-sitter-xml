@@ -18,8 +18,7 @@ Unicode attribute, DOCTYPE and entity names
       (Name)
       (Attribute
         (Name)
-        (AttValue
-          (EntityRef)))
+        (AttValue))
       (Attribute
         (Name)
         (AttValue))

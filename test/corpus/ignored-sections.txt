@@ -50,9 +50,7 @@ Sections selected by a parameter reference hold declarations
       (Name))
     (PEDecl
       (Name)
-      (EntityValue
-        (PEReference
-          (Name))))
+      (EntityValue))
     (Comment)
     (conditionalSect
       (PEReference

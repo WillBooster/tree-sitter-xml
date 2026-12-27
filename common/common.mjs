@@ -61,8 +61,8 @@ export const rules = (external) => {
     DefaultDecl: $ => choice(
       '#REQUIRED',
       '#IMPLIED',
-      $.AttValue,
-      seq('#FIXED', orReference($, $.AttValue))
+      alias($.Literal, $.AttValue),
+      seq('#FIXED', orReference($, alias($.Literal, $.AttValue)))
     ),
 
     GEDecl: $ => seq('<!ENTITY', $.Name, $._definition, '>'),
@@ -70,10 +70,10 @@ export const rules = (external) => {
     PEDecl: $ => seq('<!ENTITY', '%', orReference($, $.Name), $._definition, '>'),
 
     _definition: $ => choice(
-      external ? choice($.EntityValue, $.PEReference) : alias($.AttValue, $.EntityValue),
+      orReference($, alias($.Literal, $.EntityValue)),
       seq($.ExternalID, optional(seq('NDATA', $.Name))),
       // DocBook 4 declares SGML entities in sections that a parameter entity excludes from XML.
-      ...(external ? [seq('SDATA', $.EntityValue)] : [])
+      ...(external ? [seq('SDATA', alias($.Literal, $.EntityValue))] : [])
     ),
 
     NotationDecl: $ => seq('<!NOTATION', orReference($, $.Name), $.ExternalID, '>'),
@@ -90,19 +90,7 @@ export const rules = (external) => {
 
     Name: _ => new RegExp(`[${nameChars}]+`, 'u'),
 
-    Attribute: $ => seq($.Name, '=', $.AttValue),
-
-    AttValue: $ => value(/[^&"]+/, /[^&']+/, $._Reference),
-
-    ...(external ? {
-      EntityValue: $ => value(/[^%&"]+/, /[^%&']+/, choice($._Reference, $.PEReference))
-    } : {}),
-
-    _Reference: $ => choice($.EntityRef, $.CharRef),
-
-    EntityRef: _ => /&[^ \t\r\n&;#]+;/,
-
-    CharRef: _ => /&#x?[0-9a-fA-F]+;/,
+    Attribute: $ => seq($.Name, '=', alias($.Literal, $.AttValue)),
 
     PI: $ => seq('<?', alias($.Name, $.PITarget), optional($._pi_content), $._pi_end),
 
@@ -115,16 +103,3 @@ export const rules = (external) => {
     Comment: _ => /<!--([^\-]|-[^\-]|--+[^\->])*--+>/
   };
 };
-
-/**
- * @param {RegExp} doubleQuoted
- * @param {RegExp} singleQuoted
- * @param {RuleOrLiteral} reference
- */
-const value = (doubleQuoted, singleQuoted, reference) => choice(
-  ...[['"', doubleQuoted], ["'", singleQuoted]].map(([quote, text]) => seq(
-    quote,
-    repeat(choice(token(prec(1, text)), reference)),
-    quote
-  ))
-);
