@@ -65,8 +65,7 @@ note.xml
         (Group)))
     (GEDecl
       (Name)
-      (EntityValue
-        (CharRef)))
+      (EntityValue))
     (GEDecl
       (Name)
       (EntityValue))

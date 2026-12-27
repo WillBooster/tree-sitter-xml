@@ -10,6 +10,8 @@ export default grammar({
 
   word: $ => $.Name,
 
+  inline: $ => [$._declaration],
+
   rules: {
     document: $ => repeat(choice($.XMLDecl, $.PI, $.Comment, $.doctypedecl, $.element)),
 
@@ -37,13 +39,18 @@ export default grammar({
     content: $ => repeat1(choice(
       $.CharData,
       $.element,
-      $._Reference,
+      $.EntityRef,
+      $.CharRef,
       $.CDSect,
       $.PI,
       $.Comment
     )),
 
     CharData: _ => token(prec(1, /[^<&]+/)),
+
+    EntityRef: _ => /&[^ \t\r\n&;#]+;/,
+
+    CharRef: _ => /&#x?[0-9a-fA-F]+;/,
 
     CDSect: _ => /<!\[CDATA\[([^\]]|\][^\]]|\]\]+[^\]>])*\]\]+>/,
 

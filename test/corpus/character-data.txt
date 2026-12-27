@@ -45,8 +45,7 @@ Whitespace-only character data and the space around names and equals signs
         (AttValue))
       (Attribute
         (Name)
-        (AttValue
-          (EntityRef))))
+        (AttValue)))
     (content
       (CharData)
       (element

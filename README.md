@@ -27,8 +27,9 @@ differ from upstream's 0.7.0 packages in these ways:
   of its own.
 - `document` holds the XML declaration, processing instructions, comments, the document type declaration, and the root
   element directly, without a `prolog` node. `XMLDecl` and `TextDecl` hold `Attribute` nodes.
-- `CDSect`, `Comment`, `EntityRef`, `CharRef`, and `Literal` (a public or system identifier with its quotes) are single
-  tokens. `AttValue` and `EntityValue` span their quotes and hold only references as named children.
+- `CDSect` and `Comment` are single tokens. In element content, references are `EntityRef` or `CharRef` tokens.
+  Quoted values are single tokens that include their quotes and any embedded references. Attributes use `AttValue`,
+  entity declarations use `EntityValue`, and public and system identifiers use `Literal`.
 - `xml-stylesheet` and `xml-model` processing instructions parse as generic `PI` nodes.
 - `Group` stands for a parenthesized list with its occurrence indicator: a content model, a group nested in one, or the
   values of an enumerated attribute type. Read the source text for separators and occurrence indicators. `EMPTY`, `ANY`, and attribute types such as `CDATA` are `Name` nodes in
