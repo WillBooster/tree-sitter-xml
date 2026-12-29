@@ -59,8 +59,7 @@ export const rules = (external) => {
     AttType: $ => choice($.Name, seq(optional('NOTATION'), $.Group)),
 
     DefaultDecl: $ => choice(
-      '#REQUIRED',
-      '#IMPLIED',
+      /#(REQUIRED|IMPLIED)/,
       alias($.Literal, $.AttValue),
       seq('#FIXED', orReference($, alias($.Literal, $.AttValue)))
     ),

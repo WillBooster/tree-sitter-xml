@@ -473,12 +473,8 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "STRING",
-          "value": "#REQUIRED"
-        },
-        {
-          "type": "STRING",
-          "value": "#IMPLIED"
+          "type": "PATTERN",
+          "value": "#(REQUIRED|IMPLIED)"
         },
         {
           "type": "ALIAS",
