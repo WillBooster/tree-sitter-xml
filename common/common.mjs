@@ -92,11 +92,9 @@ export const rules = (external) => {
 
     Attribute: $ => seq($.Name, '=', alias($.Literal, $.AttValue)),
 
-    PI: $ => seq('<?', alias($.Name, $.PITarget), optional($._pi_content), $._pi_end),
-
     // Error recovery may read an instruction at every `<?` of unterminated ones. Tokens that stop there let these
     // attempts merge instead of each reading the rest of the input.
-    _pi_content: _ => repeat1(choice(token(prec(1, /[^?<]+/)), '?', '<')),
+    PI: $ => seq('<?', alias($.Name, $.PITarget), repeat(/[^?<]+|[?<]/), $._pi_end),
 
     _pi_end: _ => /\?+>/,
 

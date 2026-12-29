@@ -496,10 +496,6 @@
     "named": false
   },
   {
-    "type": "<",
-    "named": false
-  },
-  {
     "type": "<!ATTLIST",
     "named": false
   },
@@ -529,10 +525,6 @@
   },
   {
     "type": ">",
-    "named": false
-  },
-  {
-    "type": "?",
     "named": false
   },
   {
@@ -589,10 +581,6 @@
   },
   {
     "type": "[",
-    "named": false
-  },
-  {
-    "type": "]",
     "named": false
   },
   {
