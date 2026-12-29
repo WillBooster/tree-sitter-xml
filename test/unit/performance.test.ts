@@ -33,7 +33,6 @@ const UnterminatedLines: Record<string, [start: string, line: string][]> = {
 await Parser.init();
 
 for (const [grammar, errorSource] of Object.entries(ErrorSources)) {
-  // The Wasm build is the one the package ships.
   const wasmPath = path.join(Root, `tree-sitter-${grammar}.wasm`);
   const parser = new Parser();
   parser.setLanguage(await Language.load(wasmPath));
@@ -54,25 +53,22 @@ for (const [grammar, errorSource] of Object.entries(ErrorSources)) {
       ).toBe(false);
     });
 
-    // Consumers parse files being edited, so recovering from many errors must stay linear: ten times the lines take
-    // about ten times as long, against a hundred times for quadratic recovery. The ratio catches a cost that grows
-    // faster than the input even on a slow CI runner. The parses are timed in the CPU time of the thread that runs them:
-    // wall-clock time is inflated unevenly by the test files running alongside, and the process's CPU time also counts
-    // the engine's background threads, which compile the Wasm build and collect garbage during the parses. 2,000 and
-    // 20,000 lines are measured after warm-up parses and in alternation, each keeping its fastest run; their ratio is
-    // about 10 locally, and 18 leaves a margin over that while failing for growth faster than about n^1.25.
+    // Tenfold input growth takes about 10 times the CPU time locally. A limit of 18 leaves room for timing noise
+    // while catching growth faster than about n^1.25.
     test('recovers from an error on each line in linear time', { timeout: 60_000 }, () => {
       const small = errorSource(2000);
       const large = errorSource(20_000);
       parseCpuTime(parser, large);
       parseCpuTime(parser, large);
-      let smallFastest = Infinity;
-      let largeFastest = Infinity;
-      for (let run = 0; run < 5; run++) {
-        smallFastest = Math.min(smallFastest, parseCpuTime(parser, small));
-        largeFastest = Math.min(largeFastest, parseCpuTime(parser, large));
+      // Fix the denominator first so additional large samples can only lower the fastest ratio.
+      const samples = 5;
+      const limit = 18;
+      const smallFastest = Math.min(...Array.from({ length: samples }, () => parseCpuTime(parser, small)));
+      let ratio = Infinity;
+      for (let run = 0; run < samples && ratio >= limit; run++) {
+        ratio = Math.min(ratio, parseCpuTime(parser, large) / smallFastest);
       }
-      expect(largeFastest / smallFastest).toBeLessThan(18);
+      expect(ratio).toBeLessThan(limit);
     });
 
     test.each(UnterminatedLines[grammar]!)(
@@ -103,6 +99,7 @@ function countReads(parser: Parser, source: string): number {
 }
 
 function parseCpuTime(parser: Parser, source: string): number {
+  // Wall time includes contention from other tests, and process CPU time includes background Wasm compilation.
   const start = process.threadCpuUsage();
   const tree = parser.parse(source);
   const { system, user } = process.threadCpuUsage(start);
