@@ -468,15 +468,7 @@
     "named": false
   },
   {
-    "type": "#IMPLIED",
-    "named": false
-  },
-  {
     "type": "#PCDATA",
-    "named": false
-  },
-  {
-    "type": "#REQUIRED",
     "named": false
   },
   {
