@@ -8,7 +8,6 @@ const oxlintResolvedConfig: OxlintConfig = structuredClone(oxlintBaseConfig.defa
 oxlintResolvedConfig.options = { ...oxlintResolvedConfig.options, typeAware: true, typeCheck: true };
 // wbfy:end oxlint-base
 
-// `tree-sitter init` writes bindings/ in its own style, and the grammar definitions stay identical to upstream's files.
 oxlintResolvedConfig.ignorePatterns = [
   ...(oxlintResolvedConfig.ignorePatterns ?? []),
   'bindings/**',

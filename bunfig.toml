@@ -137,9 +137,6 @@ ignorePatterns = [
   "**/src/grammar.json",
   "**/src/node-types.json",
   # Project-specific patterns
-  # `tree-sitter generate` writes xml/src/ and dtd/src/, and `tree-sitter init` writes bindings/ in their own style. The
-  # grammar definitions in common/, xml/, and dtd/ stay identical to upstream's files, so that `diff` shows the grammars
-  # are unchanged and a later upstream version replaces them.
   "bindings/**",
   "common/**",
   "dtd/**",

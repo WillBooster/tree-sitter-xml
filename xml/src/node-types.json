@@ -555,10 +555,6 @@
     "named": false
   },
   {
-    "type": "?",
-    "named": false
-  },
-  {
     "type": "AttValue",
     "named": true
   },

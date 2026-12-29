@@ -42,7 +42,7 @@ export default grammar({
     Ignore: $ => $._ignored_text,
 
     _ignored_text: $ => repeat1(choice(
-      token(prec(1, /[^<\]]+/)), '<', ']', seq('<![', optional($._ignored_text), ']]>')
+      token.immediate(/[^<\]]+|[<\]]/), seq('<![', optional($._ignored_text), ']]>')
     ))
   }
 });
