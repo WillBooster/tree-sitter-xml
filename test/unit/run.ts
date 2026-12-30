@@ -7,21 +7,26 @@ const repositoryRoot = path.resolve(import.meta.dirname, '../..');
 
 const KillMargin = 10_000;
 
-// Vitest can kill the worker before it runs any signal handler. Its stdin pipe closes even
-// then. Give Git time to release locks before stopping parsers that ignore SIGTERM.
+// The pipe closes even when Vitest kills the worker before any signal handler runs.
+// Only the watcher must survive both the launcher's SIGTERM and its own group signal
+// to give Git time to release locks before stopping stalled parsers.
 const RunInGroup = `
+set +o monitor
+set +o errexit
 exec 3<&0
+trap "" TERM
 (
-  read -r <&3
-  trap "" TERM
+  read -r -t "$1" <&3
   kill -TERM -- -$$
   sleep 0.5
   kill -KILL -- -$$
 ) &
 watcher=$!
+trap - TERM
+shift
 "$@" </dev/null 3<&-
 status=$?
-kill "$watcher"
+kill -KILL "$watcher"
 wait "$watcher" 2>/dev/null
 exit "$status"
 `;
@@ -32,10 +37,13 @@ export function testCommand(
   timeout: number,
   options: { check?: (output: string) => void } = {}
 ): void {
+  const testTimeout = timeout + KillMargin;
   test(
     name,
     async () => {
-      const child = spawn('bash', ['-c', RunInGroup, 'bash', ...command], {
+      // An explicit read timeout overrides even a read-only TMOUT in a Bash startup file.
+      const watchSeconds = Math.ceil(testTimeout / 1000).toString();
+      const child = spawn('bash', ['-c', RunInGroup, 'bash', watchSeconds, ...command], {
         cwd: repositoryRoot,
         detached: true,
         // The CLI caches compiled parsers by language name in a directory shared by every checkout and reuses one that is
@@ -57,6 +65,6 @@ export function testCommand(
       expect(exitCode, output).toBe(0);
       options.check?.(output);
     },
-    timeout + KillMargin
+    testTimeout
   );
 }
