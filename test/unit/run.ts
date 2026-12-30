@@ -6,7 +6,14 @@ import { expect, test } from 'vitest';
 const repositoryRoot = path.resolve(import.meta.dirname, '../..');
 
 const KillMargin = 10_000;
-const ShutdownGrace = 500;
+
+// Vitest can kill the worker as soon as its main process exits. The detached group leader
+// gives Git time to release its locks, then stops parsers that ignore SIGTERM.
+const RunInGroup = `
+trap 'trap "" TERM; sleep 0.5; kill -KILL -- -$$' TERM
+"$@" &
+wait "$!"
+`;
 
 export function testCommand(
   name: string,
@@ -17,7 +24,7 @@ export function testCommand(
   test(
     name,
     async () => {
-      const child = spawn(command[0], command.slice(1), {
+      const child = spawn('bash', ['-c', RunInGroup, 'bash', ...command], {
         cwd: repositoryRoot,
         detached: true,
         // The CLI caches compiled parsers by language name in a directory shared by every checkout and reuses one that is
@@ -31,10 +38,7 @@ export function testCommand(
       child.stderr.on('data', (data) => (output += data));
       const killGroup = (): void => {
         try {
-          // Git needs a chance to remove its index lock. The exit hook cannot await a timer.
           process.kill(-child.pid!, 'SIGTERM');
-          Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ShutdownGrace);
-          process.kill(-child.pid!, 'SIGKILL');
         } catch {
           // The group has already exited.
         }
