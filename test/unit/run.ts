@@ -5,12 +5,9 @@ import { expect, test } from 'vitest';
 
 const repositoryRoot = path.resolve(import.meta.dirname, '../..');
 
-// Leaves time to kill the command and report its output before Vitest's own test timeout.
 const KillMargin = 10_000;
+const ShutdownGrace = 500;
 
-// Tests that a command run from the repository root exits zero within the timeout, and passes its output to
-// `check`. The command runs in its own process group, which the timeout kills as a whole: a parse that never ends
-// keeps busy the native binary that a script such as script/parse-examples starts, not the direct child.
 export function testCommand(
   name: string,
   command: [string, ...string[]],
@@ -34,6 +31,9 @@ export function testCommand(
       child.stderr.on('data', (data) => (output += data));
       const killGroup = (): void => {
         try {
+          // Git needs a chance to remove its index lock. The exit hook cannot await a timer.
+          process.kill(-child.pid!, 'SIGTERM');
+          Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ShutdownGrace);
           process.kill(-child.pid!, 'SIGKILL');
         } catch {
           // The group has already exited.
@@ -47,12 +47,17 @@ export function testCommand(
       process.on('exit', killGroup);
       process.once('SIGINT', onSignal);
       process.once('SIGTERM', onSignal);
-      const timer = setTimeout(killGroup, timeout);
+      let timedOut = false;
+      const timer = setTimeout(() => {
+        timedOut = true;
+        killGroup();
+      }, timeout);
       const exitCode = await new Promise((resolve) => child.on('close', resolve));
       clearTimeout(timer);
       process.off('exit', killGroup);
       process.off('SIGINT', onSignal);
       process.off('SIGTERM', onSignal);
+      expect(timedOut, output).toBe(false);
       expect(exitCode, output).toBe(0);
       options.check?.(output);
     },
