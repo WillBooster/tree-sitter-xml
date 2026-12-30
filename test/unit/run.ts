@@ -7,8 +7,9 @@ const repositoryRoot = path.resolve(import.meta.dirname, '../..');
 
 const KillMargin = 10_000;
 
-// The launcher can signal the entire process tree before Vitest closes the pipe. Only
-// the watcher inherits ignored SIGTERM so it can still give Git time to release locks.
+// The pipe closes even when Vitest kills the worker before any signal handler runs.
+// Only the watcher must survive both the launcher's SIGTERM and its own group signal
+// to give Git time to release locks before stopping stalled parsers.
 const RunInGroup = `
 set +o monitor
 set +o errexit
