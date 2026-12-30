@@ -6,19 +6,43 @@
 set -euo pipefail
 
 check=false
+parallel=false
 if [[ ${1-} == --check ]]; then
   check=true
+  # Only the test runner can stop the whole process group on interruption or timeout.
+  if [[ ${2-} == --private-process-group ]]; then
+    parallel=true
+  fi
 fi
 
-# Each example repository is pinned to a commit so that the list of failures changes only with the grammar.
-# Moving a pin requires running this script without --check to update the list. The checkouts under
-# examples/ belong to this script: local changes there are discarded so that the pinned files are parsed.
-# Arguments after the commit are sparse-checkout patterns; only the files they match are downloaded.
-# The hosts occasionally answer with a server error, so each fetch is retried in place.
+pids=()
 clone() {
+  if [[ $parallel == false ]]; then
+    prepareCheckout "$@"
+    return
+  fi
+  if ((${#pids[@]} == 5)); then
+    waitForCheckouts
+  fi
+  prepareCheckout "$@" &
+  pids+=("$!")
+}
+
+waitForCheckouts() {
+  local pid status=0
+  for pid in "${pids[@]}"; do
+    wait "$pid" || status=1
+  done
+  pids=()
+  return "$status"
+}
+
+# The checkouts under examples/ belong to this script. Local changes there are discarded.
+prepareCheckout() {
   local dir=examples/$1 url=$2 commit=$3
   shift 3
-  if [[ ! -d $dir/.git ]]; then
+  # An interrupted git init can leave an incomplete .git directory and Git can fall back to the parent.
+  if [[ -L $dir || ! $(git -C "$dir" rev-parse --show-toplevel 2> /dev/null) -ef "$dir" ]]; then
     rm -rf "$dir"
     git init -q "$dir"
   fi
@@ -88,6 +112,10 @@ clone xmlsh https://github.com/xmlsh/xmlsh 79d391113970ffde666949dd9e67c80047beb
 # parameter references around the content model.
 clone fvwm https://github.com/fvwmorg/fvwm 02f28e29610d482360f4ec466a4527ccd3c3feae \
   '/doc/docbook-xml/*.dtd' '/doc/docbook-xml/dbhierx.mod' # GPL-2.0
+
+if [[ $parallel == true ]]; then
+  waitForCheckouts
+fi
 
 output=$(mktemp)
 failures=$(mktemp)
