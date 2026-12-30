@@ -42,7 +42,7 @@ prepareCheckout() {
   local dir=examples/$1 url=$2 commit=$3
   shift 3
   # An interrupted git init can leave an incomplete .git directory and Git can fall back to the parent.
-  if [[ $(git -C "$dir" rev-parse --show-toplevel 2> /dev/null) != "$(pwd -P)/$dir" ]]; then
+  if [[ -L $dir || ! $(git -C "$dir" rev-parse --show-toplevel 2> /dev/null) -ef "$dir" ]]; then
     rm -rf "$dir"
     git init -q "$dir"
   fi
